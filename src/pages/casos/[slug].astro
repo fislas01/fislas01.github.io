@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import CasePage from '../../components/CasePage.astro';
+export async function getStaticPaths() {
+  const casos = await getCollection('casos', (c) => c.data.idioma === 'es' && c.data.publicado);
+  return casos.map((caso) => ({ params: { slug: caso.data.slug }, props: { caso } }));
+}
+const { caso } = Astro.props;
+---
+<CasePage caso={caso} />

@@ -1,0 +1,38 @@
+# Trayectoria laboral, de la más reciente a la más antigua.
+# Para agregar un puesto, copiá un bloque completo (desde "- id:") y cambiá los textos.
+
+- id: cetrogar
+  periodo_es: "Jun 2025 – hoy"
+  periodo_en: "Jun 2025 – present"
+  cargo_es: "Analista de Capacitación y Desarrollo"
+  cargo_en: "Training & Development Analyst"
+  organizacion: "Grupo Cetrogar"
+  sector_es: "Retail de tecnología y electrodomésticos"
+  sector_en: "Consumer electronics retail"
+
+- id: cac
+  periodo_es: "Ago 2023 – Jun 2025"
+  periodo_en: "Aug 2023 – Jun 2025"
+  cargo_es: "Analista Ssr. de Capacitación"
+  cargo_en: "Training Analyst (Semi-Senior)"
+  organizacion: "Cámara Argentina de Comercio y Servicios"
+  sector_es: "Entidad empresaria de alcance nacional"
+  sector_en: "National business association"
+
+- id: eficasia-entrenador
+  periodo_es: "Oct 2019 – Ago 2023"
+  periodo_en: "Oct 2019 – Aug 2023"
+  cargo_es: "Entrenador, área de Capacitación"
+  cargo_en: "Trainer, Training team"
+  organizacion: "Eficasia Argentina"
+  sector_es: "Contact center"
+  sector_en: "Contact center"
+
+- id: eficasia-operador
+  periodo_es: "Ene 2018 – Oct 2019"
+  periodo_en: "Jan 2018 – Oct 2019"
+  cargo_es: "Operador telefónico"
+  cargo_en: "Call center agent"
+  organizacion: "Eficasia Argentina"
+  sector_es: "Contact center"
+  sector_en: "Contact center"

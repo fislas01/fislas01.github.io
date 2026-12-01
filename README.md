@@ -1,0 +1,81 @@
+# Portfolio de Franco Islas
+
+Sitio estático hecho con [Astro](https://astro.build). El contenido (casos, formación, textos) está separado del diseño: para actualizar el sitio solo se editan archivos de texto, sin tocar código.
+
+## Dónde está cada cosa
+
+| Qué querés cambiar | Archivo |
+| --- | --- |
+| Hero, sobre mí, método, contacto, datos destacados | `src/data/perfil.yaml` |
+| Trayectoria laboral | `src/data/trayectoria.yaml` |
+| Formación y certificaciones | `src/data/formacion.yaml` |
+| Herramientas | `src/data/herramientas.yaml` |
+| Casos de estudio en español | `src/content/casos/es/*.md` |
+| Casos de estudio en inglés | `src/content/casos/en/*.md` |
+| CV en PDF | `public/cv/Franco-Islas-CV-ES.pdf` y `public/cv/Franco-Islas-CV-EN.pdf` |
+| Foto | `public/img/franco.jpg` (cuadrada, mínimo 640 × 640 px) |
+| Datos ficticios del dashboard | `src/data/analytics-demo.json` |
+
+El botón **Descargar CV** y la **foto** aparecen solos cuando el archivo existe con ese nombre exacto. Mientras no estén, el sitio muestra "Contacto" en lugar del CV y no muestra foto.
+
+## Marcadores pendientes
+
+Cualquier texto entre corchetes que empiece con `[COMPLETAR` o `[VALIDAR` aparece resaltado en amarillo en el sitio. Cuando tengas el dato, reemplazá todo el marcador, corchetes incluidos.
+
+## Publicación (una sola vez)
+
+1. En GitHub, creá un repositorio nuevo llamado exactamente **`fislas01.github.io`**, público y vacío (sin README).
+2. Subí esta carpeta a ese repositorio (ver la guía de publicación que te pasé).
+3. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Esperá 1 o 2 minutos. El sitio queda en `https://fislas01.github.io`.
+
+Cada cambio que guardes en la rama `main` se publica solo. Podés seguir el estado en la pestaña **Actions**: verde es publicado, rojo es error (el detalle dice qué archivo revisar).
+
+## Cómo editar desde la web de GitHub (sin instalar nada)
+
+1. Entrá al repositorio y abrí el archivo (por ejemplo `src/data/formacion.yaml`).
+2. Tocá el ícono del lápiz (**Edit this file**).
+3. Hacé el cambio y tocá **Commit changes**.
+4. En 1 o 2 minutos el sitio se actualiza.
+
+## Agregar un caso nuevo
+
+1. Copiá un caso existente, por ejemplo `src/content/casos/es/lms.md`, con otro nombre.
+2. En el encabezado (entre las líneas `---`) cambiá:
+   - `slug`: la dirección de la página, en minúsculas y con guiones (`mi-caso-nuevo`).
+   - `orden`: el siguiente número libre. **Tiene que ser el mismo en la versión en inglés**: así el selector de idioma conecta las dos versiones.
+   - `titulo`, `bajada`, `etiquetas`, `ficha`.
+   - `categoria`: una de `e-learning`, `liderazgo`, `automatizacion`, `analytics` (define el filtro).
+   - `estado`: `resultados` o `prototipo`.
+   - `destacado` es opcional: un número y una frase corta.
+3. Escribí el cuerpo con títulos `##`.
+4. Repetí en `src/content/casos/en/` para el inglés.
+
+Para ocultar un caso sin borrarlo, agregá `publicado: false` en su encabezado.
+
+## Reglas de formato en los archivos `.yaml`
+
+- Respetá la sangría (espacios al principio de la línea): YAML la usa para entender la estructura.
+- Si un texto tiene dos puntos (`:`), ponelo entre comillas.
+- Si GitHub Actions marca error después de un cambio, casi siempre es una sangría o unas comillas.
+
+## Dominio propio (opcional)
+
+1. Comprá el dominio (por ejemplo, `francoislas.com`) en un registrador como NIC Argentina, Namecheap o Cloudflare.
+2. En GitHub: **Settings → Pages → Custom domain**, escribí el dominio y guardá.
+3. En el registrador, creá estos registros DNS:
+   - Cuatro registros `A` para `@` apuntando a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`.
+   - Un registro `CNAME` para `www` apuntando a `fislas01.github.io`.
+4. Activá **Enforce HTTPS** cuando GitHub lo habilite.
+5. En `astro.config.mjs` cambiá `site` por el dominio nuevo, y en `public/robots.txt` la línea `Sitemap`.
+
+## Trabajar en tu computadora (opcional)
+
+Requiere Node.js 22.
+
+```bash
+npm install
+npm run dev
+```
+
+El sitio queda en `http://localhost:4321` y se actualiza al guardar.

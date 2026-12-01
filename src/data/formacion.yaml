@@ -1,0 +1,65 @@
+# Formación. "tipo" puede ser "principal" o "complementaria".
+# "verificacion" es opcional: si el certificado tiene una página pública de validación, pegá el enlace.
+
+- id: unsam
+  tipo: principal
+  anio: "En curso"
+  anio_en: "In progress"
+  titulo_es: "Maestría en Educación, orientación Política y Administración"
+  titulo_en: "MA in Education, Policy and Administration track"
+  institucion: "Universidad Nacional de San Martín (UNSAM)"
+
+- id: eseade
+  tipo: principal
+  anio: "2025"
+  titulo_es: "Licenciatura en Gestión Educativa"
+  titulo_en: "BA in Educational Management"
+  institucion: "Instituto Universitario ESEADE"
+  detalle_es: "Promedio 9,12"
+  detalle_en: "GPA 9.12 / 10"
+
+- id: fasta
+  tipo: principal
+  anio: "2025"
+  titulo_es: "Tramo de Formación Pedagógica (800 h)"
+  titulo_en: "Teacher Training Program for Professionals (800 h)"
+  institucion: "Universidad FASTA"
+  detalle_es: "Promedio 9,71"
+  detalle_en: "GPA 9.71 / 10"
+  verificacion: "https://www.ufasta.edu.ar/certificaciones/"
+
+- id: utn
+  tipo: principal
+  anio: "2024"
+  titulo_es: "Experto Universitario en Capacitación Corporativa (240 h)"
+  titulo_en: "University Expert in Corporate Training (240 h)"
+  institucion: "UTN – Facultad Regional Buenos Aires"
+  verificacion: "https://sigead.online/alumnos/validar_certificado"
+
+- id: teclab
+  tipo: principal
+  anio: "2023"
+  titulo_es: "Técnico Superior en Relaciones Laborales"
+  titulo_en: "Higher Technical Degree in Labor Relations"
+  institucion: "Teclab Instituto Técnico Superior"
+
+- id: ttt
+  tipo: complementaria
+  anio: "2022"
+  titulo_es: "Formación de Formadores: Train the Trainers"
+  titulo_en: "Train the Trainers"
+  institucion: "Capacitarte"
+
+- id: cdo
+  tipo: complementaria
+  anio: "2022"
+  titulo_es: "Capacitación y Desarrollo Organizacional"
+  titulo_en: "Training and Organizational Development"
+  institucion: "Capacitarte"
+
+- id: agiles
+  tipo: complementaria
+  anio: "2021"
+  titulo_es: "Metodologías Ágiles"
+  titulo_en: "Agile Methodologies"
+  institucion: "Universidad Blas Pascal"

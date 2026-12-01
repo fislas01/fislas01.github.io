@@ -1,0 +1,37 @@
+# Herramientas agrupadas por dominio. Sin niveles ni porcentajes, a propósito.
+
+- id: autoria
+  dominio_es: "Autoría e-learning"
+  dominio_en: "E-learning authoring"
+  items_es: ["Articulate Rise 360", "iSpring Suite", "Genially", "Canva", "SCORM", "Articulate Storyline (en exploración)"]
+  items_en: ["Articulate Rise 360", "iSpring Suite", "Genially", "Canva", "SCORM", "Articulate Storyline (exploring)"]
+
+- id: interactivos
+  dominio_es: "Componentes interactivos"
+  dominio_en: "Interactive components"
+  items_es: ["HTML", "CSS", "JavaScript", "Bloques a medida para Rise"]
+  items_en: ["HTML", "CSS", "JavaScript", "Custom blocks for Rise"]
+
+- id: plataformas
+  dominio_es: "Plataformas de aprendizaje"
+  dominio_en: "Learning platforms"
+  items_es: ["Moodle", "Canvas LMS", "Salesforce"]
+  items_en: ["Moodle", "Canvas LMS", "Salesforce"]
+
+- id: automatizacion
+  dominio_es: "Automatización y procesos"
+  dominio_en: "Automation and processes"
+  items_es: ["Power Automate", "Copilot Studio", "SharePoint", "Microsoft Forms", "Airtable", "Lovable"]
+  items_en: ["Power Automate", "Copilot Studio", "SharePoint", "Microsoft Forms", "Airtable", "Lovable"]
+
+- id: ia
+  dominio_es: "IA generativa"
+  dominio_en: "Generative AI"
+  items_es: ["Imágenes con FLUX", "Video con avatares (HeyGen)", "Guiones y contenidos"]
+  items_en: ["Images with FLUX", "Avatar video (HeyGen)", "Scripts and content"]
+
+- id: gestion
+  dominio_es: "Gestión"
+  dominio_en: "Management"
+  items_es: ["Kanban", "Scrumban", "Relevamiento de necesidades", "Fichas de especificación de cursos"]
+  items_en: ["Kanban", "Scrumban", "Training needs analysis", "Course specification templates"]

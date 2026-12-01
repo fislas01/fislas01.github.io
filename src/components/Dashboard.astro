@@ -1,0 +1,369 @@
+---
+// Demo de Learning Analytics con datos ficticios.
+import data from '../data/analytics-demo.json';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const s = {
+  es: {
+    aviso: 'Datos ficticios. Esta demo muestra cómo analizo información de capacitación; no corresponde a ninguna organización.',
+    bajada: 'Un tablero sirve si alguien decide algo con él. Filtrá por puesto, pasá el cursor o el foco por los puntos y mirá cómo cada indicador termina en una acción.',
+    filtroAria: 'Filtrar por puesto',
+    roles: { todos: 'Todos los puestos', vendedor: 'Vendedores', cajero: 'Cajeros', deposito: 'Depósito', gerente: 'Gerentes' },
+    kpis: { inscripciones: 'Inscripciones', completitud: 'Completitud', satisfaccion: 'Satisfacción promedio', duracion: 'Duración media por curso' },
+    min: 'min',
+    sobre5: 'sobre 5',
+    rankingTitulo: 'Completitud por curso',
+    rankingSub: 'Porcentaje de inscripciones que terminaron el curso. Meta: 75%.',
+    bajoMeta: 'Debajo de la meta',
+    enMeta: 'En la meta o arriba',
+    scatterTitulo: 'Satisfacción y completitud',
+    scatterSub: 'Cada punto es un curso. Las líneas marcan la meta de completitud (75%) y la referencia de satisfacción (4,0).',
+    ejeX: 'Completitud (%)',
+    ejeY: 'Satisfacción (1 a 5)',
+    cuadrantes: ['Gustan pero no se terminan', 'Funcionan', 'Revisar contenido y formato', 'Se completan por obligación'],
+    tabla: 'Ver los datos en una tabla',
+    cols: ['Curso', 'Inscripciones', 'Completitud', 'Satisfacción', 'Duración'],
+    recTitulo: 'Tres decisiones a partir de los datos',
+    dato: 'Dato observado', interp: 'Interpretación', accion: 'Acción',
+    recs: [
+      ['“Atención al cliente en caja” tiene la satisfacción más alta (4,6), pero solo el 58% lo termina. Dura 45 minutos.',
+       'El contenido sirve; el formato no entra en un turno de caja.',
+       'Dividirlo en 3 cápsulas de 15 minutos y comparar la completitud en el próximo ciclo.'],
+      ['“Garantía extendida” queda debajo de las dos metas: 56% de completitud y 3,4 de satisfacción.',
+       'No es solo un problema de formato: el contenido no conecta con la venta real.',
+       'Rediseñarlo con escenarios de venta y validarlo con dos gerentes antes de relanzar.'],
+      ['“Seguridad en depósito” tiene 95% de completitud y 3,5 de satisfacción.',
+       'Se completa porque es obligatorio, pero quien ya conoce el tema no aprende nada nuevo.',
+       'Agregar una evaluación inicial: quien la aprueba pasa directo a los temas que no domina.'],
+    ],
+  },
+  en: {
+    aviso: 'Sample data. This demo shows how I analyze training data; it does not belong to any organization.',
+    bajada: 'A dashboard is only useful if someone makes a decision with it. Filter by role, hover or focus the dots, and see how each metric ends in an action.',
+    filtroAria: 'Filter by role',
+    roles: { todos: 'All roles', vendedor: 'Sales staff', cajero: 'Cashiers', deposito: 'Warehouse', gerente: 'Managers' },
+    kpis: { inscripciones: 'Enrollments', completitud: 'Completion', satisfaccion: 'Average satisfaction', duracion: 'Average course length' },
+    min: 'min',
+    sobre5: 'out of 5',
+    rankingTitulo: 'Completion by course',
+    rankingSub: 'Share of enrollments that finished the course. Target: 75%.',
+    bajoMeta: 'Below target',
+    enMeta: 'At or above target',
+    scatterTitulo: 'Satisfaction and completion',
+    scatterSub: 'Each dot is a course. Lines mark the completion target (75%) and the satisfaction benchmark (4.0).',
+    ejeX: 'Completion (%)',
+    ejeY: 'Satisfaction (1 to 5)',
+    cuadrantes: ['Liked but not finished', 'Working well', 'Review content and format', 'Finished because required'],
+    tabla: 'View the data as a table',
+    cols: ['Course', 'Enrollments', 'Completion', 'Satisfaction', 'Length'],
+    recTitulo: 'Three decisions from the data',
+    dato: 'Observed data', interp: 'Interpretation', accion: 'Action',
+    recs: [
+      ['“Customer service at checkout” has the highest satisfaction (4.6), but only 58% finish it. It takes 45 minutes.',
+       'The content works; the format does not fit into a checkout shift.',
+       'Split it into three 15-minute modules and compare completion in the next cycle.'],
+      ['“Extended warranty” misses both targets: 56% completion and 3.4 satisfaction.',
+       'This is not just a format issue: the content does not connect with real sales.',
+       'Redesign it around sales scenarios and validate it with two managers before relaunching.'],
+      ['“Warehouse safety” has 95% completion and 3.5 satisfaction.',
+       'People finish it because it is required, but those who already know the topic learn nothing new.',
+       'Add a pre-test: people who pass it go straight to the topics they have not mastered.'],
+    ],
+  },
+}[lang];
+
+// Tabla completa (todos los puestos), para lectores de pantalla y para quien navega sin JavaScript.
+const filas = data.cursos.map((c) => {
+  const vals = Object.values(c.datos) as number[][];
+  const ins = vals.reduce((a, v) => a + v[0], 0);
+  const comp = vals.reduce((a, v) => a + v[1], 0);
+  const sat = vals.reduce((a, v) => a + v[1] * v[2], 0) / comp;
+  return { nombre: (c as any)[lang], ins, pct: Math.round((comp / ins) * 100), sat, dur: c.duracion };
+});
+const fmt = (n: number, d = 0) => n.toLocaleString(lang === 'es' ? 'es-AR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+---
+<div class="dash" data-dash data-lang={lang}>
+  <p class="aviso"><span aria-hidden="true">◇</span> {s.aviso}</p>
+  <p class="lead">{s.bajada}</p>
+
+  <div class="roles" role="group" aria-label={s.filtroAria} data-roles>
+    {Object.entries(s.roles).map(([k, v], i) => (
+      <button type="button" data-rol={k} aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>
+    ))}
+  </div>
+
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span class="kpi-l">{s.kpis.inscripciones}</span><span class="kpi-v" data-kpi="ins">—</span></div>
+    <div class="kpi"><span class="kpi-l">{s.kpis.completitud}</span><span class="kpi-v" data-kpi="pct">—</span></div>
+    <div class="kpi"><span class="kpi-l">{s.kpis.satisfaccion}</span><span class="kpi-v" data-kpi="sat">—</span></div>
+    <div class="kpi"><span class="kpi-l">{s.kpis.duracion}</span><span class="kpi-v" data-kpi="dur">—</span></div>
+  </div>
+
+  <div class="paneles">
+    <figure class="panel">
+      <figcaption><span class="p-t">{s.rankingTitulo}</span><span class="p-s">{s.rankingSub}</span></figcaption>
+      <ul class="leyenda" aria-hidden="true">
+        <li><span class="sw sw-1"></span>{s.enMeta}</li>
+        <li><span class="sw sw-2"></span>{s.bajoMeta}</li>
+      </ul>
+      <ol class="ranking" data-ranking></ol>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="p-t">{s.scatterTitulo}</span><span class="p-s">{s.scatterSub}</span></figcaption>
+      <div class="scatter" data-scatter></div>
+    </figure>
+  </div>
+
+  <details class="tabla">
+    <summary>{s.tabla}</summary>
+    <div class="tabla-scroll">
+      <table>
+        <caption class="visually-hidden">{s.rankingTitulo} · {s.roles.todos}</caption>
+        <thead><tr>{s.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {filas.map((f) => (
+            <tr><th scope="row">{f.nombre}</th><td>{fmt(f.ins)}</td><td>{f.pct}%</td><td>{fmt(f.sat, 1)}</td><td>{f.dur} {s.min}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3 class="rec-t">{s.recTitulo}</h3>
+  <ol class="recs">
+    {s.recs.map((r) => (
+      <li>
+        <dl>
+          <div><dt>{s.dato}</dt><dd>{r[0]}</dd></div>
+          <div><dt>{s.interp}</dt><dd>{r[1]}</dd></div>
+          <div class="acc"><dt>{s.accion}</dt><dd>{r[2]}</dd></div>
+        </dl>
+      </li>
+    ))}
+  </ol>
+  <div class="tip" role="tooltip" data-tip hidden></div>
+</div>
+
+<script type="application/json" id="dash-data" set:html={JSON.stringify({ data, s })}></script>
+
+<script>
+  type Fila = { id: string; nombre: string; corto: string; ins: number; comp: number; pct: number; sat: number; dur: number };
+  const raiz = document.querySelector<HTMLElement>('[data-dash]');
+  const json = document.getElementById('dash-data');
+  if (raiz && json) {
+    const { data, s } = JSON.parse(json.textContent || '{}');
+    const lang = raiz.dataset.lang as 'es' | 'en';
+    const loc = lang === 'es' ? 'es-AR' : 'en-US';
+    const fmt = (n: number, d = 0) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+    const META = data.meta_completitud as number;
+    const META_SAT = data.meta_satisfaccion as number;
+    const tip = raiz.querySelector<HTMLElement>('[data-tip]')!;
+    let rol = 'todos';
+
+    const calcular = (): Fila[] =>
+      data.cursos
+        .map((c: any) => {
+          const entradas = Object.entries(c.datos).filter(([r]) => rol === 'todos' || r === rol) as [string, number[]][];
+          if (!entradas.length) return null;
+          const ins = entradas.reduce((a, [, v]) => a + v[0], 0);
+          const comp = entradas.reduce((a, [, v]) => a + v[1], 0);
+          const sat = entradas.reduce((a, [, v]) => a + v[1] * v[2], 0) / comp;
+          return { id: c.id, nombre: c[lang], corto: c[`corto_${lang}`] ?? c[lang], ins, comp, pct: (comp / ins) * 100, sat, dur: c.duracion };
+        })
+        .filter(Boolean) as Fila[];
+
+    const mostrarTip = (html: string, x: number, y: number) => {
+      tip.innerHTML = html;
+      tip.hidden = false;
+      const r = raiz.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      let left = x - r.left + 12;
+      if (left + w > r.width) left = x - r.left - w - 12;
+      tip.style.left = `${Math.max(0, left)}px`;
+      tip.style.top = `${y - r.top + 12}px`;
+    };
+    const ocultarTip = () => { tip.hidden = true; };
+    const tipHtml = (f: Fila) =>
+      `<strong>${f.nombre}</strong><span>${s.cols[2]}: ${fmt(f.pct)}%</span><span>${s.cols[3]}: ${fmt(f.sat, 1)}</span><span>${s.cols[1]}: ${fmt(f.ins)} · ${f.dur} ${s.min}</span>`;
+
+    const kpis = (filas: Fila[]) => {
+      const ins = filas.reduce((a, f) => a + f.ins, 0);
+      const comp = filas.reduce((a, f) => a + f.comp, 0);
+      const sat = filas.reduce((a, f) => a + f.comp * f.sat, 0) / comp;
+      const dur = filas.reduce((a, f) => a + f.dur, 0) / filas.length;
+      const set = (k: string, v: string) => { const el = raiz.querySelector(`[data-kpi="${k}"]`); if (el) el.textContent = v; };
+      set('ins', fmt(ins));
+      set('pct', `${fmt((comp / ins) * 100)}%`);
+      set('sat', `${fmt(sat, 1)} ${s.sobre5}`);
+      set('dur', `${fmt(dur)} ${s.min}`);
+    };
+
+    const ranking = (filas: Fila[]) => {
+      const ol = raiz.querySelector<HTMLElement>('[data-ranking]')!;
+      const orden = [...filas].sort((a, b) => b.pct - a.pct);
+      ol.innerHTML = orden
+        .map((f) => {
+          const bajo = f.pct < META;
+          return `<li tabindex="0" data-id="${f.id}" aria-label="${f.nombre}: ${fmt(f.pct)}%${bajo ? ', ' + s.bajoMeta.toLowerCase() : ''}">
+            <span class="r-n">${f.nombre}</span>
+            <span class="r-track"><span class="r-bar${bajo ? ' bajo' : ''}" style="width:${f.pct}%"></span><span class="r-meta" style="left:${META}%"></span></span>
+            <span class="r-v">${fmt(f.pct)}%</span></li>`;
+        })
+        .join('');
+      ol.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const f = orden.find((x) => x.id === li.dataset.id)!;
+        li.addEventListener('pointermove', (e) => mostrarTip(tipHtml(f), e.clientX, e.clientY));
+        li.addEventListener('pointerleave', ocultarTip);
+        li.addEventListener('focus', () => { const r = li.getBoundingClientRect(); mostrarTip(tipHtml(f), r.left + r.width / 2, r.bottom - 8); });
+        li.addEventListener('blur', ocultarTip);
+      });
+    };
+
+    const scatter = (filas: Fila[]) => {
+      const cont = raiz.querySelector<HTMLElement>('[data-scatter]')!;
+      const W = Math.max(280, cont.clientWidth);
+      const H = Math.round(Math.min(380, Math.max(260, W * 0.72)));
+      const m = { t: 16, r: 16, b: 44, l: 44 };
+      const x0 = 40, x1 = 100, y0 = 3, y1 = 5;
+      const sx = (v: number) => m.l + ((v - x0) / (x1 - x0)) * (W - m.l - m.r);
+      const sy = (v: number) => H - m.b - ((v - y0) / (y1 - y0)) * (H - m.t - m.b);
+      const ns = 'http://www.w3.org/2000/svg';
+      let g = '';
+      for (let v = 40; v <= 100; v += 20) g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${H - m.b}" class="grid"/><text x="${sx(v)}" y="${H - m.b + 18}" text-anchor="middle" class="ax">${v}</text>`;
+      for (let v = 3; v <= 5; v += 0.5) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" class="grid"/><text x="${m.l - 8}" y="${sy(v) + 4}" text-anchor="end" class="ax">${fmt(v, 1)}</text>`;
+      g += `<line x1="${sx(META)}" x2="${sx(META)}" y1="${m.t}" y2="${H - m.b}" class="ref"/>`;
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(META_SAT)}" y2="${sy(META_SAT)}" class="ref"/>`;
+      const q = s.cuadrantes;
+      const angosto = W < 440;
+      // En pantallas angostas los nombres de cuadrante van debajo del gráfico, no adentro.
+      if (!angosto) {
+        g += `<text x="${m.l + 6}" y="${m.t + 14}" class="quad">${q[0]}</text>`;
+        g += `<text x="${W - m.r - 6}" y="${m.t + 14}" text-anchor="end" class="quad">${q[1]}</text>`;
+        g += `<text x="${m.l + 6}" y="${H - m.b - 8}" class="quad">${q[2]}</text>`;
+        g += `<text x="${W - m.r - 6}" y="${H - m.b - 8}" text-anchor="end" class="quad">${q[3]}</text>`;
+      }
+      g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle" class="ax-t">${s.ejeX}</text>`;
+      g += `<text transform="translate(12 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle" class="ax-t">${s.ejeY}</text>`;
+      const fuera = (f: Fila) => f.pct < META || f.sat < META_SAT;
+      filas.forEach((f) => {
+        const cx = sx(f.pct), cy = sy(f.sat);
+        g += `<g class="pt${fuera(f) ? ' alerta' : ''}" tabindex="0" role="img" data-id="${f.id}" aria-label="${f.nombre}: ${fmt(f.pct)}%, ${fmt(f.sat, 1)}">
+          <circle cx="${cx}" cy="${cy}" r="14" class="hit"/><circle cx="${cx}" cy="${cy}" r="6" class="dot"/></g>`;
+        if (fuera(f)) {
+          const texto = angosto ? f.corto : f.nombre;
+          const der = cx > W * 0.62;
+          // A la derecha la etiqueta va arriba del punto; a la izquierda, al costado.
+          if (der) g += `<text x="${cx}" y="${cy - 12}" text-anchor="end" class="lbl">${texto}</text>`;
+          else g += `<text x="${cx + 11}" y="${cy + 4}" class="lbl">${texto}</text>`;
+        }
+      });
+      const clave = angosto
+        ? `<ul class="quads"><li>↖ ${q[0]}</li><li>↗ ${q[1]}</li><li>↙ ${q[2]}</li><li>↘ ${q[3]}</li></ul>`
+        : '';
+      cont.innerHTML = `<svg xmlns="${ns}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-label="${s.scatterTitulo}">${g}</svg>${clave}`;
+      cont.querySelectorAll<SVGGElement>('.pt').forEach((el) => {
+        const f = filas.find((x) => x.id === el.dataset.id)!;
+        el.addEventListener('pointermove', (e) => mostrarTip(tipHtml(f), e.clientX, e.clientY));
+        el.addEventListener('pointerleave', ocultarTip);
+        el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); mostrarTip(tipHtml(f), r.right, r.top); });
+        el.addEventListener('blur', ocultarTip);
+      });
+    };
+
+    const render = () => { const f = calcular(); kpis(f); ranking(f); scatter(f); };
+    raiz.querySelector('[data-roles]')?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-rol]');
+      if (!b) return;
+      rol = b.dataset.rol!;
+      raiz.querySelectorAll('[data-roles] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ocultarTip();
+      render();
+    });
+    let ancho = 0;
+    new ResizeObserver(() => {
+      const w = raiz.querySelector<HTMLElement>('[data-scatter]')!.clientWidth;
+      if (Math.abs(w - ancho) > 4) { ancho = w; scatter(calcular()); }
+    }).observe(raiz.querySelector('[data-scatter]')!);
+    render();
+  }
+</script>
+
+<style>
+  .dash { position: relative; }
+  .aviso {
+    display: inline-flex; gap: 0.5rem; align-items: baseline; margin: 0 0 1.25rem;
+    padding: 0.55rem 0.9rem; border: 1px dashed var(--ink-3); border-radius: 8px;
+    font-size: 0.9rem; color: var(--ink-2); background: var(--surface);
+  }
+  .roles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+  .roles button {
+    min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
+    font: 500 0.92rem/1 var(--font-body); color: var(--ink-2); background: transparent; border: 1px solid var(--line);
+  }
+  .roles button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (min-width: 800px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: var(--surface); padding: 1rem 1.1rem; display: grid; gap: 0.25rem; }
+  .kpi-l { font-size: 0.82rem; color: var(--ink-3); }
+  .kpi-v { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .paneles { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  @media (min-width: 960px) { .paneles { grid-template-columns: 1fr 1fr; } }
+  .panel { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
+  figcaption { display: grid; gap: 0.2rem; margin-bottom: 0.9rem; }
+  .p-t { font-weight: 600; }
+  .p-s { font-size: 0.88rem; color: var(--ink-3); }
+  .leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 0.9rem; padding: 0; font-size: 0.82rem; color: var(--ink-2); }
+  .leyenda li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .sw-1 { background: var(--chart-1); }
+  .sw-2 { background: var(--chart-2); }
+  :global(.ranking) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  :global(.ranking li) { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'n v' 't t'; gap: 0.2rem 0.75rem; align-items: center; border-radius: 6px; padding: 0.15rem 0.25rem; }
+  :global(.ranking li:hover), :global(.ranking li:focus-visible) { background: var(--surface-2); }
+  @media (min-width: 560px) { :global(.ranking li) { grid-template-columns: 11rem 1fr 3rem; grid-template-areas: 'n t v'; } }
+  :global(.r-n) { grid-area: n; font-size: 0.88rem; color: var(--ink-2); line-height: 1.3; }
+  :global(.r-v) { grid-area: v; font-size: 0.88rem; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+  :global(.r-track) { grid-area: t; position: relative; height: 14px; }
+  :global(.r-bar) { position: absolute; inset: 0 auto 0 0; background: var(--chart-1); border-radius: 0 4px 4px 0; }
+  :global(.r-bar.bajo) { background: var(--chart-2); }
+  :global(.r-meta) { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--ink-3); }
+  .scatter { width: 100%; min-height: 260px; }
+  :global(.scatter svg) { width: 100%; height: auto; overflow: visible; }
+  :global(.scatter .grid) { stroke: var(--chart-grid); stroke-width: 1; }
+  :global(.scatter .ref) { stroke: var(--ink-3); stroke-width: 1; }
+  :global(.scatter .ax) { fill: var(--ink-3); font-size: 11px; font-family: var(--font-body); }
+  :global(.scatter .ax-t) { fill: var(--ink-2); font-size: 12px; font-family: var(--font-body); }
+  :global(.scatter .quad) { fill: var(--ink-3); font-size: 11px; font-style: italic; font-family: var(--font-body); }
+  :global(.scatter .lbl) { fill: var(--ink); font-size: 12px; font-weight: 500; font-family: var(--font-body); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+  :global(.scatter .quads) { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem; font-size: 0.8rem; color: var(--ink-3); font-style: italic; }
+  :global(.scatter .hit) { fill: transparent; }
+  :global(.scatter .dot) { fill: var(--chart-1); stroke: var(--surface); stroke-width: 2; }
+  :global(.scatter .alerta .dot) { fill: var(--chart-2); }
+  :global(.scatter .pt) { cursor: pointer; outline: none; }
+  :global(.scatter .pt:focus-visible .dot) { stroke: var(--ink); stroke-width: 3; }
+  .tip {
+    position: absolute; z-index: 5; pointer-events: none; display: grid; gap: 0.1rem;
+    max-width: 16rem; padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.85rem;
+    background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  }
+  .tip[hidden] { display: none; }
+  .tabla { margin-top: 1rem; }
+  .tabla summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.95rem; min-height: 44px; display: flex; align-items: center; }
+  .tabla-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 32rem; }
+  th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); }
+  td { font-variant-numeric: tabular-nums; }
+  thead th { color: var(--ink-3); font-weight: 600; font-size: 0.82rem; }
+  tbody th { font-weight: 500; }
+  .rec-t { margin-top: 2.5rem; }
+  .recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: rec; }
+  @media (min-width: 960px) { .recs { grid-template-columns: repeat(3, 1fr); } }
+  .recs li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; counter-increment: rec; }
+  .recs li::before { content: '0' counter(rec); font-family: var(--font-display); color: var(--amber); }
+  .recs dl { margin: 0.5rem 0 0; display: grid; gap: 0.8rem; }
+  .recs dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .recs dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+  .recs .acc dd { font-weight: 600; }
+</style>

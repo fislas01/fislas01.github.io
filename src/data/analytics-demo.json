@@ -1,0 +1,147 @@
+{
+  "_nota": "Datos ficticios para la demo de Learning Analytics. No corresponden a ninguna organización.",
+  "meta_completitud": 75,
+  "meta_satisfaccion": 4.0,
+  "cursos": [
+    {
+      "id": "induccion",
+      "es": "Inducción a la compañía",
+      "en": "Company onboarding",
+      "duracion": 25,
+      "datos": {
+        "vendedor": [
+          420,
+          392,
+          4.4
+        ],
+        "cajero": [
+          260,
+          241,
+          4.4
+        ],
+        "deposito": [
+          140,
+          126,
+          4.3
+        ],
+        "gerente": [
+          60,
+          58,
+          4.5
+        ]
+      }
+    },
+    {
+      "id": "caja",
+      "es": "Atención al cliente en caja",
+      "en": "Customer service at checkout",
+      "duracion": 45,
+      "datos": {
+        "cajero": [
+          260,
+          150,
+          4.6
+        ]
+      },
+      "corto_es": "Atención en caja",
+      "corto_en": "Checkout service"
+    },
+    {
+      "id": "venta",
+      "es": "Venta consultiva",
+      "en": "Consultative selling",
+      "duracion": 30,
+      "datos": {
+        "vendedor": [
+          420,
+          344,
+          4.3
+        ]
+      }
+    },
+    {
+      "id": "garantia",
+      "es": "Garantía extendida",
+      "en": "Extended warranty",
+      "duracion": 35,
+      "datos": {
+        "vendedor": [
+          420,
+          235,
+          3.4
+        ]
+      },
+      "corto_es": "Garantía",
+      "corto_en": "Warranty"
+    },
+    {
+      "id": "fraude",
+      "es": "Prevención de fraude",
+      "en": "Fraud prevention",
+      "duracion": 20,
+      "datos": {
+        "cajero": [
+          260,
+          224,
+          4.1
+        ]
+      }
+    },
+    {
+      "id": "seguridad",
+      "es": "Seguridad en depósito",
+      "en": "Warehouse safety",
+      "duracion": 25,
+      "datos": {
+        "deposito": [
+          140,
+          133,
+          3.5
+        ]
+      },
+      "corto_es": "Seguridad",
+      "corto_en": "Safety"
+    },
+    {
+      "id": "recepcion",
+      "es": "Recepción de mercadería",
+      "en": "Goods receiving",
+      "duracion": 20,
+      "datos": {
+        "deposito": [
+          140,
+          112,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "desempeno",
+      "es": "Gestión del desempeño",
+      "en": "Performance management",
+      "duracion": 40,
+      "datos": {
+        "gerente": [
+          60,
+          41,
+          4.5
+        ]
+      },
+      "corto_es": "Desempeño",
+      "corto_en": "Performance"
+    },
+    {
+      "id": "feedback",
+      "es": "Feedback efectivo",
+      "en": "Effective feedback",
+      "duracion": 30,
+      "datos": {
+        "gerente": [
+          60,
+          49,
+          4.7
+        ]
+      }
+    }
+  ]
+}

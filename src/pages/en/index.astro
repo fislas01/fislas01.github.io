@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { getEntry } from 'astro:content';
+const p = (await getEntry('perfil', 'en'))!.data as any;
+---
+<Base lang="en" title={`${p.nombre} · Learning & Development`} description={p.descripcion_seo} altPath="/">
+  <Home lang="en" />
+</Base>

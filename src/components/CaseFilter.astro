@@ -1,0 +1,42 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang];
+const opciones = ['todos', 'e-learning', 'liderazgo', 'automatizacion', 'analytics'] as const;
+---
+<div class="filtros" role="group" aria-label={t.filtrosAria} data-filtros>
+  {opciones.map((o, i) => (
+    <button type="button" data-filtro={o} aria-pressed={i === 0 ? 'true' : 'false'}>{t.filtros[o]}</button>
+  ))}
+</div>
+<p class="visually-hidden" aria-live="polite" data-filtro-estado></p>
+
+<script>
+  const grupo = document.querySelector<HTMLElement>('[data-filtros]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-cards] > li');
+  const estado = document.querySelector<HTMLElement>('[data-filtro-estado]');
+  grupo?.addEventListener('click', (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-filtro]');
+    if (!btn) return;
+    const f = btn.dataset.filtro;
+    grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let visibles = 0;
+    cards.forEach((c) => {
+      const ok = f === 'todos' || c.dataset.categoria === f;
+      c.hidden = !ok;
+      if (ok) { visibles++; c.classList.add('is-visible'); }
+    });
+    if (estado) estado.textContent = `${visibles} ${document.documentElement.lang === 'es' ? 'resultados' : 'results'}`;
+  });
+</script>
+
+<style>
+  .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .filtros button {
+    min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
+    font: 500 0.92rem/1 var(--font-body); color: var(--ink-2);
+    background: transparent; border: 1px solid var(--line); transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .filtros button:hover { border-color: var(--ink-3); color: var(--ink); }
+  .filtros button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+</style>

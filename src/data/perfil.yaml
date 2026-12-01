@@ -1,0 +1,76 @@
+# Textos generales del sitio. "es" es la versión principal; "en" es la versión en inglés.
+# Para cambiar un texto, editalo entre comillas y guardá. No cambies los nombres de la izquierda.
+
+es:
+  nombre: "Franco Islas"
+  rol: "Learning & Development · Diseño instruccional · Learning Analytics"
+  propuesta: "Convierto necesidades del negocio en experiencias de aprendizaje aplicables y medibles."
+  contexto: "7 años en capacitación corporativa: contact center, entidades empresarias y retail."
+  descripcion_seo: "Portfolio de Franco Islas, especialista en Learning & Development, diseño instruccional y learning analytics. Casos de estudio, demos interactivas y trayectoria."
+  prueba:
+    - valor: "+10.000"
+      texto: "usuarios en una plataforma de aprendizaje de alcance nacional"
+    - valor: "15 de 17"
+      texto: "líderes completaron un programa de desarrollo de 9 meses"
+    - valor: "NPS 79 → 86"
+      texto: "en los 5 meses posteriores a una migración de LMS"
+  sobre_mi:
+    - "Empecé en la operación: en 2018 atendía clientes en un contact center. En 2019 pasé al área de Capacitación de esa misma empresa, y desde entonces diseño formación para personas que trabajan en la primera línea: operadores, vendedores, cajeros, supervisores."
+    - "Esa experiencia define cómo trabajo. Parto de las situaciones reales del puesto, diseño para que lo aprendido se pueda aplicar al día siguiente y mido si funcionó. Combino pedagogía, tecnología educativa, automatización de procesos y análisis de datos."
+    - "Hoy trabajo en Capacitación y Desarrollo en una empresa de retail y curso la Maestría en Educación en la UNSAM. Busco roles de liderazgo o especialización senior en L&D, en Argentina o en remoto."
+  metodo:
+    - titulo: "Diagnóstico"
+      pregunta: "¿Qué tiene que poder hacer la persona que hoy no hace?"
+      texto: "Relevo con el área solicitante, miro datos y escucho a quienes hacen el trabajo."
+    - titulo: "Diseño"
+      pregunta: "¿Cuál es la forma más corta de llegar ahí?"
+      texto: "Defino objetivos observables, formato y actividades a partir de situaciones reales del puesto."
+    - titulo: "Implementación"
+      pregunta: "¿Cómo llega a todos sin fricción?"
+      texto: "Produzco, pruebo en PC y celular, coordino con las áreas y acompaño el lanzamiento."
+    - titulo: "Medición"
+      pregunta: "¿Funcionó y qué cambio?"
+      texto: "Sigo completitud, satisfacción y comentarios, y los convierto en decisiones para la próxima versión."
+  contacto:
+    titulo: "¿Hablamos?"
+    texto: "Estoy abierto a posiciones de liderazgo o especialización en L&D, remotas, híbridas o presenciales, con disponibilidad para relocalizarme."
+  email: "francoislas943@gmail.com"
+  linkedin: "https://www.linkedin.com/in/franco-gustavo-islas/"
+  cv: "/cv/Franco-Islas-CV-ES.pdf"
+
+en:
+  nombre: "Franco Islas"
+  rol: "Learning & Development · Instructional Design · Learning Analytics"
+  propuesta: "I turn business needs into learning experiences that people can apply and teams can measure."
+  contexto: "7 years in corporate training across contact centers, business associations and retail."
+  descripcion_seo: "Portfolio of Franco Islas, Learning & Development specialist in instructional design and learning analytics. Case studies, interactive demos and background."
+  prueba:
+    - valor: "10,000+"
+      texto: "users on a nationwide learning platform"
+    - valor: "15 of 17"
+      texto: "leaders completed a 9-month development program"
+    - valor: "NPS 79 → 86"
+      texto: "in the 5 months after an LMS migration"
+  sobre_mi:
+    - "I started on the front line: in 2018 I was handling customer calls at a contact center. In 2019 I moved into that company's Training team, and since then I have designed learning for front-line people: agents, sales staff, cashiers and supervisors."
+    - "That background shapes how I work. I start from real situations on the job, design so that people can apply what they learn the next day, and measure whether it worked. I combine pedagogy, learning technology, process automation and data analysis."
+    - "I currently work in Training & Development at a retail company and I am pursuing an MA in Education at UNSAM. I am looking for senior L&D roles, in Argentina or remote."
+  metodo:
+    - titulo: "Diagnose"
+      pregunta: "What should people be able to do that they can't do today?"
+      texto: "I talk to the requesting team, look at the data and listen to the people who do the work."
+    - titulo: "Design"
+      pregunta: "What is the shortest path to get there?"
+      texto: "I set observable objectives, format and activities based on real situations on the job."
+    - titulo: "Deliver"
+      pregunta: "How does it reach everyone without friction?"
+      texto: "I build, test on desktop and mobile, coordinate with stakeholders and support the launch."
+    - titulo: "Measure"
+      pregunta: "Did it work, and what changed?"
+      texto: "I track completion, satisfaction and feedback, and turn them into decisions for the next version."
+  contacto:
+    titulo: "Let's talk"
+    texto: "I am open to senior L&D roles, remote, hybrid or on-site, and willing to relocate."
+  email: "francoislas943@gmail.com"
+  linkedin: "https://www.linkedin.com/in/franco-gustavo-islas/"
+  cv: "/cv/Franco-Islas-CV-EN.pdf"
