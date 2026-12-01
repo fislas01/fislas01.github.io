@@ -6,13 +6,14 @@ Sitio estático hecho con [Astro](https://astro.build). El contenido (casos, for
 
 | Qué querés cambiar | Archivo |
 | --- | --- |
-| Hero, sobre mí, método, contacto, datos destacados | `src/data/perfil.yaml` |
+| Hero, diagnóstico del hero, sobre mí, método, contacto, datos destacados | `src/data/perfil.yaml` |
+| Escenario jugable (situaciones, opciones, consecuencias) | `src/data/escenario.yaml` |
 | Trayectoria laboral | `src/data/trayectoria.yaml` |
 | Formación y certificaciones | `src/data/formacion.yaml` |
 | Herramientas | `src/data/herramientas.yaml` |
 | Casos de estudio en español | `src/content/casos/es/*.md` |
 | Casos de estudio en inglés | `src/content/casos/en/*.md` |
-| CV en PDF | `public/cv/Franco-Islas-CV-ES.pdf` y `public/cv/Franco-Islas-CV-EN.pdf` |
+| CV en PDF | Contenido en `cv/contenido.mjs`; se regenera con `node cv/generar.mjs` |
 | Foto | `public/img/franco.jpg` (cuadrada, mínimo 640 × 640 px) |
 | Datos ficticios del dashboard | `src/data/analytics-demo.json` |
 

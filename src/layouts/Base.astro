@@ -58,6 +58,7 @@ const home = rutas[lang].inicio;
         <a class="brand" href={home}>Franco Islas</a>
         <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <ul class="menu">
+            <li><a href={`${home}#escenario`}>{t.nav.demo}</a></li>
             <li><a href={`${home}#casos`}>{t.nav.casos}</a></li>
             <li><a href={`${home}#metodo`}>{t.nav.metodo}</a></li>
             <li><a href={`${home}#analytics`}>{t.nav.analytics}</a></li>

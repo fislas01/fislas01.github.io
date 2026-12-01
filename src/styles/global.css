@@ -145,3 +145,7 @@ mark.pendiente {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* La banda oscura se distingue también en modo oscuro */
+:root[data-theme='dark'] .banda { --bg: #0d0f13; --surface: #171a20; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .banda { --bg: #0d0f13; --surface: #171a20; } }

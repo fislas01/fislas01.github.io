@@ -7,6 +7,35 @@ es:
   propuesta: "Convierto necesidades del negocio en experiencias de aprendizaje aplicables y medibles."
   contexto: "7 años en capacitación corporativa: contact center, entidades empresarias y retail."
   descripcion_seo: "Portfolio de Franco Islas, especialista en Learning & Development, diseño instruccional y learning analytics. Casos de estudio, demos interactivas y trayectoria."
+  diagnostico:
+    pregunta: "¿Qué está pasando en tu equipo?"
+    ayuda: "Elegí una situación y te cuento cómo la abordo."
+    opciones:
+      - id: aplicacion
+        texto: "Lo que se capacita no se aplica en el puesto"
+        respuesta: "Empiezo por las situaciones reales donde falla y diseño práctica con decisiones y consecuencias, no contenido para leer."
+        enlace: "#escenario"
+        enlace_texto: "Probá un escenario"
+      - id: lideres
+        texto: "Los líderes no tienen herramientas para gestionar"
+        respuesta: "Diseño programas con progresión y práctica sostenida, no talleres aislados. Así lo hice con 17 líderes durante 9 meses."
+        enlace: "/casos/lideres-a-distancia/"
+        enlace_texto: "Ver el caso"
+      - id: plataforma
+        texto: "La plataforma de cursos confunde o no se usa"
+        respuesta: "Primero miro qué buscan las personas y dónde se pierden. En una migración para más de 10.000 usuarios, el NPS pasó de 79 a 86."
+        enlace: "/casos/migracion-lms/"
+        enlace_texto: "Ver el caso"
+      - id: pedidos
+        texto: "Los pedidos de capacitación llegan desordenados"
+        respuesta: "Convierto el pedido en un diagnóstico: qué pasa hoy, qué tiene que cambiar y para cuándo. Lo resolví con una aplicación que desarrollé."
+        enlace: "/casos/circuito-de-solicitudes/"
+        enlace_texto: "Ver el caso"
+      - id: medicion
+        texto: "No sabemos si la capacitación funciona"
+        respuesta: "Cruzo completitud, satisfacción y comentarios, y cada indicador termina en una decisión concreta."
+        enlace: "#analytics"
+        enlace_texto: "Ver un tablero de ejemplo"
   prueba:
     - valor: "+10.000"
       texto: "usuarios en una plataforma de aprendizaje de alcance nacional"
@@ -44,6 +73,35 @@ en:
   propuesta: "I turn business needs into learning experiences that people can apply and teams can measure."
   contexto: "7 years in corporate training across contact centers, business associations and retail."
   descripcion_seo: "Portfolio of Franco Islas, Learning & Development specialist in instructional design and learning analytics. Case studies, interactive demos and background."
+  diagnostico:
+    pregunta: "What is happening in your team?"
+    ayuda: "Pick a situation and I will tell you how I approach it."
+    opciones:
+      - id: aplicacion
+        texto: "Training is not applied on the job"
+        respuesta: "I start from the real situations where things break down and design practice with decisions and consequences, not content to read."
+        enlace: "#escenario"
+        enlace_texto: "Try a scenario"
+      - id: lideres
+        texto: "Leaders lack tools to manage their teams"
+        respuesta: "I design programs with progression and sustained practice, not one-off workshops. I did this with 17 leaders over 9 months."
+        enlace: "/en/cases/leading-remote-teams/"
+        enlace_texto: "Read the case"
+      - id: plataforma
+        texto: "The learning platform is confusing or unused"
+        respuesta: "First I look at what people are looking for and where they get lost. In a migration for 10,000+ users, NPS went from 79 to 86."
+        enlace: "/en/cases/lms-migration/"
+        enlace_texto: "Read the case"
+      - id: pedidos
+        texto: "Training requests arrive disorganized"
+        respuesta: "I turn each request into a diagnosis: what is happening, what must change and by when. I solved it with an app I built."
+        enlace: "/en/cases/course-request-workflow/"
+        enlace_texto: "Read the case"
+      - id: medicion
+        texto: "We don't know if training works"
+        respuesta: "I combine completion, satisfaction and feedback, and every metric ends in a concrete decision."
+        enlace: "#analytics"
+        enlace_texto: "See a sample dashboard"
   prueba:
     - valor: "10,000+"
       texto: "users on a nationwide learning platform"

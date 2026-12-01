@@ -24,5 +24,6 @@ const perfil = defineCollection({ loader: file('src/data/perfil.yaml') });
 const trayectoria = defineCollection({ loader: file('src/data/trayectoria.yaml') });
 const formacion = defineCollection({ loader: file('src/data/formacion.yaml') });
 const herramientas = defineCollection({ loader: file('src/data/herramientas.yaml') });
+const escenario = defineCollection({ loader: file('src/data/escenario.yaml') });
 
-export const collections = { casos, perfil, trayectoria, formacion, herramientas };
+export const collections = { casos, perfil, trayectoria, formacion, herramientas, escenario };

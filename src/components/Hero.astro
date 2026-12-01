@@ -1,0 +1,202 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; p: any }
+const { lang, p } = Astro.props;
+const t = ui[lang];
+const hayCv = fs.existsSync(path.join(process.cwd(), 'public', p.cv));
+const hayFoto = fs.existsSync(path.join(process.cwd(), 'public', 'img/franco.jpg'));
+const d = p.diagnostico;
+---
+<section class="hero" aria-labelledby="hero-titulo">
+  <canvas class="hero-bg" aria-hidden="true" data-red></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="eyebrow">{p.rol}</p>
+      <h1 id="hero-titulo">{p.nombre}</h1>
+      <p class="propuesta">{p.propuesta}</p>
+      <p class="contexto">{p.contexto}</p>
+
+      <div class="ctas">
+        <a class="btn btn-primary" href="#casos">{t.verCasos}</a>
+        {hayCv
+          ? <a class="btn btn-ghost" href={p.cv} download>{t.descargarCv}</a>
+          : <a class="btn btn-ghost" href="#contacto">{t.nav.contacto}</a>}
+      </div>
+
+      <div class="diag" data-diag>
+        <p class="diag-q" id="diag-q">{d.pregunta}</p>
+        <div class="chips" role="group" aria-labelledby="diag-q">
+          {d.opciones.map((o: any) => (
+            <button type="button" class="chip" aria-pressed="false" aria-controls="diag-r" data-op={o.id}>{o.texto}</button>
+          ))}
+        </div>
+        <div class="diag-r" id="diag-r" aria-live="polite" data-r>
+          <p class="diag-ayuda">{d.ayuda}</p>
+        </div>
+        {d.opciones.map((o: any) => (
+          <div hidden data-resp={o.id}>
+            <p class="diag-resp">{o.respuesta}</p>
+            <a class="diag-link" href={o.enlace}>{o.enlace_texto} <span aria-hidden="true">→</span></a>
+          </div>
+        ))}
+      </div>
+
+    </div>
+    {hayFoto && (
+      <div class="hero-foto">
+        <div class="foto-marco">
+          <picture>
+            <source type="image/webp" srcset="/img/franco-208.webp 208w, /img/franco-480.webp 480w" sizes="(min-width: 960px) 320px, 104px" />
+            <img src="/img/franco.jpg" alt={p.nombre} width="480" height="480" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <p class="foto-nota"><span class="punto" aria-hidden="true"></span>{lang === 'es' ? 'Buenos Aires · Abierto a remoto' : 'Buenos Aires · Open to remote'}</p>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  // Diagnóstico: cada situación muestra cómo la aborda Franco y a dónde seguir leyendo.
+  const diag = document.querySelector<HTMLElement>('[data-diag]');
+  if (diag) {
+    const r = diag.querySelector<HTMLElement>('[data-r]')!;
+    diag.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+      b.addEventListener('click', () => {
+        const activo = b.getAttribute('aria-pressed') === 'true';
+        diag.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        if (activo) return;
+        b.setAttribute('aria-pressed', 'true');
+        const fuente = diag.querySelector<HTMLElement>(`[data-resp="${b.dataset.op}"]`)!;
+        r.classList.remove('on');
+        r.replaceChildren(...Array.from(fuente.children, (n) => n.cloneNode(true)));
+        requestAnimationFrame(() => r.classList.add('on'));
+      }),
+    );
+  }
+
+  // Fondo: una red de "recorridos de aprendizaje" que reacciona al cursor.
+  const cv = document.querySelector<HTMLCanvasElement>('[data-red]');
+  // En pantallas táctiles no hay cursor: el fondo se dibuja una vez y queda quieto.
+  const quieto = matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
+  if (cv) {
+    const ctx = cv.getContext('2d')!;
+    let w = 0, h = 0, dpr = 1, nodos: { x: number; y: number; vx: number; vy: number }[] = [];
+    let mx = -9999, my = -9999, visible = true, raf = 0;
+    const color = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0f6e6e';
+    let c = color();
+    const medir = () => {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = r.width; h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(quieto ? 40 : 90, (w * h) / 14000));
+      nodos = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25 }));
+    };
+    const dibujar = () => {
+      ctx.clearRect(0, 0, w, h);
+      const D = 130;
+      for (let i = 0; i < nodos.length; i++) {
+        const a = nodos[i];
+        for (let j = i + 1; j < nodos.length; j++) {
+          const b = nodos[j];
+          const dx = a.x - b.x, dy = a.y - b.y, dist = Math.hypot(dx, dy);
+          if (dist < D) {
+            ctx.globalAlpha = (1 - dist / D) * 0.35;
+            ctx.strokeStyle = c; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(a.x - mx, a.y - my);
+        if (dm < 170) {
+          ctx.globalAlpha = (1 - dm / 170) * 0.7;
+          ctx.strokeStyle = c; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
+        }
+        ctx.globalAlpha = dm < 170 ? 0.9 : 0.5;
+        ctx.fillStyle = c;
+        ctx.beginPath(); ctx.arc(a.x, a.y, dm < 170 ? 2.6 : 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    const mover = () => {
+      for (const a of nodos) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+      }
+    };
+    const loop = () => { if (!visible) return; mover(); dibujar(); raf = requestAnimationFrame(loop); };
+    const iniciar = () => {
+      medir(); dibujar();
+      if (quieto) return;
+      raf = requestAnimationFrame(loop);
+      cv.parentElement!.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+      cv.parentElement!.addEventListener('pointerleave', () => { mx = my = -9999; });
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(loop); }).observe(cv);
+      document.addEventListener('visibilitychange', () => { visible = !document.hidden; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(loop); });
+    };
+    let ancho = innerWidth;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - ancho) > 40) { ancho = innerWidth; medir(); dibujar(); } });
+    new MutationObserver(() => { c = color(); dibujar(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    ('requestIdleCallback' in window ? (window as any).requestIdleCallback : setTimeout)(iniciar);
+  }
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.15) 0%, rgba(0,0,0,.25) 40%, #000 75%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,.15) 0%, rgba(0,0,0,.25) 40%, #000 75%);
+  }
+  .hero-grid { position: relative; display: grid; gap: 2rem; padding-block: clamp(2rem, 6vw, 4rem) clamp(2.5rem, 6vw, 4rem); }
+  @media (min-width: 960px) { .hero-bg { opacity: 1; } .hero-grid { grid-template-columns: 1fr 22rem; gap: 4rem; align-items: center; } }
+  .hero-txt { min-width: 0; }
+  h1 { margin-bottom: 0.3em; }
+  .propuesta { font-family: var(--font-display); font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.3; max-width: 30ch; margin-bottom: 0.7em; font-variation-settings: 'opsz' 48; }
+  .contexto { color: var(--ink-2); max-width: 46ch; }
+
+  .diag {
+    margin-top: 2rem; padding: 1.25rem; border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid var(--line); max-width: 44rem;
+  }
+  .diag-q { font-weight: 650; margin: 0 0 0.8rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    min-height: 40px; padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; text-align: left;
+    font: 500 0.9rem/1.3 var(--font-body); color: var(--ink-2); background: var(--bg); border: 1px solid var(--line);
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-1px); }
+  .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .diag-r { margin-top: 1rem; min-height: 4.5rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+  .diag-r :global(p) { margin: 0 0 0.5rem; }
+  .diag-ayuda { color: var(--ink-3); font-size: 0.95rem; }
+  .diag-r :global(.diag-resp) { font-size: 1.02rem; }
+  .diag-r :global(.diag-link) { font-weight: 600; display: inline-flex; gap: 0.35rem; padding-block: 0.3rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .diag-r { transition: opacity .35s ease, transform .35s ease; }
+    .diag-r:not(.on):has(.diag-resp) { opacity: 0; transform: translateY(6px); }
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+  .hero-foto { order: -1; display: flex; align-items: center; gap: 1rem; }
+  .foto-marco { position: relative; width: 104px; flex: none; }
+  .foto-marco img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; position: relative; z-index: 1; border: 3px solid var(--bg); }
+  .foto-marco::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .foto-nota { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--ink-2); margin: 0; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--chart-1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--chart-1) 25%, transparent); }
+  @media (min-width: 960px) {
+    .hero-foto { order: 0; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .foto-marco { width: 100%; max-width: 20rem; }
+    .foto-marco img { border-radius: 24px 120px 24px 24px; border-width: 0; }
+    .foto-marco::before { inset: 18px -18px -18px 18px; border-radius: 24px 120px 24px 24px; border: 0; background: var(--accent-soft); z-index: 0; }
+  }
+</style>

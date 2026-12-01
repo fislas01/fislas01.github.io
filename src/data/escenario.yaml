@@ -1,0 +1,193 @@
+# Escenario de decisión jugable (contenido ficticio, basado en situaciones frecuentes del retail).
+# Cada decisión cambia tres indicadores que empiezan en 50: cliente, procedimiento y fila.
+# "siguiente" indica a qué situación lleva cada opción; "fin" termina el escenario.
+
+es:
+  titulo: "Probá una experiencia de aprendizaje"
+  bajada: "Un escenario de decisión como los que diseño en Articulate Rise. No hay respuestas en rojo: cada decisión tiene una consecuencia, como en el puesto real."
+  rol: "Sos cajero en una tienda de tecnología."
+  empezar: "Empezar"
+  continuar: "Continuar"
+  reiniciar: "Volver a empezar"
+  paso: "Decisión"
+  de: "de"
+  indicadores:
+    cliente: "Experiencia del cliente"
+    procedimiento: "Procedimiento"
+    fila: "Fila"
+  nodos:
+    inicio:
+      contexto: "Son las 18:40. Hay 6 personas en la fila."
+      texto: "Martín llega a tu caja con un televisor que compró hace 10 días. Dice que la imagen se corta y quiere que le devuelvan el dinero."
+      opciones:
+        - texto: "Le explico que las devoluciones no se hacen en caja y le indico que vaya a Atención al cliente."
+          efecto: { cliente: -15, procedimiento: 10, fila: 15 }
+          feedback: "El procedimiento es correcto y la fila avanza, pero Martín siente que lo sacás de encima. Informar no es lo mismo que acompañar."
+          siguiente: derivado
+        - texto: "Lo escucho, le pido el ticket y llamo al responsable de sector para que lo atienda mientras sigo cobrando."
+          efecto: { cliente: 15, procedimiento: 15, fila: 10 }
+          feedback: "Escuchaste, pediste lo necesario y activaste a quien puede resolver, sin frenar la fila."
+          siguiente: espera
+        - texto: "Hago la devolución en el momento para no demorar a nadie."
+          efecto: { cliente: 10, procedimiento: -25, fila: -10 }
+          feedback: "La intención es buena, pero una devolución sin revisar el producto ni pedir autorización te expone a vos y a la tienda."
+          siguiente: bloqueo
+    derivado:
+      contexto: "Martín no se mueve de la caja."
+      texto: "«Ya hice 15 minutos de fila, ¿y ahora tengo que hacer otra?»"
+      opciones:
+        - texto: "Le indico dónde queda Atención al cliente y llamo al siguiente."
+          efecto: { cliente: -20, procedimiento: 0, fila: 10 }
+          feedback: "La fila avanza, pero perdiste a Martín. Es probable que lo cuente en una reseña."
+          siguiente: fin
+        - texto: "Me disculpo por la espera, aviso a Atención al cliente que lo reciban sin volver a hacer fila y le digo a quién buscar."
+          efecto: { cliente: 20, procedimiento: 5, fila: 0 }
+          feedback: "Recuperaste la situación: reconociste su molestia y le ahorraste otra espera con una acción concreta."
+          siguiente: fin
+    espera:
+      contexto: "Pasan 5 minutos y el responsable todavía no llega."
+      texto: "Martín te mira impaciente: «¿Me van a devolver la plata o no?»"
+      opciones:
+        - texto: "Le digo que no depende de mí."
+          efecto: { cliente: -15, procedimiento: 0, fila: 0 }
+          feedback: "Es cierto, pero cierra la conversación. Martín queda sin información y más ansioso."
+          siguiente: fin
+        - texto: "Le explico qué va a pasar: el responsable revisa el producto y le presenta las opciones. Le aviso que llega en unos minutos."
+          efecto: { cliente: 15, procedimiento: 5, fila: 0 }
+          feedback: "Anticipar el proceso baja la ansiedad, y no prometiste algo que no podés garantizar."
+          siguiente: fin
+        - texto: "Sigo cobrando sin responderle para no demorar la fila."
+          efecto: { cliente: -20, procedimiento: 0, fila: 5 }
+          feedback: "La fila gana unos segundos, pero ignorar a un cliente molesto casi siempre hace escalar el conflicto."
+          siguiente: fin
+    bloqueo:
+      contexto: "El sistema pide un código de autorización de supervisor que no tenés."
+      texto: "La caja queda bloqueada y la fila empieza a protestar."
+      opciones:
+        - texto: "Cancelo la operación, le explico a Martín el paso correcto y llamo al responsable."
+          efecto: { cliente: 0, procedimiento: 20, fila: -5 }
+          feedback: "Reconocer el error a tiempo y volver al procedimiento es una decisión madura. Costó tiempo, pero evitaste un problema mayor."
+          siguiente: fin
+        - texto: "Le pido el código a un compañero para destrabar la caja."
+          efecto: { cliente: 5, procedimiento: -20, fila: 5 }
+          feedback: "La caja se destraba, pero usar un código ajeno rompe un control de seguridad y compromete a los dos."
+          siguiente: fin
+  finales:
+    equilibrio:
+      titulo: "Resolviste con equilibrio"
+      texto: "Cuidaste al cliente sin saltear el procedimiento ni frenar la fila. Es exactamente lo que se busca en el puesto."
+    riesgo:
+      titulo: "Rápido, pero riesgoso"
+      texto: "Priorizaste resolver en el momento y el procedimiento quedó comprometido. En caja, ese atajo suele volver como problema."
+    cliente:
+      titulo: "Eficiente, pero perdiste al cliente"
+      texto: "La operación siguió su curso, pero Martín se fue molesto. Escuchar y anticipar los pasos cuesta segundos y cambia la experiencia."
+    mejora:
+      titulo: "Buen intento, con margen de mejora"
+      texto: "Tomaste decisiones razonables. Probá otro camino para ver cómo cambian los tres indicadores."
+  aprendizaje_titulo: "Qué entrena este escenario"
+  aprendizaje:
+    - "Escuchar antes de responder."
+    - "Activar a quien puede resolver, sin frenar la operación."
+    - "Sostener el procedimiento bajo presión."
+  diseno_titulo: "Decisiones de diseño"
+  diseno:
+    - "Consecuencias en lugar de «correcto» o «incorrecto»: así se aprende en el puesto real."
+    - "Tres indicadores en tensión, porque ninguna decisión mejora todo a la vez."
+    - "Situaciones breves y concretas, pensadas para cursarse en un celular entre tareas."
+  aviso: "Contenido ficticio, sin datos ni procedimientos de ninguna empresa."
+
+en:
+  titulo: "Try a learning experience"
+  bajada: "A decision scenario like the ones I build in Articulate Rise. No red wrong answers: every decision has a consequence, just like on the job."
+  rol: "You are a cashier at an electronics store."
+  empezar: "Start"
+  continuar: "Continue"
+  reiniciar: "Start over"
+  paso: "Decision"
+  de: "of"
+  indicadores:
+    cliente: "Customer experience"
+    procedimiento: "Procedure"
+    fila: "Queue"
+  nodos:
+    inicio:
+      contexto: "It is 6:40 p.m. There are 6 people in line."
+      texto: "Martín comes to your register with a TV he bought 10 days ago. He says the picture keeps cutting out and wants his money back."
+      opciones:
+        - texto: "I explain that returns are not handled at the register and send him to Customer Service."
+          efecto: { cliente: -15, procedimiento: 10, fila: 15 }
+          feedback: "The procedure is right and the line keeps moving, but Martín feels brushed off. Informing is not the same as helping."
+          siguiente: derivado
+        - texto: "I listen, ask for the receipt and call the floor supervisor to help him while I keep serving the line."
+          efecto: { cliente: 15, procedimiento: 15, fila: 10 }
+          feedback: "You listened, asked for what was needed and brought in someone who can solve it, without stopping the line."
+          siguiente: espera
+        - texto: "I process the refund right away so nobody has to wait."
+          efecto: { cliente: 10, procedimiento: -25, fila: -10 }
+          feedback: "Good intention, but a refund without checking the product or getting approval puts you and the store at risk."
+          siguiente: bloqueo
+    derivado:
+      contexto: "Martín does not move from the register."
+      texto: "“I already waited 15 minutes in line. Now I have to wait in another one?”"
+      opciones:
+        - texto: "I tell him where Customer Service is and call the next customer."
+          efecto: { cliente: -20, procedimiento: 0, fila: 10 }
+          feedback: "The line moves, but you lost Martín. He will probably mention it in a review."
+          siguiente: fin
+        - texto: "I apologize for the wait, ask Customer Service to see him without queuing again, and tell him who to look for."
+          efecto: { cliente: 20, procedimiento: 5, fila: 0 }
+          feedback: "You turned it around: you acknowledged his frustration and saved him another wait with a concrete action."
+          siguiente: fin
+    espera:
+      contexto: "Five minutes go by and the supervisor has not arrived."
+      texto: "Martín looks at you impatiently: “Am I getting my money back or not?”"
+      opciones:
+        - texto: "I tell him it is not up to me."
+          efecto: { cliente: -15, procedimiento: 0, fila: 0 }
+          feedback: "True, but it ends the conversation. Martín is left with no information and more anxious."
+          siguiente: fin
+        - texto: "I explain what happens next: the supervisor checks the product and walks him through his options. I let him know they will be there in a few minutes."
+          efecto: { cliente: 15, procedimiento: 5, fila: 0 }
+          feedback: "Explaining the process lowers anxiety, and you did not promise something you cannot guarantee."
+          siguiente: fin
+        - texto: "I keep serving the line without answering, so I don't slow it down."
+          efecto: { cliente: -20, procedimiento: 0, fila: 5 }
+          feedback: "The line gains a few seconds, but ignoring an upset customer almost always escalates the conflict."
+          siguiente: fin
+    bloqueo:
+      contexto: "The system asks for a supervisor authorization code you don't have."
+      texto: "The register is locked and people in line start complaining."
+      opciones:
+        - texto: "I cancel the transaction, explain the correct steps to Martín and call the supervisor."
+          efecto: { cliente: 0, procedimiento: 20, fila: -5 }
+          feedback: "Owning the mistake early and going back to the procedure is a mature call. It cost time, but you avoided a bigger problem."
+          siguiente: fin
+        - texto: "I ask a coworker for their code to unlock the register."
+          efecto: { cliente: 5, procedimiento: -20, fila: 5 }
+          feedback: "The register unlocks, but using someone else's code breaks a security control and puts you both at risk."
+          siguiente: fin
+  finales:
+    equilibrio:
+      titulo: "You handled it with balance"
+      texto: "You took care of the customer without skipping the procedure or stopping the line. That is exactly what the job requires."
+    riesgo:
+      titulo: "Fast, but risky"
+      texto: "You prioritized solving it on the spot and the procedure took the hit. At the register, that shortcut tends to come back as a problem."
+    cliente:
+      titulo: "Efficient, but you lost the customer"
+      texto: "The transaction moved on, but Martín left upset. Listening and explaining the next steps takes seconds and changes the experience."
+    mejora:
+      titulo: "Good attempt, with room to improve"
+      texto: "Your decisions were reasonable. Try another path to see how the three indicators change."
+  aprendizaje_titulo: "What this scenario trains"
+  aprendizaje:
+    - "Listening before answering."
+    - "Bringing in someone who can solve it, without stopping operations."
+    - "Holding the procedure under pressure."
+  diseno_titulo: "Design decisions"
+  diseno:
+    - "Consequences instead of “right” or “wrong”: that is how people learn on the job."
+    - "Three indicators in tension, because no decision improves everything at once."
+    - "Short, concrete situations, designed to be completed on a phone between tasks."
+  aviso: "Fictional content, with no data or procedures from any company."

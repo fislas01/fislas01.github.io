@@ -1,0 +1,183 @@
+---
+// Material visual de cada caso, construido con los datos reales del caso o con ejemplos ficticios rotulados.
+import type { Lang } from '../i18n/ui';
+interface Props { tipo: string; lang: Lang }
+const { tipo, lang } = Astro.props;
+const es = lang === 'es';
+
+const pasos = es
+  ? [
+      ['Quién solicita', [['Curso', 'Atención de reclamos en caja'], ['Área solicitante', 'Operaciones · Ejemplo ficticio'], ['Aprobador', 'Una sola persona con autoridad para decidir']]],
+      ['Por qué este curso', [['Situación actual (con hechos)', 'En el último trimestre aumentaron los reclamos derivados desde caja sin resolver.'], ['Comportamiento que debe cambiar', 'Que el cajero escuche, pida el ticket y active al responsable sin frenar la fila.']]],
+      ['A quién está dirigido', [['Destinatarios', 'Cajeros de todas las sucursales'], ['Carácter', 'Clave (obligatorio)']]],
+      ['Cuándo se necesita', [['Fecha de publicación', 'Dentro de 45 días'], ['Plazo mínimo', '30 días desde la aprobación: análisis, diseño, desarrollo y revisiones']]],
+      ['Material de base', [['Procesos involucrados', 'Política de cambios y devoluciones'], ['Material fuente', 'Manual de caja, enlaces a documentos internos']]],
+      ['Revisar y enviar', [['Resultado', 'El área recibe un código y un enlace para seguir su pedido en 8 estados, de "Solicitud recibida" a "Curso publicado".']]],
+    ]
+  : [
+      ['Who is requesting', [['Course', 'Handling complaints at checkout'], ['Requesting team', 'Operations · Sample data'], ['Approver', 'A single person with decision authority']]],
+      ['Why this course', [['Current situation (facts)', 'Last quarter, unresolved complaints referred from checkout went up.'], ['Behavior that must change', 'Cashiers listen, ask for the receipt and bring in the supervisor without stopping the line.']]],
+      ['Who it is for', [['Audience', 'Cashiers in every store'], ['Type', 'Key (mandatory)']]],
+      ['When it is needed', [['Publication date', 'Within 45 days'], ['Minimum lead time', '30 days from approval: analysis, design, development and reviews']]],
+      ['Source material', [['Related processes', 'Exchange and returns policy'], ['Source material', 'Checkout manual, links to internal documents']]],
+      ['Review and submit', [['Result', 'The team gets a code and a link to track the request through 8 statuses, from "Request received" to "Course published".']]],
+    ];
+---
+{tipo === 'liderazgo' && (
+  <figure class="vis">
+    <figcaption>{es ? 'El programa en números' : 'The program at a glance'}</figcaption>
+    <div class="lid">
+      <div class="lid-linea">
+        <span class="hito">{es ? 'Oct 2020' : 'Oct 2020'}</span>
+        <div class="barra"><span>{es ? '9 meses · 2 h semanales de encuentros sincrónicos' : '9 months · 2 hours of live sessions per week'}</span></div>
+        <span class="hito">2021</span>
+      </div>
+      <div class="lid-dots" role="img" aria-label={es ? '15 de 17 líderes completaron el programa' : '15 of 17 leaders completed the program'}>
+        {Array.from({ length: 17 }, (_, i) => <span class={i < 15 ? 'd on' : 'd'} style={`--i:${i}`}></span>)}
+      </div>
+      <p class="ley"><span class="li"><span class="d on"></span>{es ? 'Completaron: 15' : 'Completed: 15'}</span><span class="li"><span class="d"></span>{es ? 'Se dieron de baja por carga horaria: 2' : 'Dropped out due to workload: 2'}</span></p>
+    </div>
+  </figure>
+)}
+
+{tipo === 'e-learning' && (
+  <figure class="vis">
+    <figcaption>{es ? 'Antes y después de la migración' : 'Before and after the migration'}</figcaption>
+    <div class="nps">
+      <div class="nps-n"><span class="lbl">{es ? 'NPS antes' : 'NPS before'}</span><span class="big muted">79</span></div>
+      <svg viewBox="0 0 200 60" aria-hidden="true" class="nps-svg"><path d="M8 44 C 70 44, 120 14, 192 12" /><circle cx="8" cy="44" r="5" class="a" /><circle cx="192" cy="12" r="6" class="b" /></svg>
+      <div class="nps-n"><span class="lbl">{es ? 'NPS a los 5 meses' : 'NPS at 5 months'}</span><span class="big">86</span></div>
+    </div>
+    <p class="sub">{es ? 'Los tres recorridos que el nuevo diseño puso adelante:' : 'The three journeys the new design put first:'}</p>
+    <ol class="rec">
+      <li><span>1</span>{es ? 'Acceder a cada curso' : 'Accessing each course'}</li>
+      <li><span>2</span>{es ? 'Descargar certificados' : 'Downloading certificates'}</li>
+      <li><span>3</span>{es ? 'Encontrar recursos complementarios: notas, podcasts, videos' : 'Finding supporting resources: notes, podcasts, videos'}</li>
+    </ol>
+  </figure>
+)}
+
+{tipo === 'automatizacion' && (
+  <>
+    <figure class="vis">
+      <figcaption>{es ? 'Antes y después del circuito' : 'Before and after the workflow'}</figcaption>
+      <div class="flujos">
+        <div class="flujo">
+          <span class="tag-f">{es ? 'Antes' : 'Before'}</span>
+          <ol>
+            <li>{es ? 'Mail con la idea y pedido de reunión' : 'Email with the idea and a meeting request'}</li>
+            <li>{es ? 'Reunión para conocer lo básico' : 'Meeting to learn the basics'}</li>
+            <li>{es ? 'Definición de próximos pasos' : 'Agreeing on next steps'}</li>
+          </ol>
+        </div>
+        <div class="flujo despues">
+          <span class="tag-f">{es ? 'Después' : 'After'}</span>
+          <ol>
+            <li>{es ? 'Formulario de 6 pasos: el diagnóstico llega con el pedido' : '6-step form: the diagnosis arrives with the request'}</li>
+            <li>{es ? 'Capacitación completa el diseño (Parte B)' : 'Training completes the design (Part B)'}</li>
+            <li>{es ? 'Aprobación por una sola persona' : 'Approval by a single person'}</li>
+            <li>{es ? 'Seguimiento en 8 estados con enlace propio' : 'Tracking through 8 statuses with its own link'}</li>
+          </ol>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="vis form" data-form>
+      <figcaption>{es ? 'Recorré el formulario (réplica con datos ficticios)' : 'Walk through the form (replica with sample data)'}</figcaption>
+      <ol class="f-pasos" aria-hidden="true">
+        {pasos.map((pp, i) => <li data-p={i} class={i === 0 ? 'on' : ''}><span>{i + 1}</span><em>{pp[0]}</em></li>)}
+      </ol>
+      {pasos.map((pp, i) => (
+        <div class="f-panel" data-panel={i} hidden={i !== 0} role="group" aria-label={`${i + 1}. ${pp[0]}`}>
+          <h3 class="f-t">{i + 1}. {pp[0]}</h3>
+          {(pp[1] as string[][]).map(([l, v]) => (
+            <div class="campo"><span class="c-l">{l}</span><span class="c-v">{v}</span></div>
+          ))}
+        </div>
+      ))}
+      <div class="f-nav">
+        <button type="button" class="btn btn-ghost" data-ant disabled>← {es ? 'Atrás' : 'Back'}</button>
+        <span class="f-cont" aria-live="polite" data-cont>1 / 6</span>
+        <button type="button" class="btn btn-primary" data-sig>{es ? 'Siguiente' : 'Next'} →</button>
+      </div>
+    </figure>
+  </>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-form]').forEach((f) => {
+    const paneles = f.querySelectorAll<HTMLElement>('[data-panel]');
+    const pasos = f.querySelectorAll<HTMLElement>('[data-p]');
+    const ant = f.querySelector<HTMLButtonElement>('[data-ant]')!;
+    const sig = f.querySelector<HTMLButtonElement>('[data-sig]')!;
+    const cont = f.querySelector<HTMLElement>('[data-cont]')!;
+    let i = 0;
+    const ir = (n: number) => {
+      i = Math.max(0, Math.min(paneles.length - 1, n));
+      paneles.forEach((p, j) => (p.hidden = j !== i));
+      pasos.forEach((p, j) => { p.classList.toggle('on', j === i); p.classList.toggle('hecho', j < i); });
+      ant.disabled = i === 0;
+      sig.disabled = i === paneles.length - 1;
+      cont.textContent = `${i + 1} / ${paneles.length}`;
+    };
+    ant.addEventListener('click', () => ir(i - 1));
+    sig.addEventListener('click', () => ir(i + 1));
+  });
+</script>
+
+<style>
+  .vis { margin: 0 0 2.5rem; padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  figcaption { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem; }
+  .lid-linea { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
+  .hito { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+  .barra { min-height: 34px; padding-block: 0.4rem; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; padding-inline: 0.8rem; font-size: 0.85rem; color: var(--ink); min-width: 0; }
+  .barra span { line-height: 1.35; }
+  .lid-dots { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.4rem 0 0.8rem; }
+  .d { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink-3); }
+  .d.on { background: var(--chart-1); border-color: var(--chart-1); }
+  .ley { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; font-size: 0.88rem; color: var(--ink-2); margin: 0; }
+  .ley .d { width: 12px; height: 12px; }
+  .ley .li { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 0.8rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lid-dots .d { animation: pop .4s ease both; animation-delay: calc(var(--i) * 45ms); }
+    @keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+  }
+
+  .nps { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+  .nps-n { display: grid; gap: 0.2rem; }
+  .lbl { font-size: 0.8rem; color: var(--ink-3); }
+  .big { font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 3.5rem); line-height: 1; }
+  .big.muted { color: var(--ink-3); }
+  .nps-svg { width: 100%; height: auto; }
+  .nps-svg path { fill: none; stroke: var(--chart-1); stroke-width: 2.5; stroke-linecap: round; }
+  .nps-svg .a { fill: var(--ink-3); }
+  .nps-svg .b { fill: var(--chart-1); }
+  .sub { margin: 1.4rem 0 0.6rem; font-size: 0.92rem; color: var(--ink-2); }
+  .rec { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .rec li { display: flex; gap: 0.7rem; align-items: center; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--surface-2); font-size: 0.95rem; }
+  .rec span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 700; font-size: 0.8rem; }
+
+  .flujos { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .flujos { grid-template-columns: 1fr 1.3fr; } }
+  .flujo { border: 1px dashed var(--ink-3); border-radius: 12px; padding: 1rem; }
+  .flujo.despues { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .tag-f { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .flujo ol { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.93rem; }
+  .flujo li { margin-bottom: 0.35rem; }
+
+  .f-pasos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .f-pasos li { display: grid; gap: 0.35rem; font-size: 0.72rem; color: var(--ink-3); }
+  .f-pasos li::before { content: ''; height: 5px; border-radius: 99px; background: var(--line); transition: background-color .3s; }
+  .f-pasos li.on::before, .f-pasos li.hecho::before { background: var(--accent); }
+  .f-pasos span { display: none; }
+  .f-pasos em { font-style: normal; display: none; }
+  @media (min-width: 720px) { .f-pasos em { display: block; line-height: 1.25; } .f-pasos li.on em { color: var(--ink); font-weight: 600; } }
+  .f-panel .f-t { margin: 0 0 0.9rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 560; }
+  .campo { display: grid; gap: 0.25rem; margin-bottom: 0.8rem; }
+  .c-l { font-size: 0.82rem; font-weight: 600; color: var(--ink-2); }
+  .c-v { padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 0.95rem; }
+  .f-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .f-nav .btn { min-height: 44px; padding-inline: 1rem; }
+  .f-nav .btn:disabled { opacity: 0.4; cursor: default; }
+  .f-cont { font-size: 0.85rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+</style>

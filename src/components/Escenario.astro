@@ -1,0 +1,184 @@
+---
+// Escenario de decisión ramificado. El contenido vive en src/data/escenario.yaml.
+import { getEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const e = (await getEntry('escenario', lang))!.data as any;
+---
+<div class="esc" data-esc>
+  <div class="esc-head">
+    <h2 id="escenario-titulo" class="reveal">{e.titulo}</h2>
+    <p class="lead reveal">{e.bajada}</p>
+  </div>
+
+  <div class="esc-card reveal">
+    <div class="esc-main">
+      <div class="esc-top">
+        <span class="esc-paso" data-paso aria-hidden="true"></span>
+        <span class="esc-aviso">{e.aviso}</span>
+      </div>
+      <div class="esc-pantalla" data-pantalla aria-live="polite">
+        <p class="esc-ctx">{e.rol}</p>
+        <p class="esc-texto">{e.nodos.inicio.contexto} {e.nodos.inicio.texto}</p>
+        <button type="button" class="btn btn-primary" data-empezar>{e.empezar} <span aria-hidden="true">→</span></button>
+        <noscript><p class="esc-ctx">JavaScript</p></noscript>
+      </div>
+    </div>
+    <aside class="esc-ind" aria-label={lang === 'es' ? 'Indicadores' : 'Indicators'}>
+      {(['cliente', 'procedimiento', 'fila'] as const).map((k) => (
+        <div class="ind" data-ind={k}>
+          <div class="ind-top"><span>{e.indicadores[k]}</span><span><span class="ind-delta" data-ind-d></span> <span class="ind-v" data-ind-v>50</span></span></div>
+          <div class="ind-track"><span class="ind-bar" data-ind-bar style="width:50%"></span></div>
+        </div>
+      ))}
+    </aside>
+  </div>
+</div>
+
+<script type="application/json" id="esc-data" set:html={JSON.stringify(e)}></script>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-esc]');
+  const fuente = document.getElementById('esc-data');
+  if (raiz && fuente) {
+    const e = JSON.parse(fuente.textContent || '{}');
+    const pantalla = raiz.querySelector<HTMLElement>('[data-pantalla]')!;
+    const pasoEl = raiz.querySelector<HTMLElement>('[data-paso]')!;
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const TOTAL = 2;
+    let valores: Record<string, number> = { cliente: 50, procedimiento: 50, fila: 50 };
+    let paso = 0;
+
+    const pintar = (delta?: Record<string, number>) => {
+      for (const k of Object.keys(valores)) {
+        const box = raiz.querySelector<HTMLElement>(`[data-ind="${k}"]`)!;
+        box.querySelector<HTMLElement>('[data-ind-v]')!.textContent = String(valores[k]);
+        box.querySelector<HTMLElement>('[data-ind-bar]')!.style.width = `${valores[k]}%`;
+        const d = box.querySelector<HTMLElement>('[data-ind-d]')!;
+        const v = delta?.[k] ?? 0;
+        d.textContent = v ? (v > 0 ? `+${v}` : `${v}`) : '';
+        d.dataset.signo = v > 0 ? 'mas' : v < 0 ? 'menos' : '';
+        box.dataset.cambio = v ? (v > 0 ? 'mas' : 'menos') : '';
+      }
+    };
+
+    const enfocar = () => pantalla.querySelector<HTMLElement>('[data-foco]')?.focus();
+
+    const nodo = (id: string) => {
+      const n = e.nodos[id];
+      paso++;
+      pasoEl.textContent = `${e.paso} ${paso} ${e.de} ${TOTAL}`;
+      pantalla.innerHTML = `
+        <p class="esc-ctx">${esc(n.contexto)}</p>
+        <p class="esc-texto" tabindex="-1" data-foco>${esc(n.texto)}</p>
+        <ol class="esc-ops">${n.opciones.map((o: any, i: number) => `<li><button type="button" data-op="${i}"><span class="op-l">${String.fromCharCode(65 + i)}</span><span>${esc(o.texto)}</span></button></li>`).join('')}</ol>
+        <div class="esc-fb" data-fb hidden></div>`;
+      pantalla.querySelectorAll<HTMLButtonElement>('[data-op]').forEach((b) =>
+        b.addEventListener('click', () => elegir(n, Number(b.dataset.op), b)),
+      );
+      enfocar();
+    };
+
+    const elegir = (n: any, i: number, btn: HTMLButtonElement) => {
+      const o = n.opciones[i];
+      pantalla.querySelectorAll<HTMLButtonElement>('[data-op]').forEach((b) => {
+        b.disabled = true;
+        if (b !== btn) b.classList.add('apagada');
+      });
+      btn.classList.add('elegida');
+      for (const k of Object.keys(valores)) valores[k] = Math.max(0, Math.min(100, valores[k] + (o.efecto[k] ?? 0)));
+      pintar(o.efecto);
+      const fb = pantalla.querySelector<HTMLElement>('[data-fb]')!;
+      fb.hidden = false;
+      fb.innerHTML = `<p>${esc(o.feedback)}</p><button type="button" class="btn btn-primary" data-seguir>${esc(e.continuar)} <span aria-hidden="true">→</span></button>`;
+      const seguir = fb.querySelector<HTMLButtonElement>('[data-seguir]')!;
+      seguir.focus();
+      seguir.addEventListener('click', () => (o.siguiente === 'fin' ? final() : nodo(o.siguiente)));
+    };
+
+    const final = () => {
+      const { cliente, procedimiento, fila } = valores;
+      const clave = cliente >= 55 && procedimiento >= 55 && fila >= 55 ? 'equilibrio'
+        : procedimiento < 45 ? 'riesgo'
+        : cliente < 45 ? 'cliente' : 'mejora';
+      const f = e.finales[clave];
+      pasoEl.textContent = '';
+      pintar();
+      pantalla.innerHTML = `
+        <p class="esc-ctx">${e.paso} ${TOTAL} ${e.de} ${TOTAL} ✓</p>
+        <h3 class="esc-fin" tabindex="-1" data-foco>${esc(f.titulo)}</h3>
+        <p>${esc(f.texto)}</p>
+        <div class="esc-cols">
+          <div><h4>${esc(e.aprendizaje_titulo)}</h4><ul>${e.aprendizaje.map((x: string) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div><h4>${esc(e.diseno_titulo)}</h4><ul>${e.diseno.map((x: string) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+        <button type="button" class="btn btn-ghost" data-reiniciar>${esc(e.reiniciar)} <span aria-hidden="true">↺</span></button>`;
+      pantalla.querySelector('[data-reiniciar]')!.addEventListener('click', () => {
+        valores = { cliente: 50, procedimiento: 50, fila: 50 };
+        paso = 0;
+        pintar();
+        nodo('inicio');
+      });
+      enfocar();
+    };
+
+    raiz.querySelector('[data-empezar]')?.addEventListener('click', () => nodo('inicio'));
+  }
+</script>
+
+<style>
+  .esc-head { max-width: 46rem; }
+  .esc-card {
+    display: grid; grid-template-columns: 1fr; margin-top: 2rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 24px 60px -40px rgb(0 0 0 / 0.35);
+  }
+  @media (min-width: 900px) { .esc-card { grid-template-columns: 1fr 17rem; } }
+  .esc-main { padding: clamp(1.25rem, 4vw, 2.5rem); min-height: 22rem; display: flex; flex-direction: column; }
+  .esc-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-3); margin-bottom: 1.25rem; min-height: 1.2rem; }
+  .esc-paso { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .esc-aviso { font-style: italic; }
+  .esc-pantalla { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  :global(.esc-ctx) { margin: 0; font-size: 0.9rem; color: var(--ink-3); }
+  :global(.esc-texto) { margin: 0; font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.3; outline: none; }
+  :global(.esc-ops) { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; width: 100%; }
+  :global(.esc-ops button) {
+    width: 100%; display: flex; gap: 0.9rem; align-items: flex-start; text-align: left; cursor: pointer;
+    padding: 0.9rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: 400 0.98rem/1.45 var(--font-body); transition: border-color .2s, background-color .2s, opacity .2s, transform .2s;
+  }
+  :global(.esc-ops button:hover:not(:disabled)) { border-color: var(--accent); transform: translateX(3px); }
+  :global(.esc-ops button:disabled) { cursor: default; }
+  :global(.esc-ops .op-l) {
+    flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    border: 1px solid var(--line); font-weight: 600; font-size: 0.8rem; color: var(--ink-2);
+  }
+  :global(.esc-ops .elegida) { border-color: var(--accent); background: var(--accent-soft); }
+  :global(.esc-ops .elegida .op-l) { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  :global(.esc-ops .apagada) { opacity: 0.45; }
+  :global(.esc-fb) { width: 100%; border-left: 3px solid var(--amber); padding: 0.2rem 0 0.2rem 1rem; display: grid; gap: 1rem; justify-items: start; }
+  :global(.esc-fb p) { margin: 0; }
+  :global(.esc-fin) { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; outline: none; }
+  :global(.esc-cols) { display: grid; gap: 1.25rem; width: 100%; }
+  @media (min-width: 640px) { :global(.esc-cols) { grid-template-columns: 1fr 1fr; } }
+  :global(.esc-cols h4) { margin: 0 0 0.4rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  :global(.esc-cols ul) { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+  :global(.esc-cols li) { margin-bottom: 0.3rem; }
+
+  /* En celular los indicadores van arriba, compactos, para ver cómo cambian al decidir */
+  .esc-ind { order: -1; background: var(--surface-2); padding: 0.9rem 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; align-content: start; border-bottom: 1px solid var(--line); }
+  .esc-ind .ind-top { flex-direction: column; gap: 0.1rem; font-size: 0.74rem; line-height: 1.25; }
+  @media (min-width: 900px) {
+    .esc-ind { order: 0; grid-template-columns: 1fr; gap: 1.1rem; padding: 1.75rem; border-bottom: 0; border-left: 1px solid var(--line); }
+    .esc-ind .ind-top { flex-direction: row; font-size: 0.85rem; }
+  }
+  .ind-top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.35rem; }
+  .ind-v { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+  .ind-track { position: relative; height: 10px; border-radius: 999px; background: var(--line); }
+  .ind-bar { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--chart-1); transition: width .6s cubic-bezier(.2,.8,.2,1), background-color .3s; }
+  .ind[data-cambio='menos'] .ind-bar { background: var(--chart-2); }
+  .ind-delta { font-size: 0.78rem; font-weight: 700; margin-right: 0.25rem; }
+  .ind-delta[data-signo='mas'] { color: var(--accent); }
+  .ind-delta[data-signo='menos'] { color: var(--amber); }
+</style>

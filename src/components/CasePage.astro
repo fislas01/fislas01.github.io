@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { ui, rutas } from '../i18n/ui';
+import CaseVisual from './CaseVisual.astro';
 
 interface Props { caso: CollectionEntry<'casos'> }
 const { caso } = Astro.props;
@@ -21,12 +22,13 @@ const marcar = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[(COMPLETAR|VALIDAR)[^\]]*\]/g, (m) => `<mark class="pendiente">${m}</mark>`);
 ---
 <Base lang={lang} title={`${d.titulo} · Franco Islas`} description={d.bajada} altPath={altPath} type="article">
+  <div class="progreso" aria-hidden="true"><span data-progreso></span></div>
   <article class="caso">
     <header class="wrap cab">
       <a class="volver" href={`${rutas[lang].inicio}#casos`}><span aria-hidden="true">←</span> {t.volver}</a>
       <p class="meta">
         <span class="badge" data-estado={d.estado}>{t.estado[d.estado]}</span>
-        <span class="num">0{d.orden}</span>
+        <span class="num">{String(d.orden).padStart(2, '0')}</span>
       </p>
       <h1>{d.titulo}</h1>
       <p class="bajada">{d.bajada}</p>
@@ -47,6 +49,7 @@ const marcar = (s: string) =>
       </aside>
       <div class="prosa">
         {tienePendientes && <p class="nota"><mark class="pendiente">[ ]</mark> {t.pendienteAviso}</p>}
+        <CaseVisual tipo={d.categoria} lang={lang} />
         <Content />
       </div>
     </div>
@@ -60,7 +63,22 @@ const marcar = (s: string) =>
   </article>
 </Base>
 
+<script>
+  // Barra de progreso de lectura.
+  const barra = document.querySelector<HTMLElement>('[data-progreso]');
+  if (barra) {
+    const act = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    };
+    addEventListener('scroll', act, { passive: true });
+    act();
+  }
+</script>
+
 <style>
+  .progreso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+  .progreso span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
   .cab { padding-block: clamp(2rem, 6vw, 4rem) clamp(2rem, 5vw, 3rem); }
   .volver { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
   .meta { display: flex; gap: 1rem; align-items: center; margin: 1.5rem 0 1rem; }
