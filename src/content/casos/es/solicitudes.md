@@ -20,6 +20,8 @@ ficha:
     valor: "Lovable (aplicación web desarrollada con IA), base de datos con acceso por roles, Articulate Rise 360"
   - etiqueta: "Estado"
     valor: "Prototipo funcional, en validación antes de implementarse"
+  - etiqueta: "Demo"
+    valor: "Réplica navegable con datos ficticios (enlace en el cuerpo del caso)"
 ---
 
 ## El problema
@@ -30,6 +32,8 @@ Las áreas pedían cursos por mail: solicitaban una reunión y adelantaban la pr
 
 1. **Para el área que pide:** un formulario de 6 pasos: quién solicita, por qué este curso, a quién está dirigido, cuándo se necesita, material de base, revisar y enviar. Al terminar recibe un código y un enlace para seguir su pedido.
 2. **Para Capacitación:** un panel para completar el diseño (objetivos, formato, actividades, medición), registrar versiones y devoluciones, y avanzar el pedido por 8 estados, desde "Solicitud recibida" hasta "Curso publicado". Incluye sugerencia de objetivos con IA.
+
+<p class="demo-enlace"><a href="https://demo-solicitud-cursos.lovable.app/?ref=portfolio-caso3" target="_blank" rel="noopener" data-goatcounter-click="demo-caso3-abrir">Abrir la réplica de la aplicación ↗</a><br><small>Versión de demostración, sin marca y con pedidos ficticios. Podés completar el formulario, revisar el panel de Capacitación y seguir un pedido. No guarda datos reales.</small></p>
 
 ## Decisiones de diseño
 

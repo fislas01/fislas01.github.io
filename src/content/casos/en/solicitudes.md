@@ -20,6 +20,8 @@ ficha:
     valor: "Lovable (AI-built web app), role-based database, Articulate Rise 360"
   - etiqueta: "Status"
     valor: "Working prototype, being validated before rollout"
+  - etiqueta: "Demo"
+    valor: "Clickable replica with sample data (link in the case study)"
 ---
 
 ## The problem
@@ -30,6 +32,8 @@ Teams requested courses by email: they asked for a meeting and outlined their id
 
 1. **For the requesting team:** a 6-step form: who is asking, why this course, who it is for, when it is needed, source material, review and submit. They get a code and a link to track the request.
 2. **For Training:** a panel to complete the design (objectives, format, activities, measurement), log versions and feedback, and move each request through 8 statuses, from "Request received" to "Course published". It includes AI-suggested objectives.
+
+<p class="demo-enlace"><a href="https://demo-solicitud-cursos.lovable.app/?ref=portfolio-case3" target="_blank" rel="noopener" data-goatcounter-click="demo-caso3-abrir">Open the app replica ↗</a><br><small>Unbranded demo with sample requests. You can fill in the form, review the Training panel and track a request. No real data is stored.</small></p>
 
 ## Design decisions
 
