@@ -26,21 +26,34 @@ const d = p.diagnostico;
       </div>
 
       <div class="diag" data-diag>
-        <p class="diag-q" id="diag-q">{d.pregunta}</p>
-        <div class="chips" role="group" aria-labelledby="diag-q">
-          {d.opciones.map((o: any) => (
-            <button type="button" class="chip" aria-pressed="false" aria-controls="diag-r" data-op={o.id}>{o.texto}</button>
+        <div class="diag-head">
+          <p class="diag-q" id="diag-q">{d.pregunta}</p>
+          <div class="diag-ctrl">
+            <button type="button" class="ico" data-prev aria-label={lang === 'es' ? 'Situación anterior' : 'Previous situation'}><span aria-hidden="true">←</span></button>
+            <button type="button" class="ico" data-next aria-label={lang === 'es' ? 'Situación siguiente' : 'Next situation'}><span aria-hidden="true">→</span></button>
+            <button type="button" class="ico" data-pausa aria-pressed="false" aria-label={lang === 'es' ? 'Pausar el recorrido automático' : 'Pause auto-rotation'}>
+              <svg class="i-pausa" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="diag-tabs" role="tablist" aria-labelledby="diag-q">
+          {d.opciones.map((o: any, i: number) => (
+            <button type="button" role="tab" id={`dt-${o.id}`} aria-controls={`dp-${o.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={o.texto} data-i={i} data-id={o.id}>
+              <span class="bar" aria-hidden="true"><span class="fill"></span></span>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </button>
           ))}
         </div>
-        <div class="diag-r" id="diag-r" aria-live="polite" data-r>
-          <p class="diag-ayuda">{d.ayuda}</p>
+        <div class="diag-panels">
+          {d.opciones.map((o: any, i: number) => (
+            <div class="panel" role="tabpanel" id={`dp-${o.id}`} aria-labelledby={`dt-${o.id}`} hidden={i !== 0}>
+              <p class="sit">{o.texto}</p>
+              <p class="resp">{o.respuesta}</p>
+              <a class="diag-link" href={o.enlace}>{o.enlace_texto} <span aria-hidden="true">→</span></a>
+            </div>
+          ))}
         </div>
-        {d.opciones.map((o: any) => (
-          <div hidden data-resp={o.id}>
-            <p class="diag-resp">{o.respuesta}</p>
-            <a class="diag-link" href={o.enlace}>{o.enlace_texto} <span aria-hidden="true">→</span></a>
-          </div>
-        ))}
       </div>
 
     </div>
@@ -59,23 +72,71 @@ const d = p.diagnostico;
 </section>
 
 <script>
-  // Diagnóstico: cada situación muestra cómo la aborda Franco y a dónde seguir leyendo.
+  // Diagnóstico: recorre las situaciones solo; se detiene apenas la persona interactúa.
   const diag = document.querySelector<HTMLElement>('[data-diag]');
   if (diag) {
-    const r = diag.querySelector<HTMLElement>('[data-r]')!;
-    diag.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
-      b.addEventListener('click', () => {
-        const activo = b.getAttribute('aria-pressed') === 'true';
-        diag.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-        if (activo) return;
-        b.setAttribute('aria-pressed', 'true');
-        (window as any).contar?.(`hero-diagnostico-${b.dataset.op}`);
-        const fuente = diag.querySelector<HTMLElement>(`[data-resp="${b.dataset.op}"]`)!;
-        r.classList.remove('on');
-        r.replaceChildren(...Array.from(fuente.children, (n) => n.cloneNode(true)));
-        requestAnimationFrame(() => r.classList.add('on'));
-      }),
-    );
+    const tabs = Array.from(diag.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const paneles = Array.from(diag.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const pausa = diag.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const DURACION = 7000;
+    const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, pausado = sinMovimiento, detenidoPorUsuario = sinMovimiento, timer = 0, hover = false;
+    diag.style.setProperty('--dur', `${DURACION}ms`);
+    const programar = () => {
+      clearTimeout(timer);
+      diag.classList.toggle('corriendo', !pausado && !hover);
+      if (!pausado && !hover) timer = window.setTimeout(() => mostrar(i + 1, false), DURACION);
+    };
+    const mostrar = (n: number, porUsuario: boolean) => {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        const on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.remove('visto');
+        if (j < i) t.classList.add('visto');
+      });
+      paneles.forEach((p, j) => { p.hidden = j !== i; p.classList.toggle('entra', j === i); });
+      // reinicia la animación de la barra activa
+      const fill = tabs[i].querySelector<HTMLElement>('.fill');
+      if (fill) { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; }
+      if (porUsuario) {
+        (window as any).contar?.(`hero-diagnostico-${tabs[i].dataset.id}`);
+        detener();
+      } else programar();
+    };
+    const detener = () => {
+      pausado = true; detenidoPorUsuario = true;
+      pausa.setAttribute('aria-pressed', 'true');
+      pausa.setAttribute('aria-label', pausa.getAttribute('aria-label')!.replace(/Pausar|Pause/, (m) => (m === 'Pausar' ? 'Reanudar' : 'Resume')));
+      programar();
+    };
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => mostrar(Number(t.dataset.i), true));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          mostrar(i + (e.key === 'ArrowRight' ? 1 : -1), true);
+          tabs[i].focus();
+        }
+      });
+    });
+    diag.querySelector('[data-prev]')!.addEventListener('click', () => mostrar(i - 1, true));
+    diag.querySelector('[data-next]')!.addEventListener('click', () => mostrar(i + 1, true));
+    pausa.addEventListener('click', () => {
+      pausado = !pausado; detenidoPorUsuario = pausado;
+      pausa.setAttribute('aria-pressed', String(pausado));
+      const es = document.documentElement.lang === 'es';
+      pausa.setAttribute('aria-label', pausado ? (es ? 'Reanudar el recorrido automático' : 'Resume auto-rotation') : (es ? 'Pausar el recorrido automático' : 'Pause auto-rotation'));
+      programar();
+    });
+    diag.addEventListener('pointerenter', () => { hover = true; programar(); });
+    diag.addEventListener('pointerleave', () => { hover = false; programar(); });
+    diag.addEventListener('focusin', () => { hover = true; programar(); });
+    diag.addEventListener('focusout', (e) => { if (!diag.contains(e.relatedTarget as Node)) { hover = false; programar(); } });
+    if (sinMovimiento) pausa.setAttribute('aria-pressed', 'true');
+    // Arranca cuando el hero está en pantalla.
+    new IntersectionObserver(([en]) => { hover = !en.isIntersecting ? true : hover && diag.matches(':hover, :focus-within'); programar(); }).observe(diag);
   }
 
   // Fondo: una red de "recorridos de aprendizaje" que reacciona al cursor.
@@ -163,28 +224,43 @@ const d = p.diagnostico;
   .contexto { color: var(--ink-2); max-width: 46ch; }
 
   .diag {
-    margin-top: 2rem; padding: 1.25rem; border-radius: 14px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    margin-top: 1.75rem; padding: 1.1rem 1.25rem 1.25rem; border-radius: 14px; max-width: 40rem;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border: 1px solid var(--line); max-width: 44rem;
+    border: 1px solid var(--line);
   }
-  .diag-q { font-weight: 650; margin: 0 0 0.8rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip {
-    min-height: 40px; padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; text-align: left;
-    font: 500 0.9rem/1.3 var(--font-body); color: var(--ink-2); background: var(--bg); border: 1px solid var(--line);
-    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  .diag-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .diag-q { font-weight: 650; margin: 0; font-size: 0.95rem; }
+  .diag-ctrl { display: flex; gap: 0.25rem; flex: none; }
+  .ico {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    background: transparent; border: 1px solid var(--line); color: var(--ink-2); font: 600 0.95rem/1 var(--font-body);
+    transition: border-color .2s, color .2s, background-color .2s;
   }
-  .chip:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-1px); }
-  .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .diag-r { margin-top: 1rem; min-height: 4.5rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
-  .diag-r :global(p) { margin: 0 0 0.5rem; }
-  .diag-ayuda { color: var(--ink-3); font-size: 0.95rem; }
-  .diag-r :global(.diag-resp) { font-size: 1.02rem; }
-  .diag-r :global(.diag-link) { font-weight: 600; display: inline-flex; gap: 0.35rem; padding-block: 0.3rem; }
+  .ico:hover { border-color: var(--accent); color: var(--accent); }
+  .ico .i-play { display: none; }
+  .ico[aria-pressed='true'] .i-play { display: block; }
+  .ico[aria-pressed='true'] .i-pausa { display: none; }
+  .diag-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin: 0.9rem 0 0.8rem; }
+  .diag-tabs [role='tab'] {
+    display: grid; gap: 0.35rem; justify-items: start; padding: 0.35rem 0 0.2rem; min-height: 44px; cursor: pointer;
+    background: none; border: 0; color: var(--ink-3); font: 600 0.75rem/1 var(--font-body); font-variant-numeric: tabular-nums;
+  }
+  .diag-tabs [role='tab'][aria-selected='true'] { color: var(--accent); }
+  .bar { position: relative; width: 100%; height: 3px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: var(--accent); }
+  [role='tab'].visto .fill, [role='tab'][aria-selected='true'] .fill { transform: scaleX(1); }
+  .diag.corriendo [role='tab'][aria-selected='true'] .fill { animation: llenar var(--dur, 7s) linear both; }
+  @keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .diag-panels { display: grid; }
+  .panel { grid-area: 1 / 1; }
+  .panel[hidden] { display: block; visibility: hidden; opacity: 0; }
+  .sit { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.35rem); line-height: 1.3; margin: 0 0 0.45rem; color: var(--ink); }
+  .resp { margin: 0 0 0.4rem; color: var(--ink-2); font-size: 0.97rem; }
+  .diag-link { font-weight: 600; display: inline-flex; gap: 0.35rem; padding-block: 0.3rem; }
   @media (prefers-reduced-motion: no-preference) {
-    .diag-r { transition: opacity .35s ease, transform .35s ease; }
-    .diag-r:not(.on):has(.diag-resp) { opacity: 0; transform: translateY(6px); }
+    .panel { transition: opacity .45s ease, transform .45s ease; }
+    .panel[hidden] { transform: translateY(8px); }
   }
   .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
