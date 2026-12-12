@@ -34,6 +34,7 @@ export const ui = {
     analyticsCardBajada: 'Cómo paso de indicadores de completitud y satisfacción a recomendaciones concretas.',
     footer: 'Diseño y desarrollo propios. Contenido de empresas reconstruido y anonimizado.',
     estadisticas: 'Este sitio usa estadísticas de visitas anónimas, sin cookies.',
+    derechos: 'Todos los derechos reservados. No se permite copiar ni reutilizar el contenido, el diseño ni el código sin autorización.',
   },
   en: {
     skip: 'Skip to content',
@@ -69,6 +70,7 @@ export const ui = {
     analyticsCardBajada: 'How I turn completion and satisfaction metrics into concrete recommendations.',
     footer: 'Designed and built by me. Employer content is reconstructed and anonymized.',
     estadisticas: 'This site uses anonymous visit statistics, with no cookies.',
+    derechos: 'All rights reserved. Content, design and code may not be copied or reused without permission.',
   },
 } as const;
 

@@ -25,6 +25,8 @@ const home = rutas[lang].inicio;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://fislas01.goatcounter.com; img-src 'self' data: https://fislas01.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -92,6 +94,7 @@ const home = rutas[lang].inicio;
     <footer class="site-footer">
       <div class="wrap">
         <p>© {new Date().getFullYear()} Franco Islas · {t.footer}</p>
+        <p class="nota-est">{t.derechos}</p>
         {estadisticas.goatcounter && <p class="nota-est">{t.estadisticas}</p>}
       </div>
     </footer>
