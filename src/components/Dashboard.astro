@@ -277,6 +277,7 @@ const fmt = (n: number, d = 0) => n.toLocaleString(lang === 'es' ? 'es-AR' : 'en
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-rol]');
       if (!b) return;
       rol = b.dataset.rol!;
+      (window as any).contar?.(`dashboard-filtro-${rol}`);
       raiz.querySelectorAll('[data-roles] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       ocultarTip();
       render();

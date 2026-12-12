@@ -119,6 +119,7 @@ const pasos = es
       ant.disabled = i === 0;
       sig.disabled = i === paneles.length - 1;
       cont.textContent = `${i + 1} / ${paneles.length}`;
+      if (i === paneles.length - 1) (window as any).contar?.('caso3-formulario-completo');
     };
     ant.addEventListener('click', () => ir(i - 1));
     sig.addEventListener('click', () => ir(i + 1));

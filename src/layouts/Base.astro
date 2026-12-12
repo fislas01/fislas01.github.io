@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, rutas, type Lang } from '../i18n/ui';
+import { estadisticas } from '../config';
 
 interface Props {
   lang: Lang;
@@ -50,6 +51,17 @@ const home = rutas[lang].inicio;
       document.documentElement.classList.add('js');
     </script>
     <slot name="head" />
+    {estadisticas.goatcounter && (
+      <>
+        <script is:inline>
+          // Registra acciones (no personas): descarga de CV, escenario completado, etc.
+          window.contar = function (evento) {
+            try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: evento, title: evento, event: true }); } catch (e) {}
+          };
+        </script>
+        <script is:inline async data-goatcounter={`https://${estadisticas.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#contenido">{t.skip}</a>
@@ -80,6 +92,7 @@ const home = rutas[lang].inicio;
     <footer class="site-footer">
       <div class="wrap">
         <p>© {new Date().getFullYear()} Franco Islas · {t.footer}</p>
+        {estadisticas.goatcounter && <p class="nota-est">{t.estadisticas}</p>}
       </div>
     </footer>
     <script>
@@ -133,4 +146,5 @@ const home = rutas[lang].inicio;
   }
   .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--ink-3); font-size: 0.88rem; }
   .site-footer p { margin: 0; }
+  .nota-est { margin-top: 0.4rem !important; font-size: 0.82rem; }
 </style>

@@ -96,3 +96,25 @@ Agregá `?ref=` y una etiqueta al final de la dirección para saber desde dónde
 | Postulación internacional | `https://fislas01.github.io/en/?ref=empresa-puesto` |
 
 Para mandar directamente a un caso, la etiqueta va igual: `https://fislas01.github.io/casos/migracion-lms/?ref=acme-lyd`.
+
+## Estadísticas de visitas
+
+Panel: **https://fislas01.goatcounter.com** (entrás con tu mail y contraseña de GoatCounter). Son anónimas y sin cookies: muestran cantidades, no personas.
+
+- **Pages:** visitas por página. `/` es el inicio en español y `/en/` en inglés.
+- **Referrers / Campaigns:** desde dónde llegaron. Los enlaces con `?ref=` aparecen con su etiqueta.
+- **Locations, Browsers, Systems, Sizes:** país, navegador, sistema operativo y tamaño de pantalla.
+
+Acciones que el sitio registra como eventos:
+
+| Evento | Qué significa |
+| --- | --- |
+| `cv-descarga-es` / `cv-descarga-en` | Descargaron el CV |
+| `contacto-email` / `contacto-linkedin` | Tocaron el botón de mail o de LinkedIn en Contacto |
+| `hero-diagnostico-...` | Qué situación eligieron en el inicio (aplicacion, lideres, plataforma, pedidos, medicion) |
+| `escenario-inicio` | Empezaron el escenario jugable |
+| `escenario-final-...` | Lo terminaron, con el resultado obtenido (equilibrio, riesgo, cliente, mejora) |
+| `dashboard-filtro-...` | Filtraron el dashboard por puesto |
+| `caso3-formulario-completo` | Recorrieron la réplica del formulario hasta el final |
+
+Para que tus propias visitas no se cuenten: entrá una vez a `https://fislas01.github.io/#toggle-goatcounter` desde cada navegador que uses.

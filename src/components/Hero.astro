@@ -21,7 +21,7 @@ const d = p.diagnostico;
       <div class="ctas">
         <a class="btn btn-primary" href="#casos">{t.verCasos}</a>
         {hayCv
-          ? <a class="btn btn-ghost" href={p.cv} download>{t.descargarCv}</a>
+          ? <a class="btn btn-ghost" href={p.cv} download data-goatcounter-click={`cv-descarga-${lang}`}>{t.descargarCv}</a>
           : <a class="btn btn-ghost" href="#contacto">{t.nav.contacto}</a>}
       </div>
 
@@ -69,6 +69,7 @@ const d = p.diagnostico;
         diag.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
         if (activo) return;
         b.setAttribute('aria-pressed', 'true');
+        (window as any).contar?.(`hero-diagnostico-${b.dataset.op}`);
         const fuente = diag.querySelector<HTMLElement>(`[data-resp="${b.dataset.op}"]`)!;
         r.classList.remove('on');
         r.replaceChildren(...Array.from(fuente.children, (n) => n.cloneNode(true)));

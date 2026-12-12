@@ -103,6 +103,7 @@ const e = (await getEntry('escenario', lang))!.data as any;
         : procedimiento < 45 ? 'riesgo'
         : cliente < 45 ? 'cliente' : 'mejora';
       const f = e.finales[clave];
+      (window as any).contar?.(`escenario-final-${clave}`);
       pasoEl.textContent = '';
       pintar();
       pantalla.innerHTML = `
@@ -123,7 +124,7 @@ const e = (await getEntry('escenario', lang))!.data as any;
       enfocar();
     };
 
-    raiz.querySelector('[data-empezar]')?.addEventListener('click', () => nodo('inicio'));
+    raiz.querySelector('[data-empezar]')?.addEventListener('click', () => { (window as any).contar?.('escenario-inicio'); nodo('inicio'); });
   }
 </script>
 

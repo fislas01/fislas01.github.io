@@ -33,6 +33,7 @@ export const ui = {
     analyticsCardTitulo: 'De los datos a la decisión: un tablero de capacitación',
     analyticsCardBajada: 'Cómo paso de indicadores de completitud y satisfacción a recomendaciones concretas.',
     footer: 'Diseño y desarrollo propios. Contenido de empresas reconstruido y anonimizado.',
+    estadisticas: 'Este sitio usa estadísticas de visitas anónimas, sin cookies.',
   },
   en: {
     skip: 'Skip to content',
@@ -67,6 +68,7 @@ export const ui = {
     analyticsCardTitulo: 'From data to decisions: a training dashboard',
     analyticsCardBajada: 'How I turn completion and satisfaction metrics into concrete recommendations.',
     footer: 'Designed and built by me. Employer content is reconstructed and anonymized.',
+    estadisticas: 'This site uses anonymous visit statistics, with no cookies.',
   },
 } as const;
 

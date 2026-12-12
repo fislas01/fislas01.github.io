@@ -173,11 +173,11 @@ const num = (n: number) => String(n).padStart(2, '0');
     <h2 id="contacto-titulo" class="reveal">{p.contacto.titulo}</h2>
     <p class="lead reveal">{p.contacto.texto}</p>
     <div class="ctas reveal">
-      <a class="btn btn-primary" set:html={`${t.escribirme}`} href="#" data-mail={mailHref} />
-      <a class="btn btn-ghost" href={p.linkedin} rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
-      {hayCv && <a class="btn btn-ghost" href={p.cv} download>{t.descargarCv}</a>}
+      <a class="btn btn-primary" set:html={`${t.escribirme}`} href="#" data-mail={mailHref} data-goatcounter-click="contacto-email" />
+      <a class="btn btn-ghost" href={p.linkedin} rel="noopener" target="_blank" data-goatcounter-click="contacto-linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+      {hayCv && <a class="btn btn-ghost" href={p.cv} download data-goatcounter-click={`cv-descarga-${lang}`}>{t.descargarCv}</a>}
     </div>
-    <p class="mail"><a set:html={mailTxt} data-mail={mailHref} href="#" /></p>
+    <p class="mail"><a set:html={mailTxt} data-mail={mailHref} href="#" data-goatcounter-click="contacto-email" /></p>
   </div>
 </section>
 
