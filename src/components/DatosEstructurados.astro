@@ -1,0 +1,39 @@
+---
+// Datos estructurados (schema.org) para que los buscadores entiendan que el sitio es el perfil profesional de Franco.
+import { getCollection, getEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (await getEntry('perfil', lang))!.data as any;
+const formacion = (await getCollection('formacion')).map((e) => e.data as any).filter((f) => f.tipo === 'principal');
+const site = Astro.site!.href;
+const url = new URL(lang === 'es' ? '/' : '/en/', site).href;
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}#franco`,
+      name: p.nombre,
+      url,
+      image: new URL('/img/franco-480.webp', site).href,
+      jobTitle: lang === 'es' ? 'Especialista en Learning & Development' : 'Learning & Development Specialist',
+      description: p.propuesta,
+      address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+      sameAs: [p.linkedin],
+      knowsAbout: ['Learning & Development', lang === 'es' ? 'Diseño instruccional' : 'Instructional design', 'Learning Analytics', 'E-learning', 'Articulate Rise 360', 'Moodle', 'Power Automate'],
+      alumniOf: [...new Set(formacion.map((f) => f.institucion))].map((n) => ({ '@type': 'EducationalOrganization', name: n })),
+      knowsLanguage: ['es', 'en'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#sitio`,
+      url: site,
+      name: `${p.nombre} · Portfolio`,
+      inLanguage: lang,
+      author: { '@id': `${site}#franco` },
+    },
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(datos)} />

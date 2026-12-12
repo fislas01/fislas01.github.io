@@ -25,14 +25,14 @@ const e = (await getEntry('escenario', lang))!.data as any;
         <noscript><p class="esc-ctx">JavaScript</p></noscript>
       </div>
     </div>
-    <aside class="esc-ind" aria-label={lang === 'es' ? 'Indicadores' : 'Indicators'}>
+    <div class="esc-ind" role="group" aria-label={lang === 'es' ? 'Indicadores' : 'Indicators'}>
       {(['cliente', 'procedimiento', 'fila'] as const).map((k) => (
         <div class="ind" data-ind={k}>
           <div class="ind-top"><span>{e.indicadores[k]}</span><span><span class="ind-delta" data-ind-d></span> <span class="ind-v" data-ind-v>50</span></span></div>
           <div class="ind-track"><span class="ind-bar" data-ind-bar style="width:50%"></span></div>
         </div>
       ))}
-    </aside>
+    </div>
   </div>
 </div>
 

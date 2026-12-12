@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import { getEntry } from 'astro:content';
+import DatosEstructurados from '../components/DatosEstructurados.astro';
 const p = (await getEntry('perfil', 'es'))!.data as any;
 ---
 <Base lang="es" title={`${p.nombre} · Learning & Development`} description={p.descripcion_seo} altPath="/en/">
+  <DatosEstructurados slot="head" lang="es" />
   <Home lang="es" />
 </Base>

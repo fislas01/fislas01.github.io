@@ -80,3 +80,19 @@ npm run dev
 ```
 
 El sitio queda en `http://localhost:4321` y se actualiza al guardar.
+
+## Enlaces de seguimiento
+
+Agregá `?ref=` y una etiqueta al final de la dirección para saber desde dónde llegó cada visita. Las estadísticas muestran las visitas agrupadas por etiqueta. Usá minúsculas, sin espacios ni tildes.
+
+| Dónde lo usás | Enlace |
+| --- | --- |
+| Campo "Sitio web" del perfil de LinkedIn | `https://fislas01.github.io/?ref=linkedin` |
+| Sección "Destacado" de LinkedIn | `https://fislas01.github.io/?ref=linkedin-destacado` |
+| Publicaciones de LinkedIn | `https://fislas01.github.io/?ref=linkedin-post` |
+| Firma de mail | `https://fislas01.github.io/?ref=firma` |
+| CV en PDF (ya incluido) | `?ref=cv-es` y `?ref=cv-en` |
+| Una postulación puntual | `https://fislas01.github.io/?ref=empresa-puesto` (por ejemplo, `?ref=acme-lyd`) |
+| Postulación internacional | `https://fislas01.github.io/en/?ref=empresa-puesto` |
+
+Para mandar directamente a un caso, la etiqueta va igual: `https://fislas01.github.io/casos/migracion-lms/?ref=acme-lyd`.

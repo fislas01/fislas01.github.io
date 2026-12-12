@@ -50,7 +50,7 @@ li::marker{color:#8c5a12}
 <header>
   <h1>${comunes.nombre}</h1>
   <p class="titulo">${esc(c.titulo)}</p>
-  <p class="datos"><span>${c.ubicacion}</span><span><a href="mailto:${comunes.email}">${comunes.email}</a></span><span><a href="https://www.${comunes.linkedin}/">${comunes.linkedin}</a></span><span><a href="https://${comunes.portfolio}/${lang === 'en' ? 'en/' : ''}">${comunes.portfolio}</a></span></p>
+  <p class="datos"><span>${c.ubicacion}</span><span><a href="mailto:${comunes.email}">${comunes.email}</a></span><span><a href="https://www.${comunes.linkedin}/">${comunes.linkedin}</a></span><span><a href="https://${comunes.portfolio}/${lang === 'en' ? 'en/' : ''}?ref=cv-${lang}">${comunes.portfolio}</a></span></p>
   <p class="datos">${esc(c.disponibilidad)}</p>
 </header>
 <h2>${s.perfil}</h2>
