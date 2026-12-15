@@ -1,23 +1,41 @@
-# Reconstrucción ficticia para portfolio. Sin datos, marcas ni personas reales.
-slug: comunicar
+# Curso de demostración para el portfolio. Empresa, personas y situaciones ficticias.
+idioma: es
+slug: del-mensaje-al-acuerdo
+tema: comunicar
 orden: 1
-titulo: "Comunicar con actitud"
-bajada: "Curso para líderes: pasar de mensajes que informan a mensajes y reuniones que terminan en acciones concretas."
-publico: "Líderes de sucursal y de áreas centrales"
+titulo: "Del mensaje al acuerdo"
+bajada: "Curso para líderes: escribir mensajes y conducir reuniones que terminan en acciones concretas, no en más preguntas."
+publico: "Líderes de tienda y de áreas centrales"
 duracion: "25 a 30 minutos"
 formato: "Microlearning en 6 lecciones, con práctica y devolución en cada una"
-contexto: "Cadena de electro y hogar ficticia. Las personas, los productos y las situaciones son inventados."
+contexto: "La empresa, las personas, los productos y las situaciones son ficticios."
 objetivos:
   - "Diferenciar un mensaje que informa de uno que genera una acción."
-  - "Revisar un mensaje propio con los cinco pilares antes de enviarlo."
+  - "Revisar un mensaje propio con cinco preguntas antes de enviarlo."
   - "Cerrar una reunión con acuerdos que digan qué se hace, quién lo hace y cuándo."
   - "Elegir entre conversación en vivo y mensaje escrito según la situación."
-cambios:
-  - "Un solo eje (cinco pilares) y una sola herramienta de cierre (qué, quién, cuándo). La versión anterior sumaba demasiados modelos y siglas para un curso corto."
-  - "Todas las preguntas tienen devolución por opción, y los distractores son errores que se cometen de verdad, no opciones absurdas."
-  - "El escenario de reunión muestra la consecuencia de cada decisión, no solo si es correcta."
-  - "Se agregó un cierre de transferencia: cada persona planifica una conversación real de su semana."
-  - "Se quitaron datos sin fuente verificable y las interacciones que solo funcionaban con el mouse."
+alineacion:
+  - objetivo: "Diferenciar informar de generar una acción"
+    practica: "Comparación de mensajes y pregunta sobre un aviso ambiguo (lección 1)"
+    evidencia: "Predice qué pasa en el equipo con un mensaje que no dice qué hacer"
+  - objetivo: "Revisar un mensaje con cinco preguntas"
+    practica: "Detectar qué le falta a un mensaje real y mejorar un pedido escrito (lecciones 2 y 3)"
+    evidencia: "Identifica la pregunta que falla y elige la versión que se puede ejecutar sin volver a preguntar"
+  - objetivo: "Cerrar reuniones con acuerdos"
+    practica: "Escenario de reunión de 15 minutos con tres decisiones (lección 4)"
+    evidencia: "Abre con objetivo, recupera el foco y cierra con responsable y fecha"
+  - objetivo: "Elegir el canal"
+    practica: "Clasificación de seis situaciones (lección 5)"
+    evidencia: "Ubica cada situación en vivo o por escrito y entiende el porqué"
+  - objetivo: "Transferir al puesto"
+    practica: "Plan para una conversación real de la semana (lección 6)"
+    evidencia: "Define qué hará distinto y una señal observable de que funcionó"
+decisiones:
+  - "Un solo modelo para todo el curso (cinco preguntas) y una sola herramienta de cierre (qué, quién, cuándo). En un curso de media hora, cada sigla extra compite con la práctica."
+  - "Las preguntas tienen devolución para cada opción, y los distractores son errores que se cometen de verdad. La devolución explica la consecuencia, no solo si está bien o mal."
+  - "El escenario de reunión muestra qué pasa después de cada decisión. Las opciones intermedias existen porque en la vida real casi nada es totalmente correcto o incorrecto."
+  - "El cierre no es un examen: es un plan para una conversación real de la semana, con una forma concreta de verificar si funcionó."
+  - "Todas las interacciones funcionan con teclado y en pantallas táctiles; nada depende de pasar el mouse."
 lecciones:
   - titulo: "Informar no alcanza"
     icono: chat
@@ -25,12 +43,12 @@ lecciones:
       - tipo: texto
         parrafos:
           - "Informar es transmitir un dato. Comunicar es lograr que la otra persona entienda lo mismo que vos y sepa qué hacer con eso."
-          - "En una sucursal la diferencia se nota rápido: un mensaje que solo informa genera preguntas, retrabajo o, peor, nada."
+          - "En una tienda la diferencia se nota rápido: un mensaje que solo informa genera preguntas, retrabajo o, peor, nada."
       - tipo: contraste
         mal: "Mañana llega mercadería."
         bien: "Mañana a las 8 llega un camión con 40 bultos. Matías y Paula: recepción y control contra remito antes de las 10, así el salón queda listo para abrir."
       - tipo: pregunta
-        enunciado: "Laura, responsable de sucursal, escribe en el grupo del equipo: «Ojo con las devoluciones, que hubo problemas». ¿Qué es lo más probable que pase?"
+        enunciado: "Laura, responsable de tienda, escribe en el grupo del equipo: «Ojo con las devoluciones, que hubo problemas». ¿Qué es lo más probable que pase?"
         opciones:
           - texto: "Cada persona lo interpreta a su manera y nadie cambia lo que hace."
             ok: true
@@ -40,81 +58,81 @@ lecciones:
           - texto: "Alguien pregunta en el grupo qué pasó y se aclara todo ahí."
             fb: "Puede pasar, y es mejor que el silencio. Pero depende de que alguien se anime a preguntar. Un buen mensaje no necesita esa segunda vuelta."
 
-  - titulo: "Cinco pilares para revisar un mensaje"
+  - titulo: "Cinco preguntas antes de enviar"
     icono: pilares
     bloques:
       - tipo: texto
         parrafos:
-          - "Antes de enviar algo importante, pasalo por estas cinco preguntas. No hace falta memorizarlas: con la práctica se vuelven un reflejo."
+          - "Antes de mandar algo importante, hacete estas cinco preguntas. No hace falta memorizarlas: con la práctica se vuelven un reflejo."
       - tipo: tarjetas
         items:
-          - titulo: "Claridad"
-            icono: "luz"
-            texto: "¿Se entiende en una sola lectura?"
+          - titulo: "¿Se entiende a la primera?"
+            icono: luz
+            texto: "Si hay que leerlo dos veces, hay que reescribirlo."
             mal: "Habría que ver lo del stock que quedó medio colgado."
             bien: "Faltan cargar en sistema 12 heladeras que llegaron ayer."
-          - titulo: "Intención"
-            icono: "objetivo"
-            texto: "¿Queda claro para qué lo digo?"
+          - titulo: "¿Queda claro para qué?"
+            icono: objetivo
+            texto: "Quien lo lee tiene que saber qué se espera de su parte."
             mal: "Les paso el cronograma de inventario."
             bien: "Les paso el cronograma de inventario para que cada persona confirme hoy si puede cubrir su turno."
-          - titulo: "Contexto"
-            icono: "info"
-            texto: "¿La otra persona tiene la información que necesita?"
+          - titulo: "¿Tiene lo que necesita saber?"
+            icono: info
+            texto: "Lo obvio para vos puede no serlo para el resto."
             mal: "Usen el procedimiento nuevo."
             bien: "Desde el lunes, los cambios de producto se cargan con el formulario nuevo. Va adjunto el paso a paso."
-          - titulo: "Escucha"
-            icono: "chat"
-            texto: "¿Dejé espacio para dudas o desacuerdos?"
+          - titulo: "¿Hay lugar para dudas?"
+            icono: chat
+            texto: "Invitar a preguntar evita que el error aparezca después."
             mal: "Esto es así, cualquier cosa me avisan."
             bien: "Antes de arrancar: ¿qué ven difícil de aplicar con la gente que tenemos el sábado?"
-          - titulo: "Acción y seguimiento"
-            icono: "check"
-            texto: "¿Se sabe qué pasa después y cuándo lo revisamos?"
+          - titulo: "¿Qué pasa después?"
+            icono: check
+            texto: "Quién hace qué, para cuándo y cuándo se revisa."
             mal: "Mejoremos la exhibición."
-            bien: "Juan arma la punta de góndola de pequeños electro antes del jueves. El viernes a las 9 la revisamos juntos."
+            bien: "Juan arma la isla de climatización antes del jueves. El viernes a las 9 la revisamos juntos."
       - tipo: pregunta
-        enunciado: "«Equipo: el sábado empieza la acción de pequeños electro. Necesitamos la exhibición armada para la apertura, porque vienen clientes de la campaña. ¿Alguna duda sobre cómo armarla?» ¿Qué pilar le falta a este mensaje?"
+        enunciado: "«Equipo: el sábado empieza la promoción de climatización. Necesitamos el sector armado para la apertura, porque vienen clientes de la campaña. ¿Alguna duda sobre cómo armarlo?» ¿Qué pregunta no supera este mensaje?"
         opciones:
-          - texto: "Claridad"
-            fb: "Se entiende en una lectura: qué pasa, cuándo y qué se necesita. La claridad está."
-          - texto: "Contexto"
-            fb: "Explica por qué importa: llegan clientes de la campaña. El contexto está."
-          - texto: "Escucha"
-            fb: "Cierra preguntando si hay dudas. Hay espacio para escuchar."
-          - texto: "Acción y seguimiento"
+          - texto: "¿Se entiende a la primera?"
+            fb: "Se entiende en una lectura: qué pasa, cuándo y qué se necesita."
+          - texto: "¿Tiene lo que necesita saber?"
+            fb: "Explica por qué importa: llegan clientes de la campaña. Ese contexto está."
+          - texto: "¿Hay lugar para dudas?"
+            fb: "Cierra preguntando si hay dudas. El espacio para preguntar está."
+          - texto: "¿Qué pasa después?"
             ok: true
-            fb: "No dice quién arma la exhibición, para cuándo, ni quién la revisa. Todos pueden pensar que le toca a otra persona."
+            fb: "No dice quién arma el sector, para cuándo, ni quién lo revisa. Todos pueden pensar que le toca a otra persona."
       - tipo: pregunta
         enunciado: "«Desde mañana cambia el procedimiento de caja.» Si pudieras agregar una sola cosa, ¿cuál ayudaría más?"
         opciones:
           - texto: "Qué cambia exactamente y dónde está el paso a paso."
             ok: true
-            fb: "Es lo que más falta: contexto. Sin saber qué cambia, nadie puede aplicarlo, por más que el aviso llegue a tiempo."
+            fb: "Es lo que más falta: sin saber qué cambia, nadie puede aplicarlo, por más que el aviso llegue a tiempo."
           - texto: "Un pedido de confirmación de lectura a cada cajero."
             fb: "Sirve para saber que lo leyeron, pero leer «cambia el procedimiento» no le dice a nadie qué hacer distinto."
           - texto: "Un recordatorio de lo importante que es la caja."
-            fb: "Refuerza la intención, pero el problema del mensaje no es la motivación: es que falta la información para actuar."
+            fb: "Refuerza el para qué, pero el problema del mensaje no es la motivación: falta la información para actuar."
 
-  - titulo: "Mensajes escritos: claro, concreto, completo"
+  - titulo: "Mensajes escritos que no necesitan segunda vuelta"
     icono: lapiz
     bloques:
       - tipo: texto
         parrafos:
-          - "Para lo que escribís todos los días (chats, mails, avisos) alcanza con una guía rápida de tres preguntas."
+          - "Para lo que escribís todos los días (chats, mails, avisos) alcanza con tres criterios."
       - tipo: tarjetas
         items:
-          - titulo: "Claro"
-            icono: "luz"
-            texto: "Una idea por mensaje, con palabras que use todo el equipo."
-          - titulo: "Concreto"
-            icono: "grafico"
-            texto: "Cantidades, nombres y horarios. «Faltan 6 televisores de 50 pulgadas» en lugar de «falta stock»."
-          - titulo: "Completo"
-            icono: "planilla"
+          - titulo: "Una idea por mensaje"
+            icono: luz
+            texto: "Si hay dos temas, mandá dos mensajes. Uno se responde; el otro se pierde."
+          - titulo: "Datos, no adjetivos"
+            icono: grafico
+            texto: "Cantidades, nombres y horarios. «Faltan 4 heladeras no frost en depósito» en lugar de «estamos cortos de stock»."
+          - titulo: "Nada que adivinar"
+            icono: planilla
             texto: "Todo lo que la persona necesita para actuar sin volver a preguntar: qué, dónde, cuándo y con quién."
       - tipo: pregunta
-        enunciado: "Tenés que pedirle a depósito que prepare un pedido. ¿Qué versión cumple las tres condiciones?"
+        enunciado: "Tenés que pedirle a depósito que prepare un pedido. ¿Qué versión cumple los tres criterios?"
         opciones:
           - texto: "Paula, cuando tengas un momento, ¿podés preparar el pedido de Gómez? Viene a buscarlo hoy."
             fb: "Es amable y nombra al cliente, pero no dice qué lleva el pedido ni a qué hora tiene que estar listo."
@@ -130,26 +148,26 @@ lecciones:
       - tipo: tarjetas
         items:
           - titulo: "Antes"
-            icono: "objetivo"
+            icono: objetivo
             texto: "Definí para qué es la reunión y qué tiene que salir de ella. Si no podés decirlo en una frase, quizás no hace falta reunirse."
           - titulo: "Durante"
-            icono: "timon"
+            icono: timon
             texto: "Volvé al objetivo cuando la charla se dispersa. Lo que no entra, se anota y se ve en otro momento."
           - titulo: "Al cerrar"
-            icono: "check"
-            texto: "Leé en voz alta cada acuerdo con qué se hace, quién lo hace y cuándo. Eso es lo que convierte la charla en acción."
+            icono: check
+            texto: "Leé en voz alta cada acuerdo con qué se hace, quién lo hace y cuándo. Eso convierte la charla en acción."
       - tipo: escenario
-        intro: "Tenés una reunión de 15 minutos con tu equipo antes de abrir. El tema: esta semana se ofrecieron pocas garantías extendidas en la venta."
+        intro: "Tenés una reunión de 15 minutos con tu equipo antes de abrir. El tema: esta semana casi no se ofrecieron servicios de instalación en la venta."
         pasos:
           - situacion: "Arrancás la reunión. ¿Cómo abrís?"
             opciones:
-              - texto: "«Tenemos 15 minutos para acordar dos acciones que suban la oferta de garantía esta semana.»"
+              - texto: "«Tenemos 15 minutos para acordar dos acciones que suban la oferta de instalación esta semana.»"
                 nivel: bien
                 fb: "El equipo sabe para qué está y qué tiene que salir. La conversación arranca enfocada."
-              - texto: "«Quería charlar un poco sobre cómo venimos con las garantías, a ver qué opinan.»"
+              - texto: "«Quería charlar un poco sobre cómo venimos con las instalaciones, a ver qué opinan.»"
                 nivel: parcial
                 fb: "Abrís la participación, pero sin un objetivo la charla puede ir para cualquier lado y comerse los 15 minutos."
-              - texto: "«Las garantías vienen muy mal y así no podemos seguir, necesito que cambien ya.»"
+              - texto: "«Las instalaciones vienen muy mal y así no podemos seguir, necesito que cambien ya.»"
                 nivel: mal
                 fb: "El tono pone al equipo a la defensiva. La gente va a justificarse en lugar de proponer."
           - situacion: "Matías empieza a contar un problema largo con un cliente de la semana pasada. Quedan 8 minutos."
@@ -207,7 +225,7 @@ lecciones:
           - texto: "Confirmar el número de remito de una entrega."
             cat: escrito
             fb: "Es un dato exacto que conviene tener por escrito para no equivocarse al copiarlo."
-          - texto: "Contarle al equipo que una compañera deja la sucursal."
+          - texto: "Contarle al equipo que una compañera deja la tienda."
             cat: vivo
             fb: "Es una noticia que afecta al equipo. Primero en vivo; si hace falta, después el detalle por escrito."
 
@@ -221,10 +239,10 @@ lecciones:
             etiqueta: "¿Qué situación vas a mejorar?"
             tipo: opciones
             opciones: ["Una reunión de equipo", "Un pedido a otra área", "Una devolución a una persona", "Un aviso al grupo del equipo"]
-          - id: pilar
-            etiqueta: "¿Qué pilar tenés que cuidar más?"
+          - id: pregunta
+            etiqueta: "¿Qué pregunta te cuesta más?"
             tipo: opciones
-            opciones: ["Claridad", "Intención", "Contexto", "Escucha", "Acción y seguimiento"]
+            opciones: ["¿Se entiende a la primera?", "¿Queda claro para qué?", "¿Tiene lo que necesita saber?", "¿Hay lugar para dudas?", "¿Qué pasa después?"]
           - id: accion
             etiqueta: "¿Qué vas a hacer distinto?"
             tipo: texto
@@ -233,10 +251,10 @@ lecciones:
             etiqueta: "¿Cómo vas a saber si funcionó?"
             tipo: texto
             ayuda: "Por ejemplo: el martes nadie pregunta qué le tocaba hacer."
-        plantilla: "Situación: {situacion}. Pilar a cuidar: {pilar}. Voy a {accion}. Sabré que funcionó si {verificacion}."
+        plantilla: "Situación: {situacion}. Pregunta a cuidar: {pregunta} Voy a {accion}. Sabré que funcionó si {verificacion}."
       - tipo: claves
         items:
           - "Un mensaje sirve si la otra persona sabe qué hacer con él."
-          - "Antes de enviar algo importante, revisá los cinco pilares."
+          - "Antes de enviar algo importante, hacete las cinco preguntas."
           - "Toda reunión cierra con qué, quién y cuándo."
           - "Lo delicado, en vivo. Lo que necesita registro, por escrito."

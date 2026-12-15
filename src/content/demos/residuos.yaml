@@ -1,31 +1,43 @@
-# Reconstrucción ficticia para portfolio. Procedimiento inventado para una cadena ficticia.
+# Curso de demostración para el portfolio. Procedimiento y empresa ficticios.
+idioma: es
 slug: residuos
+tema: residuos
 orden: 3
-titulo: "Separar residuos en la sucursal"
+titulo: "Cada residuo en su lugar"
 bajada: "Curso operativo breve para que todo el personal sepa dónde va cada residuo, qué le toca según su rol y cómo cerrar el día."
-publico: "Todo el personal de sucursal: ventas, caja, depósito y responsables"
+publico: "Todo el personal de tienda: ventas, caja, depósito y responsables"
 duracion: "12 a 15 minutos"
 formato: "4 lecciones cortas con práctica de clasificación y checklist para usar en el puesto"
-contexto: "Cadena de electro y hogar ficticia. El procedimiento es un ejemplo: los colores y destinos reales dependen de cada municipio y de la señalización de cada local."
+contexto: "La empresa y el procedimiento son ficticios. Los colores y destinos reales dependen de cada municipio y de la señalización de cada local."
 objetivos:
-  - "Ubicar cada residuo habitual de la sucursal en el destino correcto."
+  - "Ubicar cada residuo habitual de la tienda en el destino correcto."
   - "Identificar qué te toca hacer según tu rol."
   - "Aplicar la rutina de cierre sin depender de que alguien te la recuerde."
-cambios:
-  - "Sin cifras sin fuente: el porqué se explica con lo que pasa en la sucursal, no con estadísticas."
-  - "La práctica de clasificación incluye el punto de aparatos eléctricos y electrónicos (RAEE), que antes quedaba afuera."
-  - "La información repetida se unificó en una sola rutina con responsables."
-  - "Se agregó un checklist de cierre para usar en el puesto, más allá del curso."
+alineacion:
+  - objetivo: "Ubicar cada residuo en su destino"
+    practica: "Tres destinos con ejemplos y clasificación de doce objetos reales de la tienda (lecciones 2 y 3)"
+    evidencia: "Clasifica correctamente, incluidos aparatos con cable o pila y productos de posventa"
+  - objetivo: "Identificar lo que le toca según el rol"
+    practica: "Responsabilidades por rol y caso de cesto mezclado (lección 4)"
+    evidencia: "Resuelve una mezcla sin descartar de más ni dejar el problema para otro"
+  - objetivo: "Aplicar la rutina de cierre"
+    practica: "Checklist de cierre (lección 4)"
+    evidencia: "Usa la lista como herramienta de trabajo, también fuera del curso"
+decisiones:
+  - "El porqué se explica con lo que pasa en la tienda, no con estadísticas generales: es más creíble y no depende de cifras que envejecen."
+  - "La práctica incluye los casos que generan más dudas en una tienda de electro: aparatos con cable o pila, y productos dañados que no son residuos sino posventa."
+  - "Tres reglas rápidas resuelven la mayoría de las dudas sin tener que recordar todo el procedimiento."
+  - "El curso termina en una herramienta para el puesto, el checklist de cierre, porque el comportamiento que importa ocurre al final del turno, no en la pantalla."
 lecciones:
   - titulo: "Por qué separar acá"
     icono: hoja
     bloques:
       - tipo: texto
         parrafos:
-          - "Una sucursal de electro y hogar genera mucho embalaje: cartón, film, plástico. Y también aparecen aparatos en desuso, cables y pilas que no pueden ir a la basura común."
+          - "Una tienda de electro y hogar genera mucho embalaje: cartón, film, plástico. Y también aparecen aparatos en desuso, cables y pilas que no pueden ir a la basura común."
           - "Separar bien evita dos problemas: que un material reciclable se pierda por estar mezclado, y que un residuo electrónico termine donde no corresponde."
       - tipo: nota
-        texto: "En esta cadena (ficticia) se usan tres destinos. Si la señalización de tu local indica otra cosa, manda la señalización."
+        texto: "En esta empresa ficticia se usan tres destinos. Si la señalización de tu local indica otra cosa, manda la señalización."
 
   - titulo: "Tres destinos"
     icono: cesto
@@ -50,7 +62,7 @@ lecciones:
       - tipo: claves
         titulo: "Tres reglas rápidas"
         items:
-          - "Ante la duda entre verde y negro, negro: un reciclable sucio arruina al resto."
+          - "Si dudás entre verde y negro, elegí negro: un reciclable sucio arruina al resto."
           - "Si tiene cable, enchufe, pila o batería, no va a ningún cesto: va al punto RAEE."
           - "Un producto de venta dañado o devuelto no es un residuo: sigue el circuito de posventa."
 
@@ -112,7 +124,7 @@ lecciones:
             fb: "Es adhesiva y no se recicla con el cartón. Sacala de las cajas cuando puedas."
           - texto: "Televisor de exhibición que se golpeó en el salón."
             cat: posventa
-            fb: "Es mercadería de la cadena: se informa y sigue el circuito de posventa, no se descarta."
+            fb: "Es mercadería de la empresa: se informa y sigue el circuito de posventa, no se descarta."
 
   - titulo: "Quién hace qué"
     icono: equipo
@@ -137,7 +149,7 @@ lecciones:
             fb: "Es más seguro que dejarlo mezclado, pero perdés el cartón que sigue limpio y se podía reciclar."
           - texto: "Pasás al negro la comida y el cartón manchado, y dejás el limpio."
             ok: true
-            fb: "Rescatás lo reciclable y sacás lo que contamina. Es la regla de «ante la duda, negro» aplicada solo a lo dudoso."
+            fb: "Rescatás lo reciclable y sacás lo que contamina. Es la regla «si dudás, negro» aplicada solo a lo dudoso."
       - tipo: checklist
         titulo: "Checklist de cierre"
         consigna: "Para usar al final de cada turno. Marcá cada punto a medida que lo revisás."

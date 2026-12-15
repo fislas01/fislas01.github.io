@@ -54,6 +54,13 @@ const marcar = (s: string) =>
       </div>
     </div>
 
+    <aside class="wrap cursos-link" aria-label={lang === 'es' ? 'Cursos de demostración' : 'Demo courses'}>
+      <a href={`${rutas[lang].inicio}#demos`} data-goatcounter-click={`caso-a-cursos-${lang}`}>
+        <span class="cl-t">{lang === 'es' ? '¿Querés ver cómo diseño un curso por dentro?' : 'Want to see how I design a course from the inside?'}</span>
+        <span class="cl-b">{lang === 'es' ? 'Recorré los cursos de demostración: objetivos, práctica con devolución y mapa de alineación' : 'Try the demo courses: objectives, practice with feedback and an alignment map'} <span aria-hidden="true">→</span></span>
+      </a>
+    </aside>
+
     <nav class="wrap pie" aria-label={t.siguiente}>
       <a class="sig" href={`${rutas[lang].casos}${sig.data.slug}/`}>
         <span class="sig-l">{t.siguiente} <span aria-hidden="true">→</span></span>
@@ -112,6 +119,11 @@ const marcar = (s: string) =>
   .prosa :global(th), .prosa :global(td) { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); min-width: 10rem; }
   .prosa :global(th) { color: var(--ink-3); font-weight: 600; font-size: 0.85rem; }
 
+  .cursos-link { padding-bottom: 1.25rem; }
+  .cursos-link a { display: grid; gap: 0.35rem; padding: 1.4rem 1.75rem; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--accent); color: var(--ink); text-decoration: none; }
+  .cursos-link a:hover { color: var(--ink); background: var(--surface); }
+  .cl-t { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.3; }
+  .cl-b { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
   .pie { padding-bottom: clamp(3rem, 8vw, 5rem); }
   .sig { display: grid; gap: 0.4rem; padding: 1.75rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   .sig:hover { border-color: var(--accent); color: var(--ink); }

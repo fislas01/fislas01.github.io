@@ -27,7 +27,9 @@ const enc = (s: string) => [...s].map((c) => `&#${c.charCodeAt(0)};`).join('');
 const mailHref = enc(`mailto:${p.email}`);
 const mailTxt = enc(p.email);
 const num = (n: number) => String(n).padStart(2, '0');
-const demos = (await getCollection('demos')).map((e) => e.data as any).sort((a, b) => a.orden - b.orden);
+const todasDemos = (await getCollection('demos')).map((e) => e.data as any).sort((a, b) => a.orden - b.orden);
+// En inglés se muestra la versión traducida cuando existe; el resto, en español.
+const demos = todasDemos.filter((d) => d.idioma === 'es').map((d) => (lang === 'en' && todasDemos.find((x) => x.idioma === 'en' && x.par === d.slug)) || d);
 const es = lang === 'es';
 ---
 <Hero lang={lang} p={p} />
@@ -85,16 +87,16 @@ const es = lang === 'es';
     </ul>
 
     <div class="demos" id="demos">
-      <h3 class="reveal">{es ? 'Cursos reconstruidos para recorrer' : 'Rebuilt courses you can try'}</h3>
+      <h3 class="reveal">{es ? 'Cursos de demostración para recorrer' : 'Demo courses you can try'}</h3>
       <p class="reveal demos-bajada">{es
-        ? 'Tres cursos que diseñé, reconstruidos con una empresa ficticia y corregidos después de auditarlos. Se recorren completos, con práctica y devolución.'
-        : 'Three courses I designed, rebuilt around a fictional company and improved after auditing them. Fully interactive, with practice and feedback. Content is in Spanish, the language they were built in.'}</p>
+        ? 'Tres cursos completos, diseñados para este portfolio con una empresa ficticia. Muestran cómo trabajo: objetivos observables, práctica con devolución y transferencia al puesto.'
+        : 'Three complete courses designed for this portfolio around a fictional company. They show how I work: observable objectives, practice with feedback and transfer to the job. The leadership course is available in English; the other two are in Spanish.'}</p>
       <ul class="demos-lista">
         {demos.map((d) => (
-          <li class="reveal" data-tema={d.slug}>
-            <a href={`/demos/${d.slug}/`} hreflang={es ? undefined : 'es'} data-goatcounter-click={`demo-${d.slug}-abrir-${lang}`}>
-              <span class="d-arte"><CursoArte tema={d.slug} /></span>
-              <span class="d-meta">{d.duracion}{!es && ' · in Spanish'}</span>
+          <li class="reveal" data-tema={d.tema}>
+            <a href={d.idioma === 'en' ? `/en/demos/${d.slug}/` : `/demos/${d.slug}/`} hreflang={d.idioma !== lang ? d.idioma : undefined} data-goatcounter-click={`demo-${d.slug}-abrir-${lang}`}>
+              <span class="d-arte"><CursoArte tema={d.tema} /></span>
+              <span class="d-meta">{d.duracion}{d.idioma !== lang && ' · in Spanish'}</span>
               <span class="d-t">{d.titulo}</span>
               <span class="d-b">{d.bajada}</span>
               <span class="card-cta">{es ? 'Recorrer el curso' : 'Try the course'} <span aria-hidden="true">→</span></span>

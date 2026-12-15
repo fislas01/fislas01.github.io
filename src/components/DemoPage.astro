@@ -1,0 +1,140 @@
+---
+// Página de un curso de demostración, en cualquiera de los dos idiomas.
+import Base from '../layouts/Base.astro';
+import Curso from './Curso.astro';
+import CursoArte from './CursoArte.astro';
+import Icono from './CursoIcono.astro';
+import '../styles/temas-cursos.css';
+
+interface Props { d: any; otras: any[]; altPath: string }
+const { d, otras, altPath } = Astro.props;
+const lang = (d.idioma ?? 'es') as 'es' | 'en';
+const es = lang === 'es';
+const tema = d.tema ?? d.slug;
+const ruta = (x: any) => (x.idioma === 'en' ? `/en/demos/${x.slug}/` : `/demos/${x.slug}/`);
+const t = es
+  ? { tipo: 'Curso de demostración', volver: 'Volver a los cursos', badge: 'Curso de demostración · empresa ficticia', publico: 'Público', duracion: 'Duración estimada', formato: 'Formato',
+      aviso: 'Lo diseñé para este portfolio, para mostrar cómo trabajo. No usa material, datos ni marcas de ninguna empresa.',
+      como: 'Cómo está diseñado', mapa: 'Mapa de alineación', mapaIntro: 'Cada objetivo tiene una práctica y una evidencia observable. Si un objetivo no se practica, no se puede verificar.',
+      obj: 'Objetivo', prac: 'Dónde se practica', evi: 'Evidencia de logro', dec: 'Decisiones de diseño', otras: 'Otros cursos de demostración', enEs: '' }
+  : { tipo: 'Demo course', volver: 'Back to courses', badge: 'Demo course · fictional company', publico: 'Audience', duracion: 'Estimated time', formato: 'Format',
+      aviso: 'I designed it for this portfolio to show how I work. It uses no material, data or branding from any employer.',
+      como: 'How it is designed', mapa: 'Alignment map', mapaIntro: 'Every objective has a practice activity and observable evidence. If an objective is never practiced, it cannot be verified.',
+      obj: 'Objective', prac: 'Where it is practiced', evi: 'Evidence of learning', dec: 'Design decisions', otras: 'Other demo courses', enEs: ' · in Spanish' };
+const og = `/og/${tema}-${lang}.png`;
+// Motivo del fondo de la portada, distinto en cada curso.
+const motivo: Record<string, string> = {
+  residuos: '<path d="M8 30 C 11 22, 20 20, 27 22 C 25 30, 15 34, 8 30 Z"/><circle cx="44" cy="12" r="2.5"/>',
+  comunicar: '<path d="M6 10h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H14l-6 5v-5H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z"/><circle cx="44" cy="40" r="2.5"/>',
+  liderazgo: '<path d="M6 30l10-10 10 10-3 3-7-7-7 7z"/><circle cx="44" cy="12" r="2.5"/>',
+};
+---
+<Base lang={lang} title={`${d.titulo} · ${t.tipo} · Franco Islas`} description={d.bajada} altPath={altPath} type="article" og={og}>
+  <div class="progreso" aria-hidden="true"><span data-progreso></span></div>
+  <article data-tema={tema}>
+    <header class="portada">
+      <svg class="patron" aria-hidden="true" focusable="false">
+        <defs><pattern id="motivo" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)" set:html={motivo[tema]} /></defs>
+        <rect width="100%" height="100%" fill="url(#motivo)" />
+      </svg>
+      <div class="wrap cab">
+        <div class="cab-texto">
+          <a class="volver" href={es ? '/#demos' : '/en/#demos'}><span aria-hidden="true">←</span> {t.volver}</a>
+          <p class="meta"><span class="badge" data-estado="demo">{t.badge}</span></p>
+          <h1>{d.titulo}</h1>
+          <p class="bajada">{d.bajada}</p>
+        </div>
+        <div class="cab-arte"><CursoArte tema={tema} /></div>
+        <dl class="ficha">
+          <div><dt><Icono n="persona" size={18} />{t.publico}</dt><dd>{d.publico}</dd></div>
+          <div><dt><Icono n="calendario" size={18} />{t.duracion}</dt><dd>{d.duracion}</dd></div>
+          <div><dt><Icono n="capas" size={18} />{t.formato}</dt><dd>{d.formato}</dd></div>
+        </dl>
+      </div>
+    </header>
+    <p class="wrap aviso">{d.contexto} {t.aviso}</p>
+
+    <div class="wrap cuerpo">
+      <Curso d={d} />
+
+      <section class="diseno" aria-labelledby="diseno-t">
+        <h2 id="diseno-t">{t.como}</h2>
+        <h3>{t.mapa}</h3>
+        <p class="intro">{t.mapaIntro}</p>
+        <ol class="mapa">
+          {d.alineacion.map((a: any) => (
+            <li>
+              <dl>
+                <div class="m-obj"><dt>{t.obj}</dt><dd>{a.objetivo}</dd></div>
+                <div><dt>{t.prac}</dt><dd>{a.practica}</dd></div>
+                <div><dt>{t.evi}</dt><dd>{a.evidencia}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ol>
+        <h3>{t.dec}</h3>
+        <ul class="decisiones">{d.decisiones.map((c: string) => <li>{c}</li>)}</ul>
+      </section>
+
+      <nav class="otras" aria-labelledby="otras-t">
+        <h2 id="otras-t">{t.otras}</h2>
+        <ul>
+          {otras.map((o) => (
+            <li data-tema={o.tema ?? o.slug}><a href={ruta(o)} hreflang={o.idioma !== lang ? o.idioma : undefined}><span class="o-arte"><CursoArte tema={o.tema ?? o.slug} /></span><span class="o-t">{o.titulo}</span><span class="o-b">{o.duracion}{o.idioma !== lang && t.enEs}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-progreso]');
+  if (barra) {
+    const act = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    };
+    addEventListener('scroll', act, { passive: true });
+    act();
+  }
+</script>
+
+<style>
+  .progreso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+  .progreso span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  .portada { position: relative; overflow: hidden; background: var(--tema-fondo); border-bottom: 1px solid var(--line); }
+  .patron { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--tema-patron); }
+  .cab { position: relative; padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(1.75rem, 4vw, 2.75rem); display: grid; gap: 1rem 2.5rem; grid-template-columns: 1fr; }
+  .cab-arte { max-width: 18rem; justify-self: center; width: 100%; grid-row: 1; }
+  @media (min-width: 860px) {
+    .cab { grid-template-columns: 1.25fr 0.9fr; align-items: center; }
+    .cab-arte { grid-row: auto; max-width: 26rem; justify-self: end; }
+    .ficha { grid-column: 1 / -1; }
+  }
+  .volver { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .meta { margin: 1.5rem 0 1rem; }
+  h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); max-width: 22ch; }
+  .bajada { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-2); max-width: 44rem; }
+  .ficha { margin: 0.5rem 0 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+  .ficha > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 0.95rem; }
+  .ficha dt { display: flex; align-items: center; gap: 0.4rem; color: var(--accent) !important; font-weight: 600; }
+  @media (min-width: 720px) { .ficha { grid-template-columns: repeat(3, 1fr); } }
+  .ficha dt { font-size: 0.8rem; color: var(--ink-3); }
+  .ficha dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+  .aviso { margin: 1.25rem auto 0; font-size: 0.9rem; color: var(--ink-3); max-width: 60rem; }
+  .cuerpo { max-width: 60rem; padding-block: 2rem clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(3rem, 7vw, 4.5rem); }
+  .diseno { display: grid; gap: 0.9rem; }
+  .diseno h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0; }
+  .diseno h3 { font-size: 1.2rem; margin: 1rem 0 0; color: var(--accent); }
+  .intro { margin: 0; color: var(--ink-2); }
+  .mapa { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; counter-reset: m; }
+  .mapa li { counter-increment: m; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.9rem 1.1rem; }
+  .mapa dl { margin: 0; display: grid; gap: 0.6rem; }
+  @media (min-width: 760px) { .mapa dl { grid-template-columns: 1fr 1.2fr 1.2fr; gap: 1.25rem; } }
+  .mapa dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .mapa dd { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  .m-obj dd { font-weight: 600; }
+  .m-obj dd::before { content: counter(m) '. '; color: var(--accent); }
+  .decisiones { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
+  .decisiones li::marker { color: var(--accent); }

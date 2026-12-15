@@ -1,0 +1,14 @@
+---
+// Demo courses in English. The others are linked in Spanish.
+import { getCollection } from 'astro:content';
+import DemoPage from '../../../components/DemoPage.astro';
+
+export async function getStaticPaths() {
+  const todas = (await getCollection('demos')).map((e) => e.data as any).sort((a, b) => a.orden - b.orden);
+  return todas.filter((d) => d.idioma === 'en').map((d) => ({
+    params: { slug: d.slug },
+    props: { d, otras: todas.filter((x) => x.idioma === 'es' && x.slug !== d.par), altPath: `/demos/${d.par}/` },
+  }));
+}
+---
+<DemoPage {...(Astro.props as any)} />

@@ -1,0 +1,203 @@
+# Demo course for the portfolio. Model, company, people and situations are fictional.
+idioma: en
+slug: leadership
+par: liderazgo
+tema: liderazgo
+orden: 2
+titulo: "Leading so the team grows"
+bajada: "A course for team leaders built on four practices: from solving everything yourself to developing a team that solves problems."
+publico: "Store managers and supervisors"
+duracion: "30 minutes"
+formato: "4 lessons: model, identification practice, a one-week scenario and an application commitment"
+contexto: "The four-practice model, the company, the people and the situations are fictional."
+objetivos:
+  - "Recognize which leadership style you are using in a specific situation."
+  - "Connect each practice in the model with everyday decisions on the job."
+  - "Choose, in a given case, the response that develops the team instead of just fixing the problem."
+  - "Commit to an observable behavior for the next two weeks."
+alineacion:
+  - objetivo: "Recognize your own style"
+    practica: "Three styles and a question about a repeated request (lesson 1)"
+    evidencia: "Tells apart the answer that fixes today from the one that prevents tomorrow's question"
+  - objetivo: "Connect practices and decisions"
+    practica: "Sorting six situations (lesson 2)"
+    evidencia: "Matches each observable behavior with the practice it develops"
+  - objetivo: "Choose the response that develops"
+    practica: "One-week scenario: one decision per practice (lesson 3)"
+    evidencia: "Sees the consequence of each option and a summary of their path"
+  - objetivo: "Commit to a behavior"
+    practica: "Two-week application plan (lesson 4)"
+    evidencia: "Defines behavior, a specific moment and how to verify it"
+decisiones:
+  - "Each scenario decision exercises a single practice of the model, and says so. Learners see the model working in real situations, not just defined."
+  - "Options are similar in length and none is absurd: the right answer doesn't give itself away by being the longest or the most «politically correct»."
+  - "Feedback talks about consequences for the team, not rules. Even the wrong option acknowledges what is reasonable about it."
+  - "The course ends with a dated commitment and a way to verify it, designed to be picked up in the next conversation with the learner's manager."
+  - "Inclusive, consistent language throughout. This English version was adapted from the Spanish original, not machine-translated line by line."
+lecciones:
+  - titulo: "Three leadership styles"
+    icono: caminos
+    bloques:
+      - tipo: texto
+        parrafos:
+          - "Nobody leads the same way all the time. What matters is noticing where you are acting from, and where you want to go."
+      - tipo: tarjetas
+        items:
+          - titulo: "Directing"
+            icono: escudo
+            texto: "You say what to do and how, and you supervise. Useful in an emergency or with someone brand new. If it becomes the norm, the team waits for instructions on everything."
+          - titulo: "Assisting"
+            icono: chat
+            texto: "You're always available and you solve whatever comes your way. The team values you, but every problem ends up on your desk and nobody gains autonomy."
+          - titulo: "Developing"
+            icono: equipo
+            texto: "You agree on the outcome, give context and stay close while the other person solves it. It takes longer at first and frees you up later."
+      - tipo: pregunta
+        enunciado: "A sales associate asks you, for the third time today, how to apply a bulk discount. Which response moves toward «developing»?"
+        opciones:
+          - texto: "You handle it yourself at the till so the customer isn't kept waiting."
+            fb: "That's «assisting»: the customer is well served, but tomorrow the associate will ask you again."
+          - texto: "You show where the rule is, they enter it, and you review it together."
+            ok: true
+            fb: "You solve the case and, at the same time, the associate learns to solve it without you. That's developing."
+          - texto: "You ask them to read the guide next time before coming to you."
+            fb: "That's «directing»: it sets an expectation, but doesn't give the associate what they're missing to solve it."
+
+  - titulo: "Four practices for a growing team"
+    icono: capas
+    bloques:
+      - tipo: texto
+        parrafos:
+          - "The model proposes four practices that support each other: it's hard to coach someone you don't know, or to review results honestly where mistakes are frowned upon."
+      - tipo: tarjetas
+        numeradas: true
+        items:
+          - titulo: "Get to know"
+            texto: "Talk before you assign. Knowing what each person cares about and wants to learn changes how you share out the work."
+            pie: "In practice: a one-to-one conversation about each person's role and expectations."
+          - titulo: "Make it safe"
+            texto: "Mistakes can be spoken about. A team that hides errors finds them late and at a cost."
+            pie: "In practice: share your own mistakes and ask for feedback on how you lead."
+          - titulo: "Coach to fit"
+            texto: "Each person gets the support they need for that task. Someone new needs guidance; someone experienced needs room."
+            pie: "In practice: adjust how much you step in, and explain how each person's work affects others."
+          - titulo: "Review what changed"
+            texto: "Ask what changed for customers and for the team, not how many tasks got done."
+            pie: "In practice: close each goal with a conversation about results and lessons learned."
+      - tipo: clasificar
+        consigna: "Which practice is the leader working on in each situation?"
+        categorias:
+          - id: conocer
+            nombre: "Get to know"
+          - id: seguridad
+            nombre: "Make it safe"
+          - id: acompanar
+            nombre: "Coach to fit"
+          - id: revisar
+            nombre: "Review what changed"
+        items:
+          - texto: "Before deciding who covers the electronics section, they ask each associate what they'd like to learn."
+            cat: conocer
+            fb: "They assign the role by looking at people, not just at the gap to fill."
+          - texto: "In the team meeting, they share a mistake they made last week and what they learned."
+            cat: seguridad
+            fb: "It shows that mistakes can be spoken about, so they surface in time."
+          - texto: "Lucía, with years in the role, organizes the section on her own. Tomás, who joined a month ago, gets step-by-step support."
+            cat: acompanar
+            fb: "Support is adjusted to each person and their experience."
+          - texto: "Instead of counting calls made to customers, the team reviews how many complaints were resolved."
+            cat: revisar
+            fb: "It moves from measuring activity to looking at the outcome for customers."
+          - texto: "They ask the team for one thing they should stop doing as a leader."
+            cat: seguridad
+            fb: "Asking for feedback on your own leadership shows that criticism is welcome."
+          - texto: "They explain to the warehouse how a picking delay affects the delivery a salesperson promised."
+            cat: acompanar
+            fb: "It makes visible how one area's work connects with another's, so everyone understands their impact."
+
+  - titulo: "A week in peak season"
+    icono: calendario
+    bloques:
+      - tipo: escenario
+        intro: "You run a mid-sized store and peak season is starting. Over four days you'll make four decisions. Each one tests one practice of the model."
+        pasos:
+          - etiqueta: "Practice: Get to know"
+            situacion: "A position opens up in the electronics section. There are two obvious candidates: Andrés, your top seller, and Carla, who has asked several times to learn that section."
+            opciones:
+              - texto: "You pick Andrés: in peak season there's no room for experiments."
+                nivel: parcial
+                fb: "You solve the urgency with the safe bet. But Carla is left out again without knowing why, and the section still depends on one person."
+              - texto: "You talk to both about what each wants and what Carla still needs."
+                nivel: bien
+                fb: "You decide with information about people. You may still pick Andrés, but Carla knows what she's missing and when her turn may come."
+              - texto: "You pick Carla, so the team sees that you listen."
+                nivel: mal
+                fb: "Good intention, but without preparing the change you put Carla at risk of failing at the worst time of the year."
+          - etiqueta: "Practice: Make it safe"
+            situacion: "A cashier comes to you and says they made a mistake closing the till yesterday and didn't report it at the time."
+            opciones:
+              - texto: "You thank them for telling you, fix it together and agree how to flag it."
+                nivel: bien
+                fb: "You show that reporting a mistake pays off. The next ones will surface earlier, while they're still small."
+              - texto: "You point out they should have said so yesterday and log it on their record."
+                nivel: mal
+                fb: "A record may be appropriate, but if the first thing they get is a sanction, the next mistake won't reach you."
+              - texto: "You fix it yourself so it doesn't escalate and tell them not to worry."
+                nivel: parcial
+                fb: "You ease the tension, but the cashier doesn't learn how to fix it or when to report it. And the problem stays with you."
+          - etiqueta: "Practice: Coach to fit"
+            situacion: "The deals section needs to be rearranged for the campaign. You have Lucía, eight years in the store, and Tomás, who started a month ago."
+            opciones:
+              - texto: "You give both the same detailed guide and check every step."
+                nivel: mal
+                fb: "It helps Tomás. Lucía gets treated like a beginner, and she'll notice."
+              - texto: "You ask them to organize themselves and tell you when they're done."
+                nivel: parcial
+                fb: "Lucía will probably do well, but Tomás is left without guidance, learning by trial and error mid-campaign."
+              - texto: "Lucía plans the layout with Tomás; you agree on the result and a review."
+                nivel: bien
+                fb: "Each person gets the support they need and Tomás learns from someone experienced. You focus on the outcome."
+          - etiqueta: "Practice: Review what changed"
+            situacion: "The campaign ends and you have to tell senior management how your team did."
+            opciones:
+              - texto: "You show everything they did: actions, overtime and customers served."
+                nivel: parcial
+                fb: "It shows effort, not results. The next question will be: so what changed?"
+              - texto: "You show what changed for customers and the team, and what you'd change."
+                nivel: bien
+                fb: "You talk about results and learning. That's what helps decide the next campaign better."
+              - texto: "You show only the sales, which went well, and skip what didn't work."
+                nivel: mal
+                fb: "The number looks good, but what the team learned is lost, and the next campaign repeats the same mistakes."
+
+  - titulo: "Your commitment"
+    icono: bandera
+    bloques:
+      - tipo: compromiso
+        consigna: "Choose one practice and decide when you'll apply it over the next two weeks."
+        campos:
+          - id: comportamiento
+            etiqueta: "What will you practice?"
+            tipo: opciones
+            opciones:
+              - "Have a one-to-one about the role with someone on my team"
+              - "Share a mistake of my own and what I learned"
+              - "Ask for feedback on how I lead"
+              - "Adjust how much I step in depending on the person"
+              - "Explain how two areas' work connects"
+              - "Close a goal by talking about what changed"
+          - id: instancia
+            etiqueta: "When exactly will you do it?"
+            tipo: texto
+            ayuda: "For example: at Monday's meeting before opening."
+          - id: verificacion
+            etiqueta: "How will you check that you did it?"
+            tipo: texto
+            ayuda: "For example: I'll put it in my calendar and review it on Friday with my manager."
+        plantilla: "Over the next two weeks I will practice: {comportamiento}. I'll do it {instancia}. I'll check it this way: {verificacion}."
+      - tipo: claves
+        titulo: "Key takeaways"
+        items:
+          - "Directing, assisting and developing each have their moment. The question is where you're heading."
+          - "Get to know, make it safe, coach to fit, review what changed: each practice supports the next."
+          - "A good leader solves the problem and also leaves the team better prepared to solve the next one."

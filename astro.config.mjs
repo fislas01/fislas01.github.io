@@ -7,4 +7,6 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypePendientes] },
   build: { inlineStylesheets: 'always' },
+  // Direcciones viejas que siguen funcionando.
+  redirects: { '/demos/comunicar/': '/demos/del-mensaje-al-acuerdo/' },
 });

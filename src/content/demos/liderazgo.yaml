@@ -1,24 +1,40 @@
-# Reconstrucción ficticia para portfolio. El modelo usa otros nombres y no reproduce material interno.
+# Curso de demostración para el portfolio. Modelo, empresa, personas y situaciones ficticios.
+idioma: es
 slug: liderazgo
+tema: liderazgo
 orden: 2
 titulo: "Liderar para que el equipo crezca"
-bajada: "Curso para líderes basado en un modelo de liderazgo en cuatro capas: de resolver todo uno mismo a habilitar al equipo."
-publico: "Responsables, jefaturas y gerencias de sucursal"
+bajada: "Curso para líderes basado en cuatro prácticas: de resolver todo uno mismo a desarrollar un equipo que resuelve."
+publico: "Responsables, jefaturas y gerencias de tienda"
 duracion: "30 minutos"
 formato: "4 lecciones: modelo, práctica de identificación, escenario de una semana y compromiso de aplicación"
-contexto: "Cadena de electro y hogar ficticia. El modelo usa nombres propios: mantiene la lógica de diseño, no el contenido interno de ninguna empresa."
+contexto: "El modelo de cuatro prácticas, la empresa, las personas y las situaciones son ficticios."
 objetivos:
-  - "Reconocer desde qué forma de liderar estás actuando en una situación concreta."
-  - "Relacionar cada capa del modelo con decisiones cotidianas del puesto."
+  - "Reconocer desde qué estilo estás liderando en una situación concreta."
+  - "Relacionar cada práctica del modelo con decisiones cotidianas del puesto."
   - "Elegir, ante un caso, la respuesta que desarrolla al equipo y no solo resuelve el problema."
   - "Comprometer un comportamiento observable para las próximas dos semanas."
-cambios:
-  - "Cada decisión del escenario practica una capa del modelo, y lo dice. En la versión anterior, un caso no correspondía a la capa que estaba practicando."
-  - "Las opciones tienen extensión pareja: la correcta no se delata por ser la más larga."
+alineacion:
+  - objetivo: "Reconocer el propio estilo"
+    practica: "Tres estilos y pregunta sobre una consulta repetida (lección 1)"
+    evidencia: "Distingue la respuesta que resuelve hoy de la que evita la consulta de mañana"
+  - objetivo: "Relacionar prácticas y decisiones"
+    practica: "Clasificación de seis situaciones (lección 2)"
+    evidencia: "Asocia cada conducta observable con la práctica que trabaja"
+  - objetivo: "Elegir la respuesta que desarrolla"
+    practica: "Escenario de una semana: una decisión por práctica (lección 3)"
+    evidencia: "Ve la consecuencia de cada opción y el resumen de su recorrido"
+  - objetivo: "Comprometer un comportamiento"
+    practica: "Plan de aplicación a dos semanas (lección 4)"
+    evidencia: "Define comportamiento, momento concreto y forma de verificación"
+decisiones:
+  - "Cada decisión del escenario practica una sola práctica del modelo, y lo dice. Así la persona ve el modelo funcionando en situaciones reales, no solo definido."
+  - "Las opciones tienen extensión pareja y ninguna es absurda: la respuesta correcta no se delata por ser la más larga o la más «políticamente correcta»."
+  - "La devolución habla de consecuencias para el equipo, no de reglas. Incluso la opción incorrecta reconoce lo que tiene de razonable."
+  - "El cierre es un compromiso con fecha y forma de verificación, pensado para retomarlo en la siguiente conversación con la jefatura."
   - "Lenguaje inclusivo y consistente en todo el curso."
-  - "Se mantuvo lo que funcionaba: devolución por consecuencia y compromiso de transferencia con forma de verificación."
 lecciones:
-  - titulo: "Tres formas de liderar"
+  - titulo: "Tres estilos de liderazgo"
     icono: caminos
     bloques:
       - tipo: texto
@@ -26,85 +42,85 @@ lecciones:
           - "Nadie lidera siempre de la misma manera. Lo importante es darte cuenta desde dónde estás actuando y hacia dónde querés ir."
       - tipo: tarjetas
         items:
-          - titulo: "Controlar"
-            icono: "escudo"
-            texto: "El foco está en que se cumpla la tarea: instrucciones claras y supervisión. Sirve en una urgencia o con alguien que recién empieza. Usado siempre, el equipo deja de pensar."
-          - titulo: "Responder"
-            icono: "chat"
-            texto: "El foco está en resolver lo que el equipo pide: estar disponible y apagar incendios. Genera confianza, pero el líder se vuelve el embudo por el que pasa todo."
-          - titulo: "Habilitar"
-            icono: "equipo"
-            texto: "El foco está en que el equipo pueda resolver sin depender de vos: objetivos acordados, contexto y acompañamiento. Es más lento al principio y mucho más sólido después."
+          - titulo: "Dirigir"
+            icono: escudo
+            texto: "Decís qué hacer y cómo, y supervisás. Es útil en una urgencia o con alguien que recién llega. Si se vuelve la norma, el equipo espera instrucciones para todo."
+          - titulo: "Asistir"
+            icono: chat
+            texto: "Estás siempre disponible y resolvés lo que te traen. El equipo te valora, pero cada problema termina en tu escritorio y nadie gana autonomía."
+          - titulo: "Desarrollar"
+            icono: equipo
+            texto: "Acordás el resultado, das contexto y acompañás mientras la otra persona resuelve. Lleva más tiempo al principio y te libera después."
       - tipo: pregunta
-        enunciado: "Un vendedor te consulta por tercera vez en el día cómo aplicar un descuento por cantidad. ¿Qué respuesta va hacia «habilitar»?"
+        enunciado: "Un vendedor te consulta por tercera vez en el día cómo aplicar un descuento por cantidad. ¿Qué respuesta va hacia «desarrollar»?"
         opciones:
           - texto: "Lo resolvés vos en la caja, así el cliente no espera de más."
-            fb: "Es «responder»: el cliente queda bien atendido, pero mañana el vendedor te va a volver a consultar."
+            fb: "Es «asistir»: el cliente queda bien atendido, pero mañana el vendedor te va a volver a consultar."
           - texto: "Le mostrás dónde está la regla, lo carga él y después lo revisan."
             ok: true
-            fb: "Resolvés el caso y, al mismo tiempo, el vendedor aprende a resolverlo sin vos. Eso es habilitar."
+            fb: "Resolvés el caso y, al mismo tiempo, el vendedor aprende a resolverlo sin vos. Eso es desarrollar."
           - texto: "Le pedís que la próxima vez lea el instructivo antes de consultarte."
-            fb: "Es «controlar»: marca una expectativa, pero no le da al vendedor lo que le falta para resolverlo."
+            fb: "Es «dirigir»: marca una expectativa, pero no le da al vendedor lo que le falta para resolverlo."
 
-  - titulo: "Las cuatro capas del modelo"
+  - titulo: "Cuatro prácticas para que el equipo crezca"
     icono: capas
     bloques:
       - tipo: texto
         parrafos:
-          - "El modelo ordena el trabajo del líder en cuatro capas. Cada una se apoya en la anterior: es difícil conducir bien un equipo mal armado, o hablar de impacto donde no hay confianza."
+          - "El modelo propone cuatro prácticas. Se apoyan unas en otras: es difícil acompañar bien a alguien que no conocés, o revisar resultados con honestidad donde equivocarse está mal visto."
       - tipo: tarjetas
         numeradas: true
         items:
-          - titulo: "Elegir"
-            texto: "Primero las personas, después la tarea. Armar el equipo y asignar roles mirando a quién tenés, no solo qué hay que cubrir."
-            pie: "Comportamiento: conversar con cada persona sobre su rol y lo que quiere desarrollar."
-          - titulo: "Sostener"
-            texto: "Confianza antes que exigencia. Un clima donde se pueda decir «me equivoqué» o «no sé» sin miedo."
-            pie: "Comportamientos: pedir feedback sobre tu forma de liderar y mirar a la persona completa, no solo su rendimiento."
-          - titulo: "Conducir"
-            texto: "Acompañar a cada persona según lo que necesita. Alguien nuevo necesita guía; alguien con experiencia, autonomía."
-            pie: "Comportamientos: ajustar cuánto dirigís según la persona y la tarea, y hacer visible cómo depende cada uno del trabajo del otro."
-          - titulo: "Medir impacto"
-            texto: "Resultados, no actividad. Lo que importa es qué cambió para el cliente y para el equipo, no cuántas tareas se hicieron."
-            pie: "Comportamiento: cerrar cada objetivo preguntando qué impacto tuvo."
+          - titulo: "Conocer"
+            texto: "Antes de asignar, conversar. Saber qué le interesa a cada persona y qué quiere aprender cambia cómo repartís el trabajo."
+            pie: "En la práctica: una charla individual sobre el puesto y las expectativas de cada persona."
+          - titulo: "Dar seguridad"
+            texto: "Que equivocarse se pueda decir. Un equipo que esconde errores los descubre tarde y caros."
+            pie: "En la práctica: contar tus propios errores y pedir devolución sobre tu forma de liderar."
+          - titulo: "Acompañar a medida"
+            texto: "A cada persona, el apoyo que necesita para esa tarea. Alguien nuevo necesita guía; alguien con experiencia, espacio."
+            pie: "En la práctica: ajustar cuánto intervenís y explicar cómo el trabajo de cada uno afecta al de otros."
+          - titulo: "Revisar lo que cambió"
+            texto: "Preguntar qué cambió para el cliente y para el equipo, no cuántas tareas se hicieron."
+            pie: "En la práctica: cerrar cada objetivo con una conversación sobre resultados y aprendizajes."
       - tipo: clasificar
-        consigna: "¿Qué capa está trabajando el líder en cada situación?"
+        consigna: "¿Qué práctica está trabajando el líder en cada situación?"
         categorias:
-          - id: elegir
-            nombre: "Elegir"
-          - id: sostener
-            nombre: "Sostener"
-          - id: conducir
-            nombre: "Conducir"
-          - id: impacto
-            nombre: "Medir impacto"
+          - id: conocer
+            nombre: "Conocer"
+          - id: seguridad
+            nombre: "Dar seguridad"
+          - id: acompanar
+            nombre: "Acompañar a medida"
+          - id: revisar
+            nombre: "Revisar lo que cambió"
         items:
           - texto: "Antes de decidir quién atiende el sector de tecnología, conversa con cada vendedor sobre qué le interesa aprender."
-            cat: elegir
+            cat: conocer
             fb: "Asigna el rol mirando a las personas, no solo el hueco a cubrir."
           - texto: "En la reunión de equipo cuenta un error que cometió la semana pasada y qué aprendió."
-            cat: sostener
-            fb: "Muestra que equivocarse se puede decir. Eso construye confianza."
-          - texto: "A Lucía, con años en el puesto, le deja organizar la exhibición. A Tomás, que entró hace un mes, lo acompaña paso a paso."
-            cat: conducir
+            cat: seguridad
+            fb: "Muestra que equivocarse se puede decir. Así los errores aparecen a tiempo."
+          - texto: "A Lucía, con años en el puesto, le deja organizar el sector. A Tomás, que entró hace un mes, lo acompaña paso a paso."
+            cat: acompanar
             fb: "Ajusta el acompañamiento a cada persona y a su experiencia."
           - texto: "En vez de contar cuántos llamados se hicieron a clientes, el equipo revisa cuántos reclamos quedaron resueltos."
-            cat: impacto
-            fb: "Pasa de medir actividad a medir resultado para el cliente."
+            cat: revisar
+            fb: "Pasa de medir actividad a mirar el resultado para el cliente."
           - texto: "Le pide al equipo que le diga una cosa que debería dejar de hacer como líder."
-            cat: sostener
-            fb: "Pedir feedback sobre el propio liderazgo es una forma directa de construir confianza."
+            cat: seguridad
+            fb: "Pedir devolución sobre el propio liderazgo muestra que la crítica es bienvenida."
           - texto: "Le explica a depósito cómo una demora en la preparación afecta la entrega que prometió el vendedor."
-            cat: conducir
-            fb: "Hace visible la dependencia entre sectores, para que cada uno entienda el impacto de su trabajo en el otro."
+            cat: acompanar
+            fb: "Hace visible cómo se conecta el trabajo de un sector con el de otro, para que cada uno entienda su impacto."
 
   - titulo: "Una semana de temporada alta"
     icono: calendario
     bloques:
       - tipo: escenario
-        intro: "Sos responsable de una sucursal mediana y empieza la temporada alta. En cuatro días vas a tomar cuatro decisiones. Cada una pone a prueba una capa del modelo."
+        intro: "Sos responsable de una tienda mediana y empieza la temporada alta. En cuatro días vas a tomar cuatro decisiones. Cada una pone a prueba una práctica del modelo."
         pasos:
-          - etiqueta: "Capa: Elegir"
+          - etiqueta: "Práctica: Conocer"
             situacion: "Se libera un puesto en el sector de tecnología. Hay dos opciones naturales: Andrés, que es quien más vende, y Carla, que pidió varias veces aprender ese sector."
             opciones:
               - texto: "Elegís a Andrés: en temporada alta no hay margen para probar."
@@ -116,8 +132,8 @@ lecciones:
               - texto: "Elegís a Carla sin más, para que el equipo vea que escuchás."
                 nivel: mal
                 fb: "La intención es buena, pero sin preparar el cambio ponés a Carla en riesgo de fallar en el peor momento del año."
-          - etiqueta: "Capa: Sostener"
-            situacion: "Un cajero se acerca y te cuenta que ayer cometió un error en el arqueo y no lo informó en el momento."
+          - etiqueta: "Práctica: Dar seguridad"
+            situacion: "Un cajero se acerca y te cuenta que ayer cometió un error en el cierre de caja y no lo informó en el momento."
             opciones:
               - texto: "Le agradecés que lo cuente, lo corrigen juntos y acuerdan cómo avisar."
                 nivel: bien
@@ -128,8 +144,8 @@ lecciones:
               - texto: "Lo corregís vos para que no se complique y le decís que no pasa nada."
                 nivel: parcial
                 fb: "Bajás la tensión, pero el cajero no aprende cómo se corrige ni cuándo avisar. Y el error queda en tus manos."
-          - etiqueta: "Capa: Conducir"
-            situacion: "Hay que reorganizar la exhibición para la campaña. Están Lucía, con ocho años en la sucursal, y Tomás, que entró hace un mes."
+          - etiqueta: "Práctica: Acompañar a medida"
+            situacion: "Hay que reorganizar el sector de ofertas para la campaña. Están Lucía, con ocho años en la tienda, y Tomás, que entró hace un mes."
             opciones:
               - texto: "Les das a los dos el mismo instructivo detallado y revisás cada paso."
                 nivel: mal
@@ -140,7 +156,7 @@ lecciones:
               - texto: "Lucía define el armado con Tomás; vos acordás el resultado y una revisión."
                 nivel: bien
                 fb: "Cada persona recibe el acompañamiento que necesita y Tomás aprende de alguien con experiencia. Vos te enfocás en el resultado."
-          - etiqueta: "Capa: Medir impacto"
+          - etiqueta: "Práctica: Revisar lo que cambió"
             situacion: "Termina la campaña y tenés que contarle a la gerencia cómo le fue a tu equipo."
             opciones:
               - texto: "Mostrás todo lo que hicieron: acciones, horas extra y clientes atendidos."
@@ -148,7 +164,7 @@ lecciones:
                 fb: "Muestra esfuerzo, no resultado. La pregunta que va a venir es: ¿y qué cambió?"
               - texto: "Mostrás qué cambió para clientes y equipo, y qué harían distinto."
                 nivel: bien
-                fb: "Hablás de impacto y de aprendizaje. Eso es lo que permite decidir mejor la próxima campaña."
+                fb: "Hablás de resultados y de aprendizaje. Eso es lo que permite decidir mejor la próxima campaña."
               - texto: "Mostrás solo las ventas, que dieron bien, y no hablás de lo que falló."
                 nivel: mal
                 fb: "El número se ve bien, pero se pierde lo que el equipo aprendió, y la próxima campaña repite los mismos errores."
@@ -157,18 +173,18 @@ lecciones:
     icono: bandera
     bloques:
       - tipo: compromiso
-        consigna: "Elegí un comportamiento del modelo y definí cuándo lo vas a poner en práctica en las próximas dos semanas."
+        consigna: "Elegí una de las prácticas y definí cuándo la vas a aplicar en las próximas dos semanas."
         campos:
           - id: comportamiento
-            etiqueta: "¿Qué comportamiento vas a practicar?"
+            etiqueta: "¿Qué vas a practicar?"
             tipo: opciones
             opciones:
-              - "Conversar con una persona de mi equipo sobre su rol"
-              - "Pedir feedback sobre mi forma de liderar"
-              - "Mirar a la persona completa, no solo su rendimiento"
-              - "Ajustar el acompañamiento según la persona"
-              - "Hacer visible cómo depende un sector del otro"
-              - "Cerrar un objetivo preguntando qué impacto tuvo"
+              - "Tener una charla individual sobre el puesto con alguien del equipo"
+              - "Contar un error propio y qué aprendí"
+              - "Pedir devolución sobre mi forma de liderar"
+              - "Ajustar cuánto intervengo según la persona"
+              - "Explicar cómo se conecta el trabajo de dos sectores"
+              - "Cerrar un objetivo conversando sobre lo que cambió"
           - id: instancia
             etiqueta: "¿En qué momento concreto lo vas a hacer?"
             tipo: texto
@@ -180,6 +196,6 @@ lecciones:
         plantilla: "En las próximas dos semanas voy a practicar: {comportamiento}. Lo voy a hacer {instancia}. Lo verifico así: {verificacion}."
       - tipo: claves
         items:
-          - "Controlar, responder y habilitar sirven en distintos momentos. La pregunta es hacia dónde vas."
-          - "Cada capa se apoya en la anterior: elegir, sostener, conducir y medir impacto."
-          - "Un buen líder resuelve el problema y, además, deja al equipo en mejores condiciones de resolver el próximo."
+          - "Dirigir, asistir y desarrollar sirven en distintos momentos. La pregunta es hacia dónde vas."
+          - "Conocer, dar seguridad, acompañar a medida y revisar lo que cambió: cada práctica sostiene a la siguiente."
+          - "Un buen líder resuelve el problema y, además, deja al equipo mejor preparado para resolver el próximo."

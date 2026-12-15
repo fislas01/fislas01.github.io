@@ -2,7 +2,7 @@
 export const ui = {
   es: {
     skip: 'Saltar al contenido',
-    nav: { demo: 'Demo', casos: 'Casos', metodo: 'Cómo trabajo', analytics: 'Analytics', formacion: 'Formación', contacto: 'Contacto' },
+    nav: { demo: 'Demo', casos: 'Casos', cursos: 'Cursos', metodo: 'Cómo trabajo', analytics: 'Analytics', formacion: 'Formación', contacto: 'Contacto' },
     langLabel: 'English',
     langAria: 'Ver el sitio en inglés',
     themeAria: 'Cambiar tema claro u oscuro',
@@ -38,7 +38,7 @@ export const ui = {
   },
   en: {
     skip: 'Skip to content',
-    nav: { demo: 'Demo', casos: 'Case studies', metodo: 'How I work', analytics: 'Analytics', formacion: 'Education', contacto: 'Contact' },
+    nav: { demo: 'Demo', casos: 'Case studies', cursos: 'Courses', metodo: 'How I work', analytics: 'Analytics', formacion: 'Education', contacto: 'Contact' },
     langLabel: 'Español',
     langAria: 'Ver el sitio en español',
     themeAria: 'Toggle light or dark theme',

@@ -1,12 +1,41 @@
 ---
-// Motor de los cursos reconstruidos. Cada demo es un YAML en src/content/demos/.
+// Motor de los cursos de demostración. Cada demo es un YAML en src/content/demos/.
 // Todo el contenido se genera como HTML estático; el script solo agrega la interacción.
 // Tipos de bloque: texto, nota, contraste, tarjetas, pregunta, escenario, clasificar, checklist, compromiso, claves.
 import Icono from './CursoIcono.astro';
 interface Props { d: any }
 const { d } = Astro.props;
 const letra = (i: number) => String.fromCharCode(65 + i);
-const niveles: Record<string, string> = { bien: 'Mejor opción', parcial: 'A medias', mal: 'Con costo' };
+// Textos de la interfaz en los dos idiomas. El contenido viene del YAML.
+const textos = {
+  es: {
+    enCurso: 'En este curso', de: 'de', completadas: 'actividades completadas', alTerminar: 'Al terminar vas a poder', leccion: 'Lección',
+    soloInforma: 'Solo informa', comunica: 'Comunica', asiNo: 'Así no', asiSi: 'Así sí', pregunta: 'Pregunta', escenario: 'Escenario',
+    decisiones: 'decisiones', decision: 'Decisión', siguiente: 'Siguiente decisión', verFin: 'Ver cómo te fue', reintentar: 'Volver a intentarlo',
+    practica: 'Práctica', revisados: 'revisados', compromiso: 'Compromiso de aplicación', aviso: 'Lo que escribas queda solo en tu pantalla: no se guarda ni se envía.',
+    elegi: 'Elegí una opción', armar: 'Armar mi plan', tuPlan: 'Tu plan', copiar: 'Copiar el plan', llevarte: 'Para llevarte',
+    niveles: { bien: 'Mejor opción', parcial: 'A medias', mal: 'Con costo' },
+    ok: 'Es la mejor opción', no: 'No es la mejor opción. Probá con otra.',
+    finTodo: 'Elegiste la mejor opción en las {n} decisiones.', finParcial: 'Elegiste la mejor opción en {b} de {n} decisiones. Revisá las devoluciones o volvé a intentarlo.',
+    bien: 'Bien.', noVa: 'No va en «{c}». Probá con otra opción.', completo: 'Completo: {a} de {n} al primer intento.', resueltos: '{r} de {n} resueltos.',
+    cierre: '{n} de {n} revisados. Cierre listo.', parcialCheck: '{k} de {n} revisados', faltan: 'Completá todos los campos para armar tu plan.',
+    copiado: 'Copiado', noCopia: 'No se pudo copiar: seleccioná el texto',
+  },
+  en: {
+    enCurso: 'In this course', de: 'of', completadas: 'activities completed', alTerminar: 'By the end you will be able to', leccion: 'Lesson',
+    soloInforma: 'Just informs', comunica: 'Communicates', asiNo: 'Not like this', asiSi: 'Like this', pregunta: 'Question', escenario: 'Scenario',
+    decisiones: 'decisions', decision: 'Decision', siguiente: 'Next decision', verFin: 'See how you did', reintentar: 'Try again',
+    practica: 'Practice', revisados: 'checked', compromiso: 'Application commitment', aviso: 'What you type stays on your screen: it is not saved or sent anywhere.',
+    elegi: 'Choose an option', armar: 'Build my plan', tuPlan: 'Your plan', copiar: 'Copy the plan', llevarte: 'Key takeaways',
+    niveles: { bien: 'Best option', parcial: 'Halfway', mal: 'Costly' },
+    ok: 'That’s the best option', no: 'Not the best option. Try another one.',
+    finTodo: 'You chose the best option in all {n} decisions.', finParcial: 'You chose the best option in {b} of {n} decisions. Review the feedback or try again.',
+    bien: 'Right.', noVa: 'Not «{c}». Try another option.', completo: 'Done: {a} of {n} right on the first try.', resueltos: '{r} of {n} solved.',
+    cierre: '{n} of {n} checked. Closing done.', parcialCheck: '{k} of {n} checked', faltan: 'Fill in every field to build your plan.',
+    copiado: 'Copied', noCopia: 'Could not copy: select the text',
+  },
+};
+const T = textos[(d.idioma ?? 'es') as 'es' | 'en'];
 const total = d.lecciones.reduce(
   (n: number, l: any) => n + l.bloques.filter((b: any) => ['pregunta', 'escenario', 'clasificar', 'checklist', 'compromiso'].includes(b.tipo)).length,
   0,
@@ -14,16 +43,16 @@ const total = d.lecciones.reduce(
 ---
 <div class="curso" data-curso={d.slug} data-total={total}>
   <nav class="indice" aria-labelledby="indice-t">
-    <h2 id="indice-t">En este curso</h2>
+    <h2 id="indice-t">{T.enCurso}</h2>
     <ol>
       {d.lecciones.map((l: any, i: number) => <li><a href={`#leccion-${i + 1}`}>{l.titulo}</a></li>)}
     </ol>
-    <p class="avance" aria-live="polite"><span data-hechas>0</span> de {total} actividades completadas</p>
+    <p class="avance" aria-live="polite"><span data-hechas>0</span> {T.de} {total} {T.completadas}</p>
     <div class="avance-barra" aria-hidden="true"><span data-avance></span></div>
   </nav>
 
   <section class="obj" aria-labelledby="obj-t">
-    <h2 id="obj-t">Al terminar vas a poder</h2>
+    <h2 id="obj-t">{T.alTerminar}</h2>
     <ul>{d.objetivos.map((o: string) => <li>{o}</li>)}</ul>
   </section>
 
@@ -32,7 +61,7 @@ const total = d.lecciones.reduce(
       <div class="l-cab">
         <span class="l-ico"><Icono n={l.icono ?? 'info'} size={28} /></span>
         <div>
-          <p class="l-num">Lección {li + 1} de {d.lecciones.length}</p>
+          <p class="l-num">{T.leccion} {li + 1} {T.de} {d.lecciones.length}</p>
           <h2 id={`leccion-${li + 1}-t`}>{l.titulo}</h2>
         </div>
       </div>
@@ -49,8 +78,8 @@ const total = d.lecciones.reduce(
           case 'contraste':
             return (
               <div class="contraste">
-                <div class="c-mal"><span class="c-et">Solo informa</span><p>{b.mal}</p></div>
-                <div class="c-bien"><span class="c-et">Comunica</span><p>{b.bien}</p></div>
+                <div class="c-mal"><span class="c-et">{T.soloInforma}</span><p>{b.mal}</p></div>
+                <div class="c-bien"><span class="c-et">{T.comunica}</span><p>{b.bien}</p></div>
               </div>
             );
 
@@ -64,8 +93,8 @@ const total = d.lecciones.reduce(
                     <p>{t.texto}</p>
                     {t.mal && (
                       <dl class="t-ej">
-                        <div class="ej-mal"><dt>Así no</dt><dd>{t.mal}</dd></div>
-                        <div class="ej-bien"><dt>Así sí</dt><dd>{t.bien}</dd></div>
+                        <div class="ej-mal"><dt>{T.asiNo}</dt><dd>{t.mal}</dd></div>
+                        <div class="ej-bien"><dt>{T.asiSi}</dt><dd>{t.bien}</dd></div>
                       </dl>
                     )}
                     {t.pie && <p class="t-pie">{t.pie}</p>}
@@ -77,7 +106,7 @@ const total = d.lecciones.reduce(
           case 'pregunta':
             return (
               <div class="act" data-act="pregunta" role="group" aria-labelledby={`${id}-q`}>
-                <p class="act-tipo"><Icono n="pregunta" size={18} />Pregunta</p>
+                <p class="act-tipo"><Icono n="pregunta" size={18} />{T.pregunta}</p>
                 <p class="act-q" id={`${id}-q`}>{b.enunciado}</p>
                 <ol class="ops">
                   {b.opciones.map((o: any, oi: number) => (
@@ -92,12 +121,12 @@ const total = d.lecciones.reduce(
             return (
               <div class="act esc" data-act="escenario">
                 <div class="esc-banda">
-                  <p class="act-tipo"><Icono n="caminos" size={18} />Escenario · {b.pasos.length} decisiones</p>
+                  <p class="act-tipo"><Icono n="caminos" size={18} />{T.escenario} · {b.pasos.length} {T.decisiones}</p>
                   <p class="esc-intro">{b.intro}</p>
                 </div>
                 {b.pasos.map((p: any, pi: number) => (
                   <div class="esc-paso" data-paso={pi} hidden={pi > 0} role="group" aria-labelledby={`${id}-p${pi}`}>
-                    <p class="esc-n">Decisión {pi + 1} de {b.pasos.length}{p.etiqueta && <> · {p.etiqueta}</>}</p>
+                    <p class="esc-n">{T.decision} {pi + 1} {T.de} {b.pasos.length}{p.etiqueta && <> · {p.etiqueta}</>}</p>
                     <p class="act-q" id={`${id}-p${pi}`} tabindex="-1">{p.situacion}</p>
                     <ol class="ops">
                       {p.opciones.map((o: any, oi: number) => (
@@ -106,14 +135,14 @@ const total = d.lecciones.reduce(
                     </ol>
                     <div class="fb" data-fb-box aria-live="polite"></div>
                     <button type="button" class="btn btn-primary seguir" data-seguir hidden>
-                      {pi < b.pasos.length - 1 ? 'Siguiente decisión' : 'Ver cómo te fue'} <span aria-hidden="true">→</span>
+                      {pi < b.pasos.length - 1 ? T.siguiente : T.verFin} <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 ))}
                 <div class="esc-fin" data-fin hidden>
                   <p class="act-q" tabindex="-1" data-fin-t></p>
                   <ul class="esc-resumen" data-resumen></ul>
-                  <button type="button" class="btn btn-ghost" data-reiniciar>Volver a intentarlo</button>
+                  <button type="button" class="btn btn-ghost" data-reiniciar>{T.reintentar}</button>
                 </div>
               </div>
             );
@@ -121,7 +150,7 @@ const total = d.lecciones.reduce(
           case 'clasificar':
             return (
               <div class="act" data-act="clasificar" data-n={b.items.length}>
-                <p class="act-tipo"><Icono n="clasificar" size={18} />Práctica</p>
+                <p class="act-tipo"><Icono n="clasificar" size={18} />{T.practica}</p>
                 <p class="act-q">{b.consigna}</p>
                 <ol class="clas">
                   {b.items.map((it: any, ii: number) => (
@@ -150,22 +179,22 @@ const total = d.lecciones.reduce(
                     <li><input type="checkbox" id={`${id}-c${ii}`} /><label for={`${id}-c${ii}`}>{it}</label></li>
                   ))}
                 </ul>
-                <p class="clas-total" aria-live="polite" data-check-total>0 de {b.items.length} revisados</p>
+                <p class="clas-total" aria-live="polite" data-check-total>0 {T.de} {b.items.length} {T.revisados}</p>
               </div>
             );
 
           case 'compromiso':
             return (
               <form class="act comp" data-act="compromiso" data-plantilla={b.plantilla} novalidate>
-                <p class="act-tipo"><Icono n="bandera" size={18} />Compromiso de aplicación</p>
+                <p class="act-tipo"><Icono n="bandera" size={18} />{T.compromiso}</p>
                 <p class="act-q">{b.consigna}</p>
-                <p class="comp-aviso">Lo que escribas queda solo en tu pantalla: no se guarda ni se envía.</p>
+                <p class="comp-aviso">{T.aviso}</p>
                 {b.campos.map((c: any) => (
                   c.tipo === 'opciones' ? (
                     <div class="campo">
                       <label for={`${id}-${c.id}`}>{c.etiqueta}</label>
                       <select id={`${id}-${c.id}`} name={c.id} required>
-                        <option value="">Elegí una opción</option>
+                        <option value="">{T.elegi}</option>
                         {c.opciones.map((o: string) => <option>{o}</option>)}
                       </select>
                     </div>
@@ -178,11 +207,11 @@ const total = d.lecciones.reduce(
                   )
                 ))}
                 <p class="comp-error" data-error aria-live="assertive"></p>
-                <button type="submit" class="btn btn-primary">Armar mi plan</button>
+                <button type="submit" class="btn btn-primary">{T.armar}</button>
                 <div class="plan" data-plan hidden>
-                  <p class="plan-t" tabindex="-1">Tu plan</p>
+                  <p class="plan-t" tabindex="-1">{T.tuPlan}</p>
                   <p data-plan-texto></p>
-                  <button type="button" class="btn btn-ghost" data-copiar>Copiar el plan</button>
+                  <button type="button" class="btn btn-ghost" data-copiar>{T.copiar}</button>
                 </div>
               </form>
             );
@@ -190,7 +219,7 @@ const total = d.lecciones.reduce(
           case 'claves':
             return (
               <div class="claves">
-                <h3><Icono n="idea" size={22} />{b.titulo ?? 'Para llevarte'}</h3>
+                <h3><Icono n="idea" size={22} />{b.titulo ?? T.llevarte}</h3>
                 <ul>{b.items.map((c: string) => <li>{c}</li>)}</ul>
               </div>
             );
@@ -203,13 +232,15 @@ const total = d.lecciones.reduce(
   ))}
 </div>
 
-<script define:vars={{ niveles }}>
+<script define:vars={{ T }}>
   const raiz = document.querySelector('[data-curso]');
   if (raiz) {
     const slug = raiz.dataset.curso;
     const total = Number(raiz.dataset.total);
     const hechas = new Set();
     let empezo = false;
+    const niveles = T.niveles;
+    const f = (s, v) => s.replace(/\{(\w)\w*\}/g, (m) => v[m.slice(1, -1)] ?? m);
     const contar = (e) => { try { window.contar && window.contar(e); } catch (_) {} };
     const marcar = (act) => {
       if (!empezo) { empezo = true; contar(`demo-${slug}-inicio`); }
@@ -235,7 +266,7 @@ const total = d.lecciones.reduce(
         act.querySelectorAll('[data-op]').forEach((x) => x.classList.remove('elegida'));
         b.classList.add('elegida', ok ? 'ok' : 'no');
         b.disabled = true;
-        fbHtml(box, ok ? 'Es la mejor opción' : 'No es la mejor opción. Probá con otra.', b.dataset.fb, ok ? 'ok' : 'no');
+        fbHtml(box, ok ? T.ok : T.no, b.dataset.fb, ok ? 'ok' : 'no');
         if (ok) { act.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (x !== b) x.classList.add('apagada'); }); marcar(act); }
         else marcar(null);
       }));
@@ -264,8 +295,8 @@ const total = d.lecciones.reduce(
           const buenas = elegidas.filter((e) => e.nivel === 'bien').length;
           const ft = fin.querySelector('[data-fin-t]');
           ft.textContent = buenas === pasos.length
-            ? `Elegiste la mejor opción en las ${pasos.length} decisiones.`
-            : `Elegiste la mejor opción en ${buenas} de ${pasos.length} decisiones. Revisá las devoluciones o volvé a intentarlo.`;
+            ? f(T.finTodo, { n: pasos.length })
+            : f(T.finParcial, { b: buenas, n: pasos.length });
           const ul = fin.querySelector('[data-resumen]'); ul.innerHTML = '';
           elegidas.forEach((e, i) => {
             const li = document.createElement('li'); li.className = `n-${e.nivel}`;
@@ -302,15 +333,15 @@ const total = d.lecciones.reduce(
           b.disabled = true;
           b.classList.add(ok ? 'ok' : 'no');
           fb.className = `clas-fb fb-${ok ? 'ok' : 'no'}`;
-          fb.textContent = ok ? `Bien. ${it.dataset.fb}` : `No va en ${b.dataset.nombre}. Probá con otro destino.`;
+          fb.textContent = ok ? `${T.bien} ${it.dataset.fb}` : f(T.noVa, { c: b.dataset.nombre });
           marcar(null);
           if (ok) {
             it.querySelectorAll('[data-c]').forEach((x) => { x.disabled = true; });
             it.classList.add('resuelto');
             resueltos++; if (intentos === 1) alPrimero++;
             tot.textContent = resueltos === n
-              ? `Completo: ${alPrimero} de ${n} al primer intento.`
-              : `${resueltos} de ${n} resueltos.`;
+              ? f(T.completo, { a: alPrimero, n })
+              : f(T.resueltos, { r: resueltos, n });
             if (resueltos === n) marcar(act);
           }
         }));
@@ -323,7 +354,7 @@ const total = d.lecciones.reduce(
       const tot = act.querySelector('[data-check-total]');
       act.addEventListener('change', () => {
         const k = act.querySelectorAll('input:checked').length;
-        tot.textContent = k === n ? `${n} de ${n} revisados. Cierre listo.` : `${k} de ${n} revisados`;
+        tot.textContent = k === n ? f(T.cierre, { n }) : f(T.parcialCheck, { k, n });
         marcar(k === n ? act : null);
       });
     });
@@ -336,7 +367,7 @@ const total = d.lecciones.reduce(
         ev.preventDefault();
         const vacio = [...form.querySelectorAll('select, textarea')].find((c) => !c.value.trim());
         if (vacio) {
-          err.textContent = 'Completá todos los campos para armar tu plan.';
+          err.textContent = T.faltan;
           vacio.setAttribute('aria-invalid', 'true');
           vacio.focus();
           return;
@@ -354,8 +385,8 @@ const total = d.lecciones.reduce(
       });
       form.querySelector('[data-copiar]').addEventListener('click', async (e) => {
         const b = e.currentTarget;
-        try { await navigator.clipboard.writeText(plan.querySelector('[data-plan-texto]').textContent); b.textContent = 'Copiado'; }
-        catch (_) { b.textContent = 'No se pudo copiar: seleccioná el texto'; }
+        try { await navigator.clipboard.writeText(plan.querySelector('[data-plan-texto]').textContent); b.textContent = T.copiado; }
+        catch (_) { b.textContent = T.noCopia; }
       });
     });
   }
