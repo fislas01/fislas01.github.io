@@ -18,6 +18,7 @@ cambios:
   - "Se agregó un checklist de cierre para usar en el puesto, más allá del curso."
 lecciones:
   - titulo: "Por qué separar acá"
+    icono: hoja
     bloques:
       - tipo: texto
         parrafos:
@@ -27,16 +28,23 @@ lecciones:
         texto: "En esta cadena (ficticia) se usan tres destinos. Si la señalización de tu local indica otra cosa, manda la señalización."
 
   - titulo: "Tres destinos"
+    icono: cesto
     bloques:
       - tipo: tarjetas
         items:
           - titulo: "Cesto verde: reciclables"
+            icono: "reciclar"
+            color: "#2f7a3a"
             texto: "Cartón, papel y plástico, limpios y secos."
             pie: "Ejemplos: cajas desarmadas, film de pallets, papel de impresiones."
           - titulo: "Cesto negro: no reciclables"
+            icono: "cesto"
+            color: "#33363d"
             texto: "Restos de comida, papeles sucios o mojados, envoltorios contaminados."
             pie: "Ejemplos: servilletas usadas, envases con restos, cinta de embalar."
           - titulo: "Punto RAEE"
+            icono: "enchufe"
+            color: "#5d6372"
             texto: "Aparatos eléctricos y electrónicos en desuso y sus partes, cables, cargadores, pilas y baterías."
             pie: "Ejemplos: un cargador roto, un mouse reemplazado, pilas gastadas."
       - tipo: claves
@@ -47,18 +55,27 @@ lecciones:
           - "Un producto de venta dañado o devuelto no es un residuo: sigue el circuito de posventa."
 
   - titulo: "Clasificá"
+    icono: clasificar
     bloques:
       - tipo: clasificar
         consigna: "¿Dónde va cada uno? Elegí el destino y mirá la devolución."
         categorias:
           - id: verde
             nombre: "Cesto verde"
+            icono: reciclar
+            color: "#2f7a3a"
           - id: negro
             nombre: "Cesto negro"
+            icono: cesto
+            color: "#33363d"
           - id: raee
             nombre: "Punto RAEE"
+            icono: enchufe
+            color: "#5d6372"
           - id: posventa
             nombre: "Posventa"
+            icono: caja
+            color: "#8c5a12"
         items:
           - texto: "Caja de cartón de un lavarropas, desarmada y seca."
             cat: verde
@@ -98,14 +115,18 @@ lecciones:
             fb: "Es mercadería de la cadena: se informa y sigue el circuito de posventa, no se descarta."
 
   - titulo: "Quién hace qué"
+    icono: equipo
     bloques:
       - tipo: tarjetas
         items:
           - titulo: "Todo el equipo"
+            icono: "equipo"
             texto: "Separa en el momento, en el destino que corresponde. Desarma las cajas antes de tirarlas."
           - titulo: "Recepción y depósito"
+            icono: "caja"
             texto: "Junta el embalaje de las entregas y lo deja en el sector de reciclables, compacto y seco."
           - titulo: "Responsable de turno"
+            icono: "planilla"
             texto: "Revisa al cierre que no haya mezclas y avisa cuando el punto RAEE está por llenarse."
       - tipo: pregunta
         enunciado: "Al cierre ves que en el cesto verde hay cartón, y también restos de comida que mancharon parte del cartón. ¿Qué hacés?"

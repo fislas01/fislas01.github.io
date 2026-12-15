@@ -19,6 +19,7 @@ cambios:
   - "Se mantuvo lo que funcionaba: devolución por consecuencia y compromiso de transferencia con forma de verificación."
 lecciones:
   - titulo: "Tres formas de liderar"
+    icono: caminos
     bloques:
       - tipo: texto
         parrafos:
@@ -26,10 +27,13 @@ lecciones:
       - tipo: tarjetas
         items:
           - titulo: "Controlar"
+            icono: "escudo"
             texto: "El foco está en que se cumpla la tarea: instrucciones claras y supervisión. Sirve en una urgencia o con alguien que recién empieza. Usado siempre, el equipo deja de pensar."
           - titulo: "Responder"
+            icono: "chat"
             texto: "El foco está en resolver lo que el equipo pide: estar disponible y apagar incendios. Genera confianza, pero el líder se vuelve el embudo por el que pasa todo."
           - titulo: "Habilitar"
+            icono: "equipo"
             texto: "El foco está en que el equipo pueda resolver sin depender de vos: objetivos acordados, contexto y acompañamiento. Es más lento al principio y mucho más sólido después."
       - tipo: pregunta
         enunciado: "Un vendedor te consulta por tercera vez en el día cómo aplicar un descuento por cantidad. ¿Qué respuesta va hacia «habilitar»?"
@@ -43,6 +47,7 @@ lecciones:
             fb: "Es «controlar»: marca una expectativa, pero no le da al vendedor lo que le falta para resolverlo."
 
   - titulo: "Las cuatro capas del modelo"
+    icono: capas
     bloques:
       - tipo: texto
         parrafos:
@@ -94,6 +99,7 @@ lecciones:
             fb: "Hace visible la dependencia entre sectores, para que cada uno entienda el impacto de su trabajo en el otro."
 
   - titulo: "Una semana de temporada alta"
+    icono: calendario
     bloques:
       - tipo: escenario
         intro: "Sos responsable de una sucursal mediana y empieza la temporada alta. En cuatro días vas a tomar cuatro decisiones. Cada una pone a prueba una capa del modelo."
@@ -148,6 +154,7 @@ lecciones:
                 fb: "El número se ve bien, pero se pierde lo que el equipo aprendió, y la próxima campaña repite los mismos errores."
 
   - titulo: "Tu compromiso"
+    icono: bandera
     bloques:
       - tipo: compromiso
         consigna: "Elegí un comportamiento del modelo y definí cuándo lo vas a poner en práctica en las próximas dos semanas."

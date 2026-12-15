@@ -2,6 +2,7 @@
 // Motor de los cursos reconstruidos. Cada demo es un YAML en src/content/demos/.
 // Todo el contenido se genera como HTML estático; el script solo agrega la interacción.
 // Tipos de bloque: texto, nota, contraste, tarjetas, pregunta, escenario, clasificar, checklist, compromiso, claves.
+import Icono from './CursoIcono.astro';
 interface Props { d: any }
 const { d } = Astro.props;
 const letra = (i: number) => String.fromCharCode(65 + i);
@@ -28,8 +29,13 @@ const total = d.lecciones.reduce(
 
   {d.lecciones.map((l: any, li: number) => (
     <section class="leccion" id={`leccion-${li + 1}`} aria-labelledby={`leccion-${li + 1}-t`}>
-      <p class="l-num">Lección {li + 1} de {d.lecciones.length}</p>
-      <h2 id={`leccion-${li + 1}-t`}>{l.titulo}</h2>
+      <div class="l-cab">
+        <span class="l-ico"><Icono n={l.icono ?? 'info'} size={28} /></span>
+        <div>
+          <p class="l-num">Lección {li + 1} de {d.lecciones.length}</p>
+          <h2 id={`leccion-${li + 1}-t`}>{l.titulo}</h2>
+        </div>
+      </div>
 
       {l.bloques.map((b: any, bi: number) => {
         const id = `b${li + 1}-${bi + 1}`;
@@ -38,7 +44,7 @@ const total = d.lecciones.reduce(
             return <div class="b-texto">{b.parrafos.map((p: string) => <p>{p}</p>)}</div>;
 
           case 'nota':
-            return <p class="b-nota">{b.texto}</p>;
+            return <p class="b-nota"><Icono n="info" size={20} /><span>{b.texto}</span></p>;
 
           case 'contraste':
             return (
@@ -52,7 +58,8 @@ const total = d.lecciones.reduce(
             return (
               <ul class:list={['tarjetas', { numeradas: b.numeradas }]}>
                 {b.items.map((t: any, ti: number) => (
-                  <li class="tarjeta">
+                  <li class="tarjeta" style={t.color ? `--c:${t.color}` : undefined}>
+                    {t.icono && <span class="t-ico" data-color={t.color ? '' : undefined}><Icono n={t.icono} size={26} /></span>}
                     <h3>{b.numeradas && <span class="t-num">{ti + 1}</span>}{t.titulo}</h3>
                     <p>{t.texto}</p>
                     {t.mal && (
@@ -70,7 +77,7 @@ const total = d.lecciones.reduce(
           case 'pregunta':
             return (
               <div class="act" data-act="pregunta" role="group" aria-labelledby={`${id}-q`}>
-                <p class="act-tipo">Pregunta</p>
+                <p class="act-tipo"><Icono n="pregunta" size={18} />Pregunta</p>
                 <p class="act-q" id={`${id}-q`}>{b.enunciado}</p>
                 <ol class="ops">
                   {b.opciones.map((o: any, oi: number) => (
@@ -84,8 +91,10 @@ const total = d.lecciones.reduce(
           case 'escenario':
             return (
               <div class="act esc" data-act="escenario">
-                <p class="act-tipo">Escenario · {b.pasos.length} decisiones</p>
-                <p class="esc-intro">{b.intro}</p>
+                <div class="esc-banda">
+                  <p class="act-tipo"><Icono n="caminos" size={18} />Escenario · {b.pasos.length} decisiones</p>
+                  <p class="esc-intro">{b.intro}</p>
+                </div>
                 {b.pasos.map((p: any, pi: number) => (
                   <div class="esc-paso" data-paso={pi} hidden={pi > 0} role="group" aria-labelledby={`${id}-p${pi}`}>
                     <p class="esc-n">Decisión {pi + 1} de {b.pasos.length}{p.etiqueta && <> · {p.etiqueta}</>}</p>
@@ -112,7 +121,7 @@ const total = d.lecciones.reduce(
           case 'clasificar':
             return (
               <div class="act" data-act="clasificar" data-n={b.items.length}>
-                <p class="act-tipo">Práctica</p>
+                <p class="act-tipo"><Icono n="clasificar" size={18} />Práctica</p>
                 <p class="act-q">{b.consigna}</p>
                 <ol class="clas">
                   {b.items.map((it: any, ii: number) => (
@@ -120,7 +129,7 @@ const total = d.lecciones.reduce(
                       <p class="clas-t" id={`${id}-i${ii}`}>{it.texto}</p>
                       <div class="clas-ops" role="group" aria-labelledby={`${id}-i${ii}`}>
                         {b.categorias.map((c: any) => (
-                          <button type="button" data-c={c.id} data-nombre={c.nombre}>{c.nombre}</button>
+                          <button type="button" data-c={c.id} data-nombre={c.nombre} style={c.color ? `--c:${c.color}` : undefined}>{c.icono && <Icono n={c.icono} size={18} />}{c.nombre}</button>
                         ))}
                       </div>
                       <p class="clas-fb" aria-live="polite"></p>
@@ -134,7 +143,7 @@ const total = d.lecciones.reduce(
           case 'checklist':
             return (
               <div class="act" data-act="checklist" data-n={b.items.length}>
-                <p class="act-tipo">{b.titulo}</p>
+                <p class="act-tipo"><Icono n="planilla" size={18} />{b.titulo}</p>
                 <p class="act-q">{b.consigna}</p>
                 <ul class="check">
                   {b.items.map((it: string, ii: number) => (
@@ -148,7 +157,7 @@ const total = d.lecciones.reduce(
           case 'compromiso':
             return (
               <form class="act comp" data-act="compromiso" data-plantilla={b.plantilla} novalidate>
-                <p class="act-tipo">Compromiso de aplicación</p>
+                <p class="act-tipo"><Icono n="bandera" size={18} />Compromiso de aplicación</p>
                 <p class="act-q">{b.consigna}</p>
                 <p class="comp-aviso">Lo que escribas queda solo en tu pantalla: no se guarda ni se envía.</p>
                 {b.campos.map((c: any) => (
@@ -181,7 +190,7 @@ const total = d.lecciones.reduce(
           case 'claves':
             return (
               <div class="claves">
-                <h3>{b.titulo ?? 'Para llevarte'}</h3>
+                <h3><Icono n="idea" size={22} />{b.titulo ?? 'Para llevarte'}</h3>
                 <ul>{b.items.map((c: string) => <li>{c}</li>)}</ul>
               </div>
             );
@@ -354,7 +363,7 @@ const total = d.lecciones.reduce(
 
 <style>
   .curso { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
-  .indice, .obj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.5rem); }
+  .indice, .obj { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.5rem); }
   .indice h2, .obj h2 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.8rem; }
   .indice ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.35rem; }
   .indice a { display: inline-block; padding-block: 0.15rem; }
@@ -365,11 +374,13 @@ const total = d.lecciones.reduce(
   .obj li::marker { color: var(--amber); }
 
   .leccion { display: grid; gap: 1.5rem; scroll-margin-top: 5.5rem; min-width: 0; }
-  .l-num { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-  .leccion h2 { margin: -0.9rem 0 0; font-size: clamp(1.5rem, 3.4vw, 2rem); }
+  .l-cab { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 2px solid var(--accent-soft); }
+  .l-ico { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 16px; background: var(--accent); color: var(--bg); box-shadow: 6px 6px 0 var(--tema-2, var(--accent-soft)); }
+  .l-num { margin: 0 0 0.2rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .leccion h2 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2rem); }
   .b-texto p { margin: 0 0 0.8rem; max-width: 42rem; }
   .b-texto p:last-child { margin-bottom: 0; }
-  .b-nota { margin: 0; padding: 0.8rem 1rem; border-left: 3px solid var(--amber); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.95rem; color: var(--ink-2); }
+  .b-nota { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0; padding: 0.8rem 1rem; border-left: 3px solid var(--amber); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.95rem; color: var(--ink-2); }
 
   .contraste { display: grid; gap: 0.75rem; }
   @media (min-width: 680px) { .contraste { grid-template-columns: 1fr 1fr; } }
@@ -387,6 +398,9 @@ const total = d.lecciones.reduce(
   @media (min-width: 680px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1040px) { .tarjetas:not(.numeradas) { grid-template-columns: repeat(3, 1fr); } }
   .tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+  .t-ico { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--accent-soft); color: var(--accent); }
+  .t-ico[data-color] { background: var(--c); color: #fff; }
+  .tarjeta[style] { border-top: 5px solid var(--c); }
   .tarjeta h3 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; }
   .tarjeta p { margin: 0; }
   .t-num { display: inline-grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-size: 0.95rem; }
@@ -396,7 +410,7 @@ const total = d.lecciones.reduce(
   .t-pie { margin-top: auto !important; padding-top: 0.6rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-2); }
 
   .act { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3.5vw, 1.75rem); display: grid; gap: 0.9rem; min-width: 0; }
-  .act-tipo { margin: 0; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  .act-tipo { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
   .act-q { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.35; outline: none; }
   .ops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
   .ops button {
@@ -418,7 +432,11 @@ const total = d.lecciones.reduce(
   .fb :global(.fb-ok), .fb :global(.fb-bien) { color: var(--accent); }
   .fb :global(.fb-no), .fb :global(.fb-mal), .fb :global(.fb-parcial) { color: var(--amber); }
 
-  .esc-intro { margin: 0; color: var(--ink-2); }
+  .esc { padding-top: 0; overflow: hidden; }
+  .esc-banda { margin: 0 calc(-1 * clamp(1.1rem, 3.5vw, 1.75rem)); padding: clamp(1.1rem, 3.5vw, 1.5rem) clamp(1.1rem, 3.5vw, 1.75rem); background: var(--accent); color: var(--bg); display: grid; gap: 0.5rem; }
+  .esc-banda .act-tipo { color: var(--bg); opacity: 0.9; }
+  .esc-intro { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.4; }
+  .esc-banda + .esc-paso { border-top: 0; padding-top: 0.25rem; }
   .esc-paso { display: grid; gap: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
   .esc-paso[hidden], .esc-fin[hidden], .seguir[hidden], .plan[hidden] { display: none; }
   .esc-n { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
@@ -434,10 +452,13 @@ const total = d.lecciones.reduce(
   .clas-item.resuelto { border-color: var(--accent); }
   .clas-t { margin: 0; font-weight: 600; }
   .clas-ops { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .clas-ops button { font: inherit; font-size: 0.9rem; min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .clas-ops button { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-size: 0.9rem; min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
   .clas-ops button:hover:not(:disabled) { border-color: var(--accent); }
   .clas-ops button:disabled { cursor: default; opacity: 0.6; }
+  .clas-ops button[style] :global(svg) { color: var(--c); }
   .clas-ops button.ok { opacity: 1; background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .clas-ops button.ok[style] { background: var(--c); border-color: var(--c); color: #fff; }
+  .clas-ops button.ok :global(svg) { color: inherit; }
   .clas-ops button.no { text-decoration: line-through; }
   .clas-fb { margin: 0; font-size: 0.93rem; }
   .clas-fb:empty { display: none; }
@@ -465,8 +486,8 @@ const total = d.lecciones.reduce(
   .plan p { margin: 0; }
   .plan-t { font-weight: 700; color: var(--accent); outline: none; }
 
-  .claves { border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .claves h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+  .claves { background: var(--accent-soft); border-radius: var(--radius); padding: 1.2rem 1.3rem; border-left: 5px solid var(--accent); }
+  .claves h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.7rem; font-size: 1.15rem; color: var(--accent); }
   .claves ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
   .claves li::marker { color: var(--accent); }
 

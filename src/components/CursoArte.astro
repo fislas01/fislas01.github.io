@@ -1,0 +1,128 @@
+---
+// Ilustraciones propias de cada curso reconstruido (SVG, sin imágenes externas).
+// Los colores salen de los tokens del tema del curso, así funcionan en claro y oscuro.
+interface Props { tema: string; class?: string }
+const { tema, class: cls } = Astro.props;
+
+// Residuos: tres cestos y hojas.
+const cestos = [
+  { x: 92, cuerpo: '#3f8f4a', tapa: '#2f7a3a', icono: '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3v4h-4M5.5 21v-4h4"/>' },
+  { x: 177, cuerpo: '#3a3d45', tapa: '#25272d', icono: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>' },
+  { x: 262, cuerpo: '#7b8190', tapa: '#646a78', icono: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>' },
+];
+const hojas = [
+  { t: 'translate(58 92) rotate(-28)', s: 1.1 },
+  { t: 'translate(338 70) rotate(205)', s: 1.25 },
+  { t: 'translate(350 210) rotate(160)', s: 0.8 },
+  { t: 'translate(150 60) rotate(10)', s: 0.7 },
+];
+
+// Liderazgo: cuatro capas apiladas, de la base a la cima.
+const capas = [
+  { y: 232, w: 290, o: 0.35 },
+  { y: 190, w: 228, o: 0.55 },
+  { y: 148, w: 166, o: 0.78 },
+  { y: 106, w: 104, o: 1 },
+];
+const cx = 200, prof = 18, alto = 26;
+---
+<svg class:list={['arte', cls]} viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+  <circle cx="232" cy="140" r="118" class="a-halo" />
+  <ellipse cx="210" cy="272" rx="170" ry="11" class="a-sombra" />
+
+  {tema === 'residuos' && (
+    <g>
+      <path d="M110 108 A112 112 0 0 1 318 98" class="a-trazo" />
+      <path d="M306 84 l14 14 l-19 6" class="a-trazo" />
+      {hojas.map((h) => (
+        <g transform={`${h.t} scale(${h.s})`}>
+          <path d="M0 0 C 8 -18, 30 -22, 46 -16 C 40 2, 16 10, 0 0 Z" class="a-2" />
+          <path d="M2 -1 L 38 -13" class="a-nervio" />
+        </g>
+      ))}
+      {cestos.map((c) => (
+        <g>
+          <path d={`M${c.x} 150 h70 l-7 110 h-56 z`} fill={c.cuerpo} class="a-borde" />
+          <rect x={c.x - 5} y="136" width="80" height="14" rx="5" fill={c.tapa} class="a-borde" />
+          <rect x={c.x + 25} y="129" width="20" height="8" rx="3" fill={c.tapa} />
+          <g transform={`translate(${c.x + 16} 180) scale(1.6)`} fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icono} />
+        </g>
+      ))}
+    </g>
+  )}
+
+  {tema === 'comunicar' && (
+    <g>
+      <rect x="36" y="46" width="200" height="104" rx="20" class="a-surface" />
+      <path d="M78 148 l-12 28 l36 -28" class="a-surface a-sin-borde" />
+      <path d="M64 82 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0" class="a-tenue" />
+      <path d="M64 106 q14 -10 28 0 t28 0 t28 0 t28 0" class="a-tenue" />
+      <path d="M64 130 q14 -10 28 0 t28 0" class="a-tenue" />
+      <circle cx="232" cy="50" r="17" class="a-2" />
+      <path d="M227 44.5a5.5 5.5 0 1 1 7.7 5c-1.5.7-2.2 2-2.2 3.6M232.5 59h.01" class="a-sobre-2" />
+
+      <rect x="168" y="128" width="216" height="122" rx="20" class="a-accent" />
+      <path d="M336 248 l14 28 l-40 -28" class="a-accent" />
+      {[160, 190, 220].map((y, i) => (
+        <g>
+          <circle cx="200" cy={y} r="10" class="a-sobre-accent-f" />
+          <path d={`M195 ${y} l3.5 3.5 l6.5 -7`} class="a-check" />
+          <rect x="220" y={y - 5} width={[132, 98, 116][i]} height="10" rx="5" class="a-sobre-accent-f" />
+        </g>
+      ))}
+      <path d="M150 166 C 150 196, 158 200, 164 200" class="a-punteado" />
+      <circle cx="62" cy="226" r="15" class="a-persona" />
+      <path d="M34 270 c0 -18 12 -26 28 -26 s28 8 28 26" class="a-persona" />
+      <circle cx="376" cy="58" r="13" class="a-persona" />
+      <path d="M352 96 c0 -15 10 -22 24 -22 s24 7 24 22" class="a-persona" />
+    </g>
+  )}
+
+  {tema === 'liderazgo' && (
+    <g>
+      <path d="M44 252 C 58 190, 70 140, 108 84" class="a-punteado" />
+      <path d="M96 86 l12 -2 l1 12" class="a-trazo-fino" />
+      {capas.map((c) => {
+        const x = cx - c.w / 2;
+        return (
+          <g>
+            <polygon points={`${x},${c.y} ${x + prof},${c.y - prof} ${x + c.w + prof},${c.y - prof} ${x + c.w},${c.y}`} class="a-cara" style={`opacity:${Math.min(1, c.o + 0.1)}`} />
+            <polygon points={`${x + c.w},${c.y} ${x + c.w + prof},${c.y - prof} ${x + c.w + prof},${c.y - prof + alto} ${x + c.w},${c.y + alto}`} class="a-lado" style={`opacity:${c.o}`} />
+            <rect x={x} y={c.y} width={c.w} height={alto} rx="3" class="a-accent" style={`opacity:${c.o}`} />
+          </g>
+        );
+      })}
+      {[176, 240].map((x) => (
+        <g>
+          <circle cx={x} cy="78" r="6" class="a-persona" />
+          <path d={`M${x - 8} 96 c0 -7 3.5 -10 8 -10 s8 3 8 10`} class="a-persona" />
+        </g>
+      ))}
+      <path d="M208 98 V 34" class="a-mastil" />
+      <path d="M208 36 h34 l-8 10 l8 10 h-34 z" class="a-2" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .arte { display: block; width: 100%; height: auto; }
+  .a-halo { fill: var(--tema-halo); }
+  .a-sombra { fill: var(--tema-sombra); }
+  .a-2 { fill: var(--tema-2); }
+  .a-accent { fill: var(--accent); }
+  .a-surface { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .a-sin-borde { stroke: none; }
+  .a-borde { stroke: var(--tema-borde); stroke-width: 1.5; }
+  .a-nervio { fill: none; stroke: var(--tema-nervio); stroke-width: 2; stroke-linecap: round; }
+  .a-trazo { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+  .a-trazo-fino { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .a-tenue { fill: none; stroke: var(--ink-3); stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
+  .a-sobre-2 { fill: none; stroke: #1c1e26; stroke-width: 2.6; stroke-linecap: round; }
+  .a-sobre-accent-f { fill: var(--bg); opacity: 0.92; }
+  .a-check { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .a-punteado { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .a-persona { fill: var(--tema-persona); }
+  .a-cara { fill: var(--tema-2); }
+  .a-lado { fill: var(--tema-lado); }
+  .a-mastil { stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; }
+</style>

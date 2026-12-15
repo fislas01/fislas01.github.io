@@ -20,6 +20,7 @@ cambios:
   - "Se quitaron datos sin fuente verificable y las interacciones que solo funcionaban con el mouse."
 lecciones:
   - titulo: "Informar no alcanza"
+    icono: chat
     bloques:
       - tipo: texto
         parrafos:
@@ -40,6 +41,7 @@ lecciones:
             fb: "Puede pasar, y es mejor que el silencio. Pero depende de que alguien se anime a preguntar. Un buen mensaje no necesita esa segunda vuelta."
 
   - titulo: "Cinco pilares para revisar un mensaje"
+    icono: pilares
     bloques:
       - tipo: texto
         parrafos:
@@ -47,22 +49,27 @@ lecciones:
       - tipo: tarjetas
         items:
           - titulo: "Claridad"
+            icono: "luz"
             texto: "¿Se entiende en una sola lectura?"
             mal: "Habría que ver lo del stock que quedó medio colgado."
             bien: "Faltan cargar en sistema 12 heladeras que llegaron ayer."
           - titulo: "Intención"
+            icono: "objetivo"
             texto: "¿Queda claro para qué lo digo?"
             mal: "Les paso el cronograma de inventario."
             bien: "Les paso el cronograma de inventario para que cada persona confirme hoy si puede cubrir su turno."
           - titulo: "Contexto"
+            icono: "info"
             texto: "¿La otra persona tiene la información que necesita?"
             mal: "Usen el procedimiento nuevo."
             bien: "Desde el lunes, los cambios de producto se cargan con el formulario nuevo. Va adjunto el paso a paso."
           - titulo: "Escucha"
+            icono: "chat"
             texto: "¿Dejé espacio para dudas o desacuerdos?"
             mal: "Esto es así, cualquier cosa me avisan."
             bien: "Antes de arrancar: ¿qué ven difícil de aplicar con la gente que tenemos el sábado?"
           - titulo: "Acción y seguimiento"
+            icono: "check"
             texto: "¿Se sabe qué pasa después y cuándo lo revisamos?"
             mal: "Mejoremos la exhibición."
             bien: "Juan arma la punta de góndola de pequeños electro antes del jueves. El viernes a las 9 la revisamos juntos."
@@ -90,6 +97,7 @@ lecciones:
             fb: "Refuerza la intención, pero el problema del mensaje no es la motivación: es que falta la información para actuar."
 
   - titulo: "Mensajes escritos: claro, concreto, completo"
+    icono: lapiz
     bloques:
       - tipo: texto
         parrafos:
@@ -97,10 +105,13 @@ lecciones:
       - tipo: tarjetas
         items:
           - titulo: "Claro"
+            icono: "luz"
             texto: "Una idea por mensaje, con palabras que use todo el equipo."
           - titulo: "Concreto"
+            icono: "grafico"
             texto: "Cantidades, nombres y horarios. «Faltan 6 televisores de 50 pulgadas» en lugar de «falta stock»."
           - titulo: "Completo"
+            icono: "planilla"
             texto: "Todo lo que la persona necesita para actuar sin volver a preguntar: qué, dónde, cuándo y con quién."
       - tipo: pregunta
         enunciado: "Tenés que pedirle a depósito que prepare un pedido. ¿Qué versión cumple las tres condiciones?"
@@ -114,14 +125,18 @@ lecciones:
             fb: "Dice dónde dejarlo, pero no qué cliente ni a qué hora. Paula va a tener que adivinar o volver a preguntar."
 
   - titulo: "Reuniones que terminan en acuerdos"
+    icono: reunion
     bloques:
       - tipo: tarjetas
         items:
           - titulo: "Antes"
+            icono: "objetivo"
             texto: "Definí para qué es la reunión y qué tiene que salir de ella. Si no podés decirlo en una frase, quizás no hace falta reunirse."
           - titulo: "Durante"
+            icono: "timon"
             texto: "Volvé al objetivo cuando la charla se dispersa. Lo que no entra, se anota y se ve en otro momento."
           - titulo: "Al cerrar"
+            icono: "check"
             texto: "Leé en voz alta cada acuerdo con qué se hace, quién lo hace y cuándo. Eso es lo que convierte la charla en acción."
       - tipo: escenario
         intro: "Tenés una reunión de 15 minutos con tu equipo antes de abrir. El tema: esta semana se ofrecieron pocas garantías extendidas en la venta."
@@ -161,6 +176,7 @@ lecciones:
                 fb: "Queda claro qué se hace, quién lo hace y cuándo se revisa. La reunión terminó en acción."
 
   - titulo: "¿En vivo o por escrito?"
+    icono: canales
     bloques:
       - tipo: texto
         parrafos:
@@ -171,8 +187,10 @@ lecciones:
         categorias:
           - id: vivo
             nombre: "En vivo"
+            icono: reunion
           - id: escrito
             nombre: "Por escrito"
+            icono: lapiz
         items:
           - texto: "Darle una devolución a alguien por un error con un cliente."
             cat: vivo
@@ -194,6 +212,7 @@ lecciones:
             fb: "Es una noticia que afecta al equipo. Primero en vivo; si hace falta, después el detalle por escrito."
 
   - titulo: "Llevalo a tu puesto"
+    icono: objetivo
     bloques:
       - tipo: compromiso
         consigna: "Elegí una conversación o un mensaje real de esta semana y planificá cómo lo vas a hacer distinto."
