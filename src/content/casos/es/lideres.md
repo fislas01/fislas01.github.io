@@ -14,7 +14,7 @@ ficha:
   - etiqueta: "Organización"
     valor: "Empresa de servicios de contact center"
   - etiqueta: "Período"
-    valor: "Octubre de 2020 a 2021 (9 meses)"
+    valor: "Octubre de 2020 a 2021 (9 meses). Segunda edición en 2023"
   - etiqueta: "Público"
     valor: "17 líderes: supervisores, team leaders y coordinadores"
   - etiqueta: "Mi rol"
@@ -30,7 +30,7 @@ Con la operación en modalidad remota, los líderes tenían dificultades para ge
 ## El proceso
 
 1. **Punto de partida.** No hubo un relevamiento formal de necesidades: el programa se diseñó a partir del pedido de la Gerencia de Operaciones.
-2. **Diseño.** Una agenda semanal con encuentros sincrónicos, pensada para personas que gestionan equipos en simultáneo con la formación. Tres ejes: autoconocimiento, liderazgo y herramientas ágiles para gestionar proyectos (Kanban), con un proyecto final aplicado a un proceso real del área. [VALIDAR: ejes tomados de la agenda 2023; confirmar que la edición 2020 tuvo la misma estructura]
+2. **Diseño.** Una agenda semanal con encuentros sincrónicos, pensada para personas que gestionan equipos en simultáneo con la formación. Tres ejes: autoconocimiento, liderazgo y herramientas ágiles para gestionar proyectos (Kanban).
 3. **Implementación.** 9 meses de cursada, con 2 horas semanales de encuentros sincrónicos.
 4. **Medición.** Seguimiento de completitud y encuesta de valoración al cierre.
 
@@ -43,6 +43,7 @@ Con la operación en modalidad remota, los líderes tenían dificultades para ge
 
 - **15 de 17** líderes completaron el programa (88%).
 - **92 %** de valoración general en la encuesta de cierre.
+- El programa tuvo una **segunda edición en 2023**, que también dicté. Se organizó en tres módulos de mayo a noviembre, con encuentros presenciales al abrir y cerrar cada módulo, un proyecto final aplicado a un proceso real del área y personas egresadas de la primera cohorte como invitadas.
 
 ## Qué aprendí
 
