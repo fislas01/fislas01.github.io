@@ -25,5 +25,7 @@ const trayectoria = defineCollection({ loader: file('src/data/trayectoria.yaml')
 const formacion = defineCollection({ loader: file('src/data/formacion.yaml') });
 const herramientas = defineCollection({ loader: file('src/data/herramientas.yaml') });
 const escenario = defineCollection({ loader: file('src/data/escenario.yaml') });
+// Cursos reconstruidos con contexto ficticio: un YAML por demo.
+const demos = defineCollection({ loader: glob({ pattern: '*.yaml', base: './src/content/demos' }) });
 
-export const collections = { casos, perfil, trayectoria, formacion, herramientas, escenario };
+export const collections = { casos, perfil, trayectoria, formacion, herramientas, escenario, demos };

@@ -1,0 +1,128 @@
+# Reconstrucción ficticia para portfolio. Procedimiento inventado para una cadena ficticia.
+slug: residuos
+orden: 3
+titulo: "Separar residuos en la sucursal"
+bajada: "Curso operativo breve para que todo el personal sepa dónde va cada residuo, qué le toca según su rol y cómo cerrar el día."
+publico: "Todo el personal de sucursal: ventas, caja, depósito y responsables"
+duracion: "12 a 15 minutos"
+formato: "4 lecciones cortas con práctica de clasificación y checklist para usar en el puesto"
+contexto: "Cadena de electro y hogar ficticia. El procedimiento es un ejemplo: los colores y destinos reales dependen de cada municipio y de la señalización de cada local."
+objetivos:
+  - "Ubicar cada residuo habitual de la sucursal en el destino correcto."
+  - "Identificar qué te toca hacer según tu rol."
+  - "Aplicar la rutina de cierre sin depender de que alguien te la recuerde."
+cambios:
+  - "Sin cifras sin fuente: el porqué se explica con lo que pasa en la sucursal, no con estadísticas."
+  - "La práctica de clasificación incluye el punto de aparatos eléctricos y electrónicos (RAEE), que antes quedaba afuera."
+  - "La información repetida se unificó en una sola rutina con responsables."
+  - "Se agregó un checklist de cierre para usar en el puesto, más allá del curso."
+lecciones:
+  - titulo: "Por qué separar acá"
+    bloques:
+      - tipo: texto
+        parrafos:
+          - "Una sucursal de electro y hogar genera mucho embalaje: cartón, film, plástico. Y también aparecen aparatos en desuso, cables y pilas que no pueden ir a la basura común."
+          - "Separar bien evita dos problemas: que un material reciclable se pierda por estar mezclado, y que un residuo electrónico termine donde no corresponde."
+      - tipo: nota
+        texto: "En esta cadena (ficticia) se usan tres destinos. Si la señalización de tu local indica otra cosa, manda la señalización."
+
+  - titulo: "Tres destinos"
+    bloques:
+      - tipo: tarjetas
+        items:
+          - titulo: "Cesto verde: reciclables"
+            texto: "Cartón, papel y plástico, limpios y secos."
+            pie: "Ejemplos: cajas desarmadas, film de pallets, papel de impresiones."
+          - titulo: "Cesto negro: no reciclables"
+            texto: "Restos de comida, papeles sucios o mojados, envoltorios contaminados."
+            pie: "Ejemplos: servilletas usadas, envases con restos, cinta de embalar."
+          - titulo: "Punto RAEE"
+            texto: "Aparatos eléctricos y electrónicos en desuso y sus partes, cables, cargadores, pilas y baterías."
+            pie: "Ejemplos: un cargador roto, un mouse reemplazado, pilas gastadas."
+      - tipo: claves
+        titulo: "Tres reglas rápidas"
+        items:
+          - "Ante la duda entre verde y negro, negro: un reciclable sucio arruina al resto."
+          - "Si tiene cable, enchufe, pila o batería, no va a ningún cesto: va al punto RAEE."
+          - "Un producto de venta dañado o devuelto no es un residuo: sigue el circuito de posventa."
+
+  - titulo: "Clasificá"
+    bloques:
+      - tipo: clasificar
+        consigna: "¿Dónde va cada uno? Elegí el destino y mirá la devolución."
+        categorias:
+          - id: verde
+            nombre: "Cesto verde"
+          - id: negro
+            nombre: "Cesto negro"
+          - id: raee
+            nombre: "Punto RAEE"
+          - id: posventa
+            nombre: "Posventa"
+        items:
+          - texto: "Caja de cartón de un lavarropas, desarmada y seca."
+            cat: verde
+            fb: "Cartón limpio y seco: reciclable. Desarmarla ahorra lugar."
+          - texto: "Film stretch de un pallet recién llegado."
+            cat: verde
+            fb: "Film limpio: reciclable. Juntalo compacto para que no se vuele."
+          - texto: "Vaso de café con restos."
+            cat: negro
+            fb: "Tiene restos de comida o bebida: ya no se recicla."
+          - texto: "Pilas gastadas del control de un televisor de exhibición."
+            cat: raee
+            fb: "Pilas y baterías van siempre al punto RAEE, nunca a un cesto."
+          - texto: "Cargador de celular roto que apareció en el depósito."
+            cat: raee
+            fb: "Tiene cable y componentes electrónicos: punto RAEE."
+          - texto: "Caja de cartón que se mojó con la lluvia."
+            cat: negro
+            fb: "El cartón mojado pierde valor para reciclar y puede arruinar al resto. Va al negro."
+          - texto: "Microondas que un cliente devolvió por falla."
+            cat: posventa
+            fb: "Es un producto con un trámite en curso, no un residuo. Va al circuito de posventa."
+          - texto: "Botella de plástico vacía y limpia."
+            cat: verde
+            fb: "Plástico limpio y seco: reciclable."
+          - texto: "Servilletas usadas del comedor."
+            cat: negro
+            fb: "Papel sucio: no se recicla."
+          - texto: "Lámpara de escritorio rota de la oficina."
+            cat: raee
+            fb: "Es un aparato eléctrico en desuso: punto RAEE."
+          - texto: "Cinta de embalar usada."
+            cat: negro
+            fb: "Es adhesiva y no se recicla con el cartón. Sacala de las cajas cuando puedas."
+          - texto: "Televisor de exhibición que se golpeó en el salón."
+            cat: posventa
+            fb: "Es mercadería de la cadena: se informa y sigue el circuito de posventa, no se descarta."
+
+  - titulo: "Quién hace qué"
+    bloques:
+      - tipo: tarjetas
+        items:
+          - titulo: "Todo el equipo"
+            texto: "Separa en el momento, en el destino que corresponde. Desarma las cajas antes de tirarlas."
+          - titulo: "Recepción y depósito"
+            texto: "Junta el embalaje de las entregas y lo deja en el sector de reciclables, compacto y seco."
+          - titulo: "Responsable de turno"
+            texto: "Revisa al cierre que no haya mezclas y avisa cuando el punto RAEE está por llenarse."
+      - tipo: pregunta
+        enunciado: "Al cierre ves que en el cesto verde hay cartón, y también restos de comida que mancharon parte del cartón. ¿Qué hacés?"
+        opciones:
+          - texto: "Dejás todo como está: en el retiro lo van a separar después."
+            fb: "Lo que llega mezclado al retiro, en general, se descarta completo. Separar en origen es lo que hace que reciclar funcione."
+          - texto: "Pasás todo al cesto negro, porque ya está todo contaminado."
+            fb: "Es más seguro que dejarlo mezclado, pero perdés el cartón que sigue limpio y se podía reciclar."
+          - texto: "Pasás al negro la comida y el cartón manchado, y dejás el limpio."
+            ok: true
+            fb: "Rescatás lo reciclable y sacás lo que contamina. Es la regla de «ante la duda, negro» aplicada solo a lo dudoso."
+      - tipo: checklist
+        titulo: "Checklist de cierre"
+        consigna: "Para usar al final de cada turno. Marcá cada punto a medida que lo revisás."
+        items:
+          - "Cestos verde y negro sin mezclas a la vista."
+          - "Cajas desarmadas y apiladas en el sector de reciclables."
+          - "Nada con cable, pila o batería en los cestos."
+          - "Punto RAEE con espacio. Si está casi lleno, avisé a la persona responsable."
+          - "Productos dañados o devueltos derivados a posventa, no al descarte."

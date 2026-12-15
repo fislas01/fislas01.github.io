@@ -1,0 +1,474 @@
+---
+// Motor de los cursos reconstruidos. Cada demo es un YAML en src/content/demos/.
+// Todo el contenido se genera como HTML estático; el script solo agrega la interacción.
+// Tipos de bloque: texto, nota, contraste, tarjetas, pregunta, escenario, clasificar, checklist, compromiso, claves.
+interface Props { d: any }
+const { d } = Astro.props;
+const letra = (i: number) => String.fromCharCode(65 + i);
+const niveles: Record<string, string> = { bien: 'Mejor opción', parcial: 'A medias', mal: 'Con costo' };
+const total = d.lecciones.reduce(
+  (n: number, l: any) => n + l.bloques.filter((b: any) => ['pregunta', 'escenario', 'clasificar', 'checklist', 'compromiso'].includes(b.tipo)).length,
+  0,
+);
+---
+<div class="curso" data-curso={d.slug} data-total={total}>
+  <nav class="indice" aria-labelledby="indice-t">
+    <h2 id="indice-t">En este curso</h2>
+    <ol>
+      {d.lecciones.map((l: any, i: number) => <li><a href={`#leccion-${i + 1}`}>{l.titulo}</a></li>)}
+    </ol>
+    <p class="avance" aria-live="polite"><span data-hechas>0</span> de {total} actividades completadas</p>
+    <div class="avance-barra" aria-hidden="true"><span data-avance></span></div>
+  </nav>
+
+  <section class="obj" aria-labelledby="obj-t">
+    <h2 id="obj-t">Al terminar vas a poder</h2>
+    <ul>{d.objetivos.map((o: string) => <li>{o}</li>)}</ul>
+  </section>
+
+  {d.lecciones.map((l: any, li: number) => (
+    <section class="leccion" id={`leccion-${li + 1}`} aria-labelledby={`leccion-${li + 1}-t`}>
+      <p class="l-num">Lección {li + 1} de {d.lecciones.length}</p>
+      <h2 id={`leccion-${li + 1}-t`}>{l.titulo}</h2>
+
+      {l.bloques.map((b: any, bi: number) => {
+        const id = `b${li + 1}-${bi + 1}`;
+        switch (b.tipo) {
+          case 'texto':
+            return <div class="b-texto">{b.parrafos.map((p: string) => <p>{p}</p>)}</div>;
+
+          case 'nota':
+            return <p class="b-nota">{b.texto}</p>;
+
+          case 'contraste':
+            return (
+              <div class="contraste">
+                <div class="c-mal"><span class="c-et">Solo informa</span><p>{b.mal}</p></div>
+                <div class="c-bien"><span class="c-et">Comunica</span><p>{b.bien}</p></div>
+              </div>
+            );
+
+          case 'tarjetas':
+            return (
+              <ul class:list={['tarjetas', { numeradas: b.numeradas }]}>
+                {b.items.map((t: any, ti: number) => (
+                  <li class="tarjeta">
+                    <h3>{b.numeradas && <span class="t-num">{ti + 1}</span>}{t.titulo}</h3>
+                    <p>{t.texto}</p>
+                    {t.mal && (
+                      <dl class="t-ej">
+                        <div class="ej-mal"><dt>Así no</dt><dd>{t.mal}</dd></div>
+                        <div class="ej-bien"><dt>Así sí</dt><dd>{t.bien}</dd></div>
+                      </dl>
+                    )}
+                    {t.pie && <p class="t-pie">{t.pie}</p>}
+                  </li>
+                ))}
+              </ul>
+            );
+
+          case 'pregunta':
+            return (
+              <div class="act" data-act="pregunta" role="group" aria-labelledby={`${id}-q`}>
+                <p class="act-tipo">Pregunta</p>
+                <p class="act-q" id={`${id}-q`}>{b.enunciado}</p>
+                <ol class="ops">
+                  {b.opciones.map((o: any, oi: number) => (
+                    <li><button type="button" data-op data-ok={o.ok ? '1' : '0'} data-fb={o.fb}><span class="op-l" aria-hidden="true">{letra(oi)}</span><span>{o.texto}</span></button></li>
+                  ))}
+                </ol>
+                <div class="fb" data-fb-box aria-live="polite"></div>
+              </div>
+            );
+
+          case 'escenario':
+            return (
+              <div class="act esc" data-act="escenario">
+                <p class="act-tipo">Escenario · {b.pasos.length} decisiones</p>
+                <p class="esc-intro">{b.intro}</p>
+                {b.pasos.map((p: any, pi: number) => (
+                  <div class="esc-paso" data-paso={pi} hidden={pi > 0} role="group" aria-labelledby={`${id}-p${pi}`}>
+                    <p class="esc-n">Decisión {pi + 1} de {b.pasos.length}{p.etiqueta && <> · {p.etiqueta}</>}</p>
+                    <p class="act-q" id={`${id}-p${pi}`} tabindex="-1">{p.situacion}</p>
+                    <ol class="ops">
+                      {p.opciones.map((o: any, oi: number) => (
+                        <li><button type="button" data-op data-nivel={o.nivel} data-fb={o.fb}><span class="op-l" aria-hidden="true">{letra(oi)}</span><span>{o.texto}</span></button></li>
+                      ))}
+                    </ol>
+                    <div class="fb" data-fb-box aria-live="polite"></div>
+                    <button type="button" class="btn btn-primary seguir" data-seguir hidden>
+                      {pi < b.pasos.length - 1 ? 'Siguiente decisión' : 'Ver cómo te fue'} <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                ))}
+                <div class="esc-fin" data-fin hidden>
+                  <p class="act-q" tabindex="-1" data-fin-t></p>
+                  <ul class="esc-resumen" data-resumen></ul>
+                  <button type="button" class="btn btn-ghost" data-reiniciar>Volver a intentarlo</button>
+                </div>
+              </div>
+            );
+
+          case 'clasificar':
+            return (
+              <div class="act" data-act="clasificar" data-n={b.items.length}>
+                <p class="act-tipo">Práctica</p>
+                <p class="act-q">{b.consigna}</p>
+                <ol class="clas">
+                  {b.items.map((it: any, ii: number) => (
+                    <li class="clas-item" data-cat={it.cat} data-fb={it.fb}>
+                      <p class="clas-t" id={`${id}-i${ii}`}>{it.texto}</p>
+                      <div class="clas-ops" role="group" aria-labelledby={`${id}-i${ii}`}>
+                        {b.categorias.map((c: any) => (
+                          <button type="button" data-c={c.id} data-nombre={c.nombre}>{c.nombre}</button>
+                        ))}
+                      </div>
+                      <p class="clas-fb" aria-live="polite"></p>
+                    </li>
+                  ))}
+                </ol>
+                <p class="clas-total" aria-live="polite" data-clas-total></p>
+              </div>
+            );
+
+          case 'checklist':
+            return (
+              <div class="act" data-act="checklist" data-n={b.items.length}>
+                <p class="act-tipo">{b.titulo}</p>
+                <p class="act-q">{b.consigna}</p>
+                <ul class="check">
+                  {b.items.map((it: string, ii: number) => (
+                    <li><input type="checkbox" id={`${id}-c${ii}`} /><label for={`${id}-c${ii}`}>{it}</label></li>
+                  ))}
+                </ul>
+                <p class="clas-total" aria-live="polite" data-check-total>0 de {b.items.length} revisados</p>
+              </div>
+            );
+
+          case 'compromiso':
+            return (
+              <form class="act comp" data-act="compromiso" data-plantilla={b.plantilla} novalidate>
+                <p class="act-tipo">Compromiso de aplicación</p>
+                <p class="act-q">{b.consigna}</p>
+                <p class="comp-aviso">Lo que escribas queda solo en tu pantalla: no se guarda ni se envía.</p>
+                {b.campos.map((c: any) => (
+                  c.tipo === 'opciones' ? (
+                    <div class="campo">
+                      <label for={`${id}-${c.id}`}>{c.etiqueta}</label>
+                      <select id={`${id}-${c.id}`} name={c.id} required>
+                        <option value="">Elegí una opción</option>
+                        {c.opciones.map((o: string) => <option>{o}</option>)}
+                      </select>
+                    </div>
+                  ) : (
+                    <div class="campo">
+                      <label for={`${id}-${c.id}`}>{c.etiqueta}</label>
+                      {c.ayuda && <p class="ayuda" id={`${id}-${c.id}-a`}>{c.ayuda}</p>}
+                      <textarea id={`${id}-${c.id}`} name={c.id} rows="2" required aria-describedby={c.ayuda ? `${id}-${c.id}-a` : undefined}></textarea>
+                    </div>
+                  )
+                ))}
+                <p class="comp-error" data-error aria-live="assertive"></p>
+                <button type="submit" class="btn btn-primary">Armar mi plan</button>
+                <div class="plan" data-plan hidden>
+                  <p class="plan-t" tabindex="-1">Tu plan</p>
+                  <p data-plan-texto></p>
+                  <button type="button" class="btn btn-ghost" data-copiar>Copiar el plan</button>
+                </div>
+              </form>
+            );
+
+          case 'claves':
+            return (
+              <div class="claves">
+                <h3>{b.titulo ?? 'Para llevarte'}</h3>
+                <ul>{b.items.map((c: string) => <li>{c}</li>)}</ul>
+              </div>
+            );
+
+          default:
+            return null;
+        }
+      })}
+    </section>
+  ))}
+</div>
+
+<script define:vars={{ niveles }}>
+  const raiz = document.querySelector('[data-curso]');
+  if (raiz) {
+    const slug = raiz.dataset.curso;
+    const total = Number(raiz.dataset.total);
+    const hechas = new Set();
+    let empezo = false;
+    const contar = (e) => { try { window.contar && window.contar(e); } catch (_) {} };
+    const marcar = (act) => {
+      if (!empezo) { empezo = true; contar(`demo-${slug}-inicio`); }
+      if (act && !hechas.has(act)) {
+        hechas.add(act);
+        raiz.querySelector('[data-hechas]').textContent = String(hechas.size);
+        raiz.querySelector('[data-avance]').style.width = `${(hechas.size / total) * 100}%`;
+        if (hechas.size === total) contar(`demo-${slug}-fin`);
+      }
+    };
+    const fbHtml = (box, titulo, texto, tipo) => {
+      box.innerHTML = '';
+      const t = document.createElement('p'); t.className = `fb-t fb-${tipo}`; t.textContent = titulo;
+      const p = document.createElement('p'); p.textContent = texto;
+      box.append(t, p);
+    };
+
+    // Preguntas: devolución por opción; si no es la mejor, se puede volver a intentar.
+    raiz.querySelectorAll('[data-act="pregunta"]').forEach((act) => {
+      const box = act.querySelector('[data-fb-box]');
+      act.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => {
+        const ok = b.dataset.ok === '1';
+        act.querySelectorAll('[data-op]').forEach((x) => x.classList.remove('elegida'));
+        b.classList.add('elegida', ok ? 'ok' : 'no');
+        b.disabled = true;
+        fbHtml(box, ok ? 'Es la mejor opción' : 'No es la mejor opción. Probá con otra.', b.dataset.fb, ok ? 'ok' : 'no');
+        if (ok) { act.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (x !== b) x.classList.add('apagada'); }); marcar(act); }
+        else marcar(null);
+      }));
+    });
+
+    // Escenarios: cada decisión muestra su consecuencia; al final, un resumen.
+    raiz.querySelectorAll('[data-act="escenario"]').forEach((act) => {
+      const pasos = [...act.querySelectorAll('[data-paso]')];
+      const fin = act.querySelector('[data-fin]');
+      let elegidas = [];
+      pasos.forEach((paso, pi) => {
+        const box = paso.querySelector('[data-fb-box]');
+        const seguir = paso.querySelector('[data-seguir]');
+        paso.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => {
+          paso.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (x !== b) x.classList.add('apagada'); });
+          b.classList.add('elegida', `n-${b.dataset.nivel}`);
+          elegidas[pi] = { nivel: b.dataset.nivel, texto: b.querySelector('span:last-child').textContent };
+          fbHtml(box, niveles[b.dataset.nivel], b.dataset.fb, b.dataset.nivel);
+          seguir.hidden = false;
+          marcar(null);
+        }));
+        seguir.addEventListener('click', () => {
+          seguir.hidden = true;
+          const sig = pasos[pi + 1];
+          if (sig) { sig.hidden = false; sig.querySelector('.act-q').focus(); return; }
+          const buenas = elegidas.filter((e) => e.nivel === 'bien').length;
+          const ft = fin.querySelector('[data-fin-t]');
+          ft.textContent = buenas === pasos.length
+            ? `Elegiste la mejor opción en las ${pasos.length} decisiones.`
+            : `Elegiste la mejor opción en ${buenas} de ${pasos.length} decisiones. Revisá las devoluciones o volvé a intentarlo.`;
+          const ul = fin.querySelector('[data-resumen]'); ul.innerHTML = '';
+          elegidas.forEach((e, i) => {
+            const li = document.createElement('li'); li.className = `n-${e.nivel}`;
+            const s = document.createElement('strong'); s.textContent = `${i + 1}. ${niveles[e.nivel]}: `;
+            li.append(s, document.createTextNode(e.texto)); ul.append(li);
+          });
+          fin.hidden = false; ft.focus();
+          marcar(act);
+        });
+      });
+      fin.querySelector('[data-reiniciar]').addEventListener('click', () => {
+        elegidas = [];
+        pasos.forEach((p, i) => {
+          p.hidden = i > 0;
+          p.querySelector('[data-fb-box]').innerHTML = '';
+          p.querySelectorAll('[data-op]').forEach((x) => { x.disabled = false; x.className = ''; });
+        });
+        fin.hidden = true;
+        pasos[0].querySelector('.act-q').focus();
+      });
+    });
+
+    // Clasificar: se puede corregir; cuenta los aciertos al primer intento.
+    raiz.querySelectorAll('[data-act="clasificar"]').forEach((act) => {
+      const n = Number(act.dataset.n);
+      const tot = act.querySelector('[data-clas-total]');
+      let resueltos = 0, alPrimero = 0;
+      act.querySelectorAll('.clas-item').forEach((it) => {
+        let intentos = 0;
+        it.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => {
+          intentos++;
+          const ok = b.dataset.c === it.dataset.cat;
+          const fb = it.querySelector('.clas-fb');
+          b.disabled = true;
+          b.classList.add(ok ? 'ok' : 'no');
+          fb.className = `clas-fb fb-${ok ? 'ok' : 'no'}`;
+          fb.textContent = ok ? `Bien. ${it.dataset.fb}` : `No va en ${b.dataset.nombre}. Probá con otro destino.`;
+          marcar(null);
+          if (ok) {
+            it.querySelectorAll('[data-c]').forEach((x) => { x.disabled = true; });
+            it.classList.add('resuelto');
+            resueltos++; if (intentos === 1) alPrimero++;
+            tot.textContent = resueltos === n
+              ? `Completo: ${alPrimero} de ${n} al primer intento.`
+              : `${resueltos} de ${n} resueltos.`;
+            if (resueltos === n) marcar(act);
+          }
+        }));
+      });
+    });
+
+    // Checklist de cierre.
+    raiz.querySelectorAll('[data-act="checklist"]').forEach((act) => {
+      const n = Number(act.dataset.n);
+      const tot = act.querySelector('[data-check-total]');
+      act.addEventListener('change', () => {
+        const k = act.querySelectorAll('input:checked').length;
+        tot.textContent = k === n ? `${n} de ${n} revisados. Cierre listo.` : `${k} de ${n} revisados`;
+        marcar(k === n ? act : null);
+      });
+    });
+
+    // Compromiso: arma un plan con lo que escribió la persona. No se envía a ningún lado.
+    raiz.querySelectorAll('[data-act="compromiso"]').forEach((form) => {
+      const err = form.querySelector('[data-error]');
+      const plan = form.querySelector('[data-plan]');
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const vacio = [...form.querySelectorAll('select, textarea')].find((c) => !c.value.trim());
+        if (vacio) {
+          err.textContent = 'Completá todos los campos para armar tu plan.';
+          vacio.setAttribute('aria-invalid', 'true');
+          vacio.focus();
+          return;
+        }
+        form.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
+        err.textContent = '';
+        const datos = Object.fromEntries(new FormData(form));
+        const limpio = (s) => String(s).trim().replace(/[.\s]+$/, '');
+        const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+        const texto = form.dataset.plantilla.replace(/\{(\w+)\}/g, (_, k) => minus(limpio(datos[k] ?? '')));
+        plan.querySelector('[data-plan-texto]').textContent = texto;
+        plan.hidden = false;
+        plan.querySelector('.plan-t').focus();
+        marcar(form);
+      });
+      form.querySelector('[data-copiar]').addEventListener('click', async (e) => {
+        const b = e.currentTarget;
+        try { await navigator.clipboard.writeText(plan.querySelector('[data-plan-texto]').textContent); b.textContent = 'Copiado'; }
+        catch (_) { b.textContent = 'No se pudo copiar: seleccioná el texto'; }
+      });
+    });
+  }
+</script>
+
+<style>
+  .curso { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+  .indice, .obj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.5rem); }
+  .indice h2, .obj h2 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.8rem; }
+  .indice ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.35rem; }
+  .indice a { display: inline-block; padding-block: 0.15rem; }
+  .avance { margin: 1rem 0 0.4rem; font-size: 0.88rem; color: var(--ink-2); }
+  .avance-barra { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .avance-barra span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+  .obj ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+  .obj li::marker { color: var(--amber); }
+
+  .leccion { display: grid; gap: 1.5rem; scroll-margin-top: 5.5rem; min-width: 0; }
+  .l-num { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .leccion h2 { margin: -0.9rem 0 0; font-size: clamp(1.5rem, 3.4vw, 2rem); }
+  .b-texto p { margin: 0 0 0.8rem; max-width: 42rem; }
+  .b-texto p:last-child { margin-bottom: 0; }
+  .b-nota { margin: 0; padding: 0.8rem 1rem; border-left: 3px solid var(--amber); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.95rem; color: var(--ink-2); }
+
+  .contraste { display: grid; gap: 0.75rem; }
+  @media (min-width: 680px) { .contraste { grid-template-columns: 1fr 1fr; } }
+  .contraste > div { border-radius: var(--radius); padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--surface); }
+  .contraste p { margin: 0.4rem 0 0; }
+  .c-et, .t-ej dt { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .c-mal, .ej-mal { border-left: 4px solid var(--amber) !important; }
+  .c-mal .c-et, .ej-mal dt { color: var(--amber); }
+  .c-bien, .ej-bien { border-left: 4px solid var(--accent) !important; }
+  .c-bien .c-et, .ej-bien dt { color: var(--accent); }
+  .c-mal .c-et::before, .ej-mal dt::before { content: '✕ '; }
+  .c-bien .c-et::before, .ej-bien dt::before { content: '✓ '; }
+
+  .tarjetas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 680px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .tarjetas:not(.numeradas) { grid-template-columns: repeat(3, 1fr); } }
+  .tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+  .tarjeta h3 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; }
+  .tarjeta p { margin: 0; }
+  .t-num { display: inline-grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-size: 0.95rem; }
+  .t-ej { margin: 0.2rem 0 0; display: grid; gap: 0.5rem; }
+  .t-ej > div { padding: 0.5rem 0.7rem; background: var(--surface-2); border-radius: 6px; }
+  .t-ej dd { margin: 0.2rem 0 0; font-size: 0.93rem; }
+  .t-pie { margin-top: auto !important; padding-top: 0.6rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-2); }
+
+  .act { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3.5vw, 1.75rem); display: grid; gap: 0.9rem; min-width: 0; }
+  .act-tipo { margin: 0; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  .act-q { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.35; outline: none; }
+  .ops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .ops button {
+    width: 100%; display: flex; gap: 0.75rem; align-items: flex-start; text-align: left; font: inherit; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.9rem; min-height: 44px; cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+  }
+  .ops button:hover:not(:disabled) { border-color: var(--accent); }
+  .ops button:disabled { cursor: default; }
+  .op-l { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+  .ops .elegida { border-color: var(--accent); background: var(--accent-soft); }
+  .ops .elegida.no, .ops .elegida.n-mal { border-color: var(--amber); background: var(--surface-2); }
+  .ops .elegida .op-l { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .ops .apagada { opacity: 0.55; }
+  .fb:empty { display: none; }
+  .fb { border-left: 3px solid var(--amber); padding: 0.1rem 0 0.1rem 1rem; display: grid; gap: 0.3rem; }
+  .fb :global(p) { margin: 0; }
+  .fb :global(.fb-t) { font-weight: 700; }
+  .fb :global(.fb-ok), .fb :global(.fb-bien) { color: var(--accent); }
+  .fb :global(.fb-no), .fb :global(.fb-mal), .fb :global(.fb-parcial) { color: var(--amber); }
+
+  .esc-intro { margin: 0; color: var(--ink-2); }
+  .esc-paso { display: grid; gap: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .esc-paso[hidden], .esc-fin[hidden], .seguir[hidden], .plan[hidden] { display: none; }
+  .esc-n { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+  .seguir { justify-self: start; }
+  .esc-fin { display: grid; gap: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--line); justify-items: start; }
+  .esc-resumen { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+  .esc-resumen :global(li) { padding-left: 0.8rem; border-left: 3px solid var(--line); }
+  .esc-resumen :global(.n-bien) { border-color: var(--accent); }
+  .esc-resumen :global(.n-mal), .esc-resumen :global(.n-parcial) { border-color: var(--amber); }
+
+  .clas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .clas-item { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--bg); display: grid; gap: 0.6rem; }
+  .clas-item.resuelto { border-color: var(--accent); }
+  .clas-t { margin: 0; font-weight: 600; }
+  .clas-ops { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .clas-ops button { font: inherit; font-size: 0.9rem; min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .clas-ops button:hover:not(:disabled) { border-color: var(--accent); }
+  .clas-ops button:disabled { cursor: default; opacity: 0.6; }
+  .clas-ops button.ok { opacity: 1; background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .clas-ops button.no { text-decoration: line-through; }
+  .clas-fb { margin: 0; font-size: 0.93rem; }
+  .clas-fb:empty { display: none; }
+  .clas-fb.fb-ok { color: var(--ink-2); }
+  .clas-fb.fb-no { color: var(--amber); font-weight: 600; }
+  .clas-total { margin: 0; font-weight: 600; color: var(--accent); }
+  .clas-total:empty { display: none; }
+
+  .check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .check li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+  .check input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--accent); }
+  .check label { cursor: pointer; }
+
+  .comp-aviso { margin: 0; font-size: 0.88rem; color: var(--ink-3); }
+  .campo { display: grid; gap: 0.35rem; }
+  .campo label { font-weight: 600; }
+  .ayuda { margin: 0; font-size: 0.88rem; color: var(--ink-3); }
+  .campo select, .campo textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--ink-3); border-radius: 8px; padding: 0.6rem 0.7rem; min-height: 44px; width: 100%; max-width: 100%; }
+  .campo textarea { resize: vertical; }
+  .campo [aria-invalid='true'] { border-color: var(--amber); border-width: 2px; }
+  .comp-error { margin: 0; color: var(--amber); font-weight: 600; }
+  .comp-error:empty { display: none; }
+  .comp > .btn { justify-self: start; }
+  .plan { display: grid; gap: 0.6rem; justify-items: start; padding: 1rem 1.1rem; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent); }
+  .plan p { margin: 0; }
+  .plan-t { font-weight: 700; color: var(--accent); outline: none; }
+
+  .claves { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .claves h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+  .claves ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .claves li::marker { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { .avance-barra span, .ops button { transition: none; } }
+</style>
