@@ -1,0 +1,19 @@
+# Propone actualizaciones de dependencias como pull requests.
+# Nada se aplica solo: cada propuesta espera la aprobación del dueño del repositorio.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      dependencias:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]
