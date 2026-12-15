@@ -44,11 +44,11 @@ Las áreas pedían cursos por mail: solicitaban una reunión y adelantaban la pr
 
 ## Resultados
 
-Todavía sin resultados medidos: el circuito está en validación. Indicador previsto: cursos solicitados que se publican cada mes. [COMPLETAR cuando haya datos: pedidos recibidos, tiempo hasta la aprobación, porcentaje de pedidos completos al primer envío]
+Todavía sin resultados: el circuito se lanza en 2027. Indicadores previstos: pedidos recibidos, tiempo hasta la aprobación, porcentaje de pedidos completos al primer envío y cursos solicitados que se publican cada mes.
 
 ## Qué aprendí
 
-[COMPLETAR]
+Diseñar el circuito me obligó a desarmar el procedimiento paso por paso: cómo se hacía en la práctica, dónde estaba la brecha con lo esperado y cuáles eran los puntos de dolor de cada área. Eso me dio una comprensión mucho más global del negocio, y me dejó una idea clara: antes de automatizar un proceso hay que entenderlo como lo vive quien lo usa.
 
 ## Proyecto en curso: portal de capacitaciones para marcas proveedoras
 

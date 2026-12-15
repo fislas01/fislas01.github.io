@@ -44,11 +44,11 @@ Teams requested courses by email: they asked for a meeting and outlined their id
 
 ## Results
 
-No measured results yet: the workflow is being validated. Planned indicator: requested courses published per month. [COMPLETAR: requests received, time to approval, share of requests complete on first submission]
+No results yet: the workflow launches in 2027. Planned indicators: requests received, time to approval, share of requests complete on first submission, and requested courses published per month.
 
 ## What I learned
 
-[COMPLETAR]
+Designing the workflow forced me to break the procedure down step by step: how it was actually done, where the gap with the expected process was, and what each area's pain points were. It gave me a much broader understanding of the business, and left me with a clear takeaway: before automating a process, you need to understand it the way its users live it.
 
 ## Work in progress: a training portal for supplier brands
 

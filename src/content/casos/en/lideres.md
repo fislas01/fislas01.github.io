@@ -20,17 +20,17 @@ ficha:
   - etiqueta: "My role"
     valor: "Created and delivered the program: learning design, weekly agenda and live sessions"
   - etiqueta: "Tools"
-    valor: "[COMPLETAR: video platform, LMS, resources used]"
+    valor: "Microsoft Teams, resources from the Cornerstone library and agile tools (Kanban)"
 ---
 
 ## The problem
 
-With operations working remotely, leaders were struggling to manage their teams. The practices they relied on in the office did not work at a distance. [COMPLETAR: who requested the program and what signals triggered it]
+With operations working remotely, leaders were struggling to manage their teams. The practices they relied on in the office did not work at a distance. On top of that, many leaders had joined recently. Operations management asked HR for a program to train them in managing their teams in this new context.
 
 ## The process
 
-1. **Diagnose.** [COMPLETAR: how needs were assessed]
-2. **Design.** A weekly agenda of live sessions, built for people who manage teams while they learn. [COMPLETAR: program modules]
+1. **Starting point.** There was no formal needs assessment: the program was designed from the operations management request.
+2. **Design.** A weekly agenda of live sessions, built for people who manage teams while they learn. Three strands: self-awareness, leadership and agile project tools (Kanban), with a final project applied to a real process in their area. [VALIDAR: strands taken from the 2023 agenda; confirm the 2020 edition had the same structure]
 3. **Deliver.** 9 months, with 2 hours of live sessions per week.
 4. **Measure.** Completion tracking and a closing evaluation survey.
 
@@ -42,8 +42,10 @@ With operations working remotely, leaders were struggling to manage their teams.
 ## Results
 
 - **15 of 17** leaders completed the program (88%).
-- **92%** overall rating. [COMPLETAR: scale and question]
+- **92%** overall rating in the closing survey.
 
 ## What I learned
 
-The 2 leaders who did not finish dropped out because of the time commitment: 2 hours a week on top of managing their teams. I learned that, for middle managers, workload is a design decision, not a logistics detail. [VALIDAR: today I would combine shorter live sessions with on-the-job activities.]
+The 2 leaders who did not finish dropped out because of the time commitment: 2 hours a week on top of managing their teams. I learned that, for middle managers, workload is a design decision, not a logistics detail.
+
+Today I would change two things. I would start with a short needs assessment (interviews with some leaders and their managers) to prioritize content on evidence, not just on the request. And I would combine shorter live sessions with on-the-job activities, so learning competes less with running the team.

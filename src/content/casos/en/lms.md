@@ -20,7 +20,7 @@ ficha:
   - etiqueta: "My role"
     valor: "Part of the project leadership: vendor research, survey analysis, visual design, timeline, testing and launch"
   - etiqueta: "Tools"
-    valor: "Moodle [COMPLETAR: previous platform and other tools]"
+    valor: "Moodle: change of provider, with a new implementation and a redesigned platform"
 ---
 
 ## The problem

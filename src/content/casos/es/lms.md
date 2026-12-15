@@ -20,7 +20,7 @@ ficha:
   - etiqueta: "Mi rol"
     valor: "Participé en la conducción del proyecto: relevamiento de proveedores, análisis de encuestas, diseño visual, cronograma, pruebas y lanzamiento"
   - etiqueta: "Herramientas"
-    valor: "Moodle [COMPLETAR: plataforma de origen y otras herramientas]"
+    valor: "Moodle: cambio de proveedor, con nueva implementación y nuevo diseño de la plataforma"
 ---
 
 ## El problema
